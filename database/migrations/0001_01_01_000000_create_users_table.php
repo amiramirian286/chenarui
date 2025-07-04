@@ -13,12 +13,21 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+            $table->string('fname')->default('کاربرعزیز داروخانه دکتر سفید‌پی');
+            $table->string('lname')->nullable();
+            $table->string('phone')->unique();
+            $table->timestamp('phone_verified_at')->nullable();
+            $table->string('phone_verify_code')->nullable();
+            $table->string('email')->nullable();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('profile_photo_path')->nullable();
+            $table->string('password')->nullable();
+            $table->float('wallet')->default(0);
+            $table->string('iban')->nullable();
+            $table->tinyInteger('has_access')->default(1)->comment('0: no/1: yes');
             $table->rememberToken();
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

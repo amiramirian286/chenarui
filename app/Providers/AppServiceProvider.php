@@ -3,6 +3,17 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Pagination\Paginator;
+use Filament\Tables\Table;
+use App\Models\Cart;
+use App\Models\Category;
+use App\Models\Contact;
+use App\Models\Social;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
+use View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +30,24 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Schema::defaultStringLength(191);
+        Paginator::useBootstrapFive();
+        
+        Table::$defaultDateDisplayFormat = 'j F Y';
+        Table::$defaultDateTimeDisplayFormat = 'j F Y / H:i';
+        
+        
+        View::composer('*', function ($view) {
+            $data = [
+                'shop_name' => 'داروخانه دکتر سفید‌پی',
+                'contacts' => Contact::all(),
+                'socials' => Social::all(),
+                'header_phone' => Contact::where('type','phone')->first(),
+                'header_categories' => Category::where('show_menu',1)->orderBy('sort', 'ASC')->get(),
+                'route_name'=>Route::currentRouteName(),
+                'menu_cart'=>Auth::check() ? Cart::where('user_id', Auth::id() )->get() :Cart::where('user_key', Session::get('user_key'))->whereNotNull('user_key')->get() 
+            ];
+            $view->with($data);
+        });
     }
 }

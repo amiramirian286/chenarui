@@ -1,0 +1,182 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\BlogResource\Pages;
+use App\Filament\Resources\BlogResource\RelationManagers;
+use App\Filament\Resources\BlogResource\RelationManagers\TagsRelationManager;
+use App\Models\Blog;
+use App\Models\Category;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Mohamedsabil83\FilamentFormsTinyeditor\Components\TinyEditor;
+
+class BlogResource extends Resource
+{
+    protected static ?string $model = Blog::class;
+
+    protected static ?string $navigationGroup = 'مدیریت محتوا';
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationLabel = 'مقالات';
+    protected static ?int $navigationSort = 4;
+    protected static ?string $title = 'مقالات';
+    protected static ?string $modelLabel = 'مقالات';
+    protected static ?string $pluralModelLabel  = 'مقالات';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\TextInput::make('title')
+                    ->required()
+                    ->maxLength(100)
+                    ->label('موضوع'),
+
+                Forms\Components\Select::make('category_id')
+                    ->options(
+                        function () {
+                            return Category::all()->pluck('title', 'id');
+                        }
+                    )
+                    ->required()
+                    ->searchable()
+                    ->preload()
+                    ->label('دسته بندی'),
+
+                Forms\Components\FileUpload::make('image_path')
+                    ->directory('blog')
+                    ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->maxSize(2048)
+                    ->required()
+                    ->label('تصویر'),
+
+                Forms\Components\FileUpload::make('audio_path')
+                    ->directory('blog')
+                    ->acceptedFileTypes(['audio/ogg', 'audio/mpeg'])
+                    ->maxSize(10240)
+                    ->label('توضیحات صوتی'),
+
+                Forms\Components\FileUpload::make('video_path')
+                    ->directory('blog')
+                    ->acceptedFileTypes(['video/mp4', 'video/mov', 'video/avi'])
+                    ->maxSize(10240)
+                    ->label('ویدیو'),
+
+                Forms\Components\FileUpload::make('document_path')
+                    ->directory('workout')
+                    ->acceptedFileTypes(['application/pdf'])
+                    ->maxSize(1024)
+                    ->nullable()
+                    ->downloadable()
+                    ->openable()
+                    ->label('فایل PDF'),
+
+                Forms\Components\RichEditor::make('short_des')
+                    ->required()
+                    ->columnSpanFull()
+                    ->label('توضیحات کوتاه'),
+
+                TinyEditor::make('des')->toolbarSticky(true)->showMenuBar()
+
+                    ->columnSpanFull()
+                    ->required()
+                    ->label('توضیحات'),
+
+
+                // Forms\Components\RichEditor::make('des')
+                //     ->required()
+                //     ->columnSpanFull()
+                //     ->label('توضیحات'),
+
+                Forms\Components\Textarea::make('meta')
+                    ->columnSpanFull()
+                    ->label('متا تگ ها'),
+
+
+                // Forms\Components\ToggleButtons::make('lang')
+                //     ->options([
+                //         'fa' => 'فارسی',
+                //         'en' => 'انگلیسی'
+                //     ])
+                //     ->inline()
+                //     ->live()
+                //     ->default('fa')
+                //     ->label('زبان'),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\ImageColumn::make('image')
+                    ->label('تصویر'),
+                Tables\Columns\TextColumn::make('title')
+                    ->searchable()
+                    ->label('موضوع'),
+                Tables\Columns\TextColumn::make('category.title')
+                    ->numeric()
+                    ->sortable()
+                    ->label('دسته بندی'),
+                Tables\Columns\TextColumn::make('short_des')
+                    ->numeric()
+                    ->sortable()
+                    ->html()
+                    ->words(7)
+                    ->label('توضیحات کوتاه'),
+                // Tables\Columns\SelectColumn::make('lang')
+                //     ->options([
+                //         'fa' => 'فارسی',
+                //         'en' => 'انگلیسی'
+                //     ])
+                //     ->selectablePlaceholder(false)
+                //     ->searchable()
+                //     ->label('زبان'),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->sortable()
+                    ->jalaliDate()
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->label('تاریخ ثبت'),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->sortable()
+                    ->jalaliDate()
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->label('تاریخ ویرایش'),
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+                Tables\Actions\ViewAction::make(),
+                Tables\Actions\DeleteAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            TagsRelationManager::class,
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListBlogs::route('/'),
+            'create' => Pages\CreateBlog::route('/create'),
+            'edit' => Pages\EditBlog::route('/{record}/edit'),
+        ];
+    }
+}

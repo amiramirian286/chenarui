@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\CertificateResource\Pages;
+use App\Filament\Resources\CertificateResource\RelationManagers;
+use App\Models\Certificate;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+
+class CertificateResource extends Resource
+{
+    protected static ?string $model = Certificate::class;
+
+    protected static ?string $navigationGroup = 'مدیریت محتوا';
+    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static ?int $navigationSort = 6;
+    protected static ?string $navigationLabel = 'مجوز‌ها';
+    protected static ?string $title = 'مدیریت مجوز‌ها';
+    protected static ?string $modelLabel = 'مجوز';
+    protected static ?string $pluralModelLabel  = 'مجوز‌ها';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\TextInput::make('title')
+                    ->required()
+                    ->maxLength(100)
+                    ->label('عنوان'),
+                Forms\Components\FileUpload::make('image')
+                    ->image()
+                    ->required()
+                    ->directory('about')
+                    ->label('تصویر'),
+                Forms\Components\RichEditor::make('des')
+                    ->required()
+                    ->columnSpanFull()
+                    ->label('توضیحات'),
+                Forms\Components\Textarea::make('meta')
+                    ->columnSpanFull()
+                    ->label('متا تگ ها'),
+                // Forms\Components\ToggleButtons::make('lang')
+                //     ->options([
+                //         'fa' => 'فارسی',
+                //         'en' => 'انگلیسی'
+                //     ])->inline()
+                //     ->default('fa')
+                //     ->label('زبان'),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('title')
+                    ->searchable()
+                    ->label('عنوان'),
+                Tables\Columns\ImageColumn::make('image')
+                    ->label('تصویر'),
+                // Tables\Columns\TextColumn::make('lang')
+                //     ->searchable()
+                //     ->label('زبان'),
+
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->sortable()
+                    ->jalaliDate()
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->label('تاریخ ویرایش'),
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListCertificates::route('/'),
+            'create' => Pages\CreateCertificate::route('/create'),
+            'edit' => Pages\EditCertificate::route('/{record}/edit'),
+        ];
+    }
+
+
+    public static function canViewAny(): bool
+    {
+        return false;
+    }
+}
