@@ -17,10 +17,7 @@
                 @if(request('price'))<input name="price" type="hidden" value="{{request('price')}}" /> @endif
 
 
-                @if(request('brand') )<input name="brand" type="hidden" 
-                @if(request()->get('brand') && gettype(request()->get('brand'))=='string') value="{{request('brand')}}" @endif
-                @if(request()->get('brand') && gettype(request()->get('brand'))=='array') value="{{json_encode(request('brand'))}}" @endif
-                /> @endif
+           
 
 
                 <input name="filter" value="true" type="hidden" />

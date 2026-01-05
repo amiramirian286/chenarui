@@ -210,7 +210,7 @@
                                                 <div class="form-group"
                                                     style="height: 200px;text-align:right;position: relative;">
                                                     <div id="map"
-                                                        style="width: 100%;height: 90%; border-radius: 20px 20px 0 0;">
+                                                        style="width: 100%;height: 90%; border-radius: 20px 20px 0 0;z-index:1;">
                                                     </div>
                                                    
                                                     

@@ -45,7 +45,7 @@ class UserResource extends Resource
 
             Forms\Components\TextInput::make('fname')
                 ->label('نام')
-                ->default('کاربرعزیز داروخانه دکتر سفید‌پی')
+                ->default('کاربر رادوینا')
                 ->required(),
 
             Forms\Components\TextInput::make('lname')->label('نام خانوادگی')->nullable(),

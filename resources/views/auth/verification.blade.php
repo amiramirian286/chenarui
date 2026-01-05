@@ -26,10 +26,7 @@
                                 <div class="col-12">
                                     <div class="form-floating theme-form-floating log-in-form">
                                         <input type="text" name="code" class="form-control" id="code"
-                                            placeholder="لطفا کد پیامک شده را وارد نمائید" pattern="[0-9]{5}"
-                                            oninvalid="document.getElementById('invalids').style.display='block'; 
-                                            setCustomValidity('تکمیل این فیلد ضروری است.')"
-                                            required oninput="setCustomValidity('')">
+                                            placeholder="لطفا کد پیامک شده را وارد نمائید" >
                                         <label for="code">کد تایید</label>
 
                                         <p class="invalid" id="invalids">کد ورود 5 رقمی می‌باشد.</p>

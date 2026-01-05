@@ -47,13 +47,11 @@ class ProductVarietyDetail extends Model
 
 	protected $fillable = [
 		'product_id',
-		'sepid_id',
 		'variety_detail_id',
 		'price',
 		'discounted_price',
 		'stock',
 		'min',
-		'sepid_id',
 		'count',
 		'max'
 	];

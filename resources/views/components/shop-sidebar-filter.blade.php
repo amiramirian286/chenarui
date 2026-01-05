@@ -1,3 +1,38 @@
+<style>
+    .irs .irs-to {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+    cursor: default;
+    white-space: nowrap;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.333;
+    text-shadow: none;
+    padding: 3px 7px;
+    background-color: var(--theme-color);
+    border-radius: 3px;
+    font-weight: 600;
+    
+}
+.irs .irs-from {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+    cursor: default;
+    white-space: nowrap;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.333;
+    text-shadow: none;
+    padding: 3px 7px;
+    background-color: var(--theme-color);
+    border-radius: 3px;
+    font-weight: 600;
+}
+</style>
 <div class="shop-left-sidebar">
     <div class="back-button">
         <h3><i class="fa-solid fa-arrow-right"></i> بازگشت</h3>
@@ -9,7 +44,7 @@
         <div class="accordion custome-accordion" id="accordionExample">
 
             <button class="btn btn-warning"
-                style=" background: var(--theme-color); padding: 5px 15px; font-size: 13px; margin: auto; margin-top: 5px;">اعمال
+                style=" background: var(--theme-color); padding: 5px 15px; font-size: 13px; margin: auto; margin-top: 5px; color: #ffffff;">اعمال
                 فیلتر‌ها</button>
 
             <a href="{{request()->Url()}}">
@@ -112,41 +147,6 @@
                     </div>
                 </div>
             </div>
-
-
-
-            {{-- <div class="accordion-item">
-                <h2 class="accordion-header" id="panelsStayOpen-headingFive">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
-                        <span>برند‌ها</span>
-                    </button>
-                </h2>
-                <div id="collapseFive" class="accordion-collapse collapse show"
-                    aria-labelledby="panelsStayOpen-headingFive">
-                    <div class="accordion-body">
-                        <ul class="category-list custom-padding custom-height">
-                            
-                            @foreach ($brands as $brand)
-                                <li>
-                                    <div class="form-check ps-0 m-0 category-list-box">
-                                        <input class="checkbox_animated brandCls" name="brand[]" type="checkbox"
-                                        @if(request()->get('brand') && gettype(request()->get('brand'))=='string' && in_array($brand->id, json_decode(request()->get('brand')))) checked @endif
-                                        @if(request()->get('brand') && gettype(request()->get('brand'))=='array' && in_array($brand->id, request()->get('brand'))) checked @endif
-                                            value="{{ $brand->id }}" id="bnrand{{ $brand->id }}">
-                                        <label class="form-check-label" for="flexCheckDefault5">
-                                            <span class="name">{{ $brand->title }}</span>
-                                        </label>
-                                    </div>
-                                </li>
-                            @endforeach
-
-                        </ul>
-                    </div>
-                </div>
-            </div> --}}
-
-
 
         </div>
     </form>

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\About;
 use App\Models\Banner;
 use App\Models\Blog;
-use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Certificate;
 use App\Models\Contact;
@@ -15,6 +14,7 @@ use App\Models\Privacy;
 use App\Models\Product;
 use App\Models\ProductVarietyDetail;
 use App\Models\Review;
+use App\Models\CategoryBanner;
 use App\Models\Term;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -31,7 +31,6 @@ class MainController extends Controller
     {
         $banners = Banner::all();
         $home_categories = Category::where('show_home', 1)->withoutGlobalScope('ordered')->orderBy('sort2', 'asc')->get();
-        $brands = Brand::where('show_home', 1)->orderBy('sort', 'ASC')->get();
         
         $discounted_categories = Category::whereHas('products', function ($query) {
             $query->whereHas('product_variety_details', function ($q) {
@@ -51,12 +50,24 @@ class MainController extends Controller
         ->orderBy('categories.sort2', 'asc')
         ->select('products.*') // مهم برای جلوگیری از تداخل ستون‌ها
         ->get();
+
+        $popular_products = Product::whereHas('product_variety_details', function ($query) {
+                $query->where('stock', '>', 0);
+            })
+            ->whereHas('reviews', function ($query) {
+                $query->where('rate', '>', 0);
+            })
+            ->withAvg('reviews', 'rate')
+            ->orderByDesc('reviews_avg_rate')
+            ->get();
+            
+        $category_banners = CategoryBanner::all();
         
         // dd($discounted_products);
 
         $blogs = Blog::all();
         
-        return view('main.index', compact('banners', 'home_categories', 'brands', 'discounted_products', 'discounted_categories', 'blogs'));
+        return view('main.index', compact('banners', 'home_categories', 'discounted_products', 'discounted_categories', 'blogs', 'popular_products', 'category_banners'));
     }
 
 

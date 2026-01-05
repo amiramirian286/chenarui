@@ -59,7 +59,7 @@ class AuthController extends Controller
         Session::put('phone', $phone);
         Session::put('verification_code', $user->phone_verify_code);
 
-        if (Helper::send_sms(2, $phone, '986111', ['code', 'shopname'], [$verification_code, config('app.shop_name')])) {
+        if (Helper::send_sms(2, $phone, '200250', ['code', 'shopname'], [$verification_code, 'فروشگاه رادوینا'])) {
             return redirect()->route('user.verification');
         } else {
             return redirect()->back()->with('error', 'رمز یکبار مصرف ارسال نشد.');

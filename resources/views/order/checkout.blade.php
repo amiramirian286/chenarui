@@ -110,7 +110,7 @@
                                                 <h4 class="price">{{ number_format(Auth::user()->wallet) }} تومان</h4>
                                             </li>
 
-
+                                            @if(Auth::user()->wallet>($send_price + App\Models\Cart::TotalPrice()))
                                             <li class="list-total">
                                                 <form method="POST" action="{{ route('order.payment.wallet') }}">
                                                     @csrf
@@ -118,6 +118,12 @@
                                                     </button>
                                                 </form>
                                             </li>
+                                            @else
+                                            <li class="list-total">
+                                                <button type="button" disabled class="btn btn-animation" style="    background: #818181 !important;">عدم موجودی
+                                                </button>
+                                            </li>
+                                            @endif
                                         </ul>
                                     </div>
                                 </div>

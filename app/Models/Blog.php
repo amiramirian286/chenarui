@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
-
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 /**
  * Class Blog
  * 
@@ -57,7 +57,7 @@ class Blog extends Model
 
 	public function category()
 	{
-		return $this->belongsTo(Category::class);
+		return $this->belongsTo(Category::class)->withoutGlobalScope(SoftDeletingScope::class);
 	}
 
 	public function tags(): MorphToMany

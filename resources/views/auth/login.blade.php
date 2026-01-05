@@ -28,10 +28,8 @@
                                 <div class="col-12">
                                     <div class="form-floating theme-form-floating log-in-form">
                                         <input type="text" name="phone" class="form-control" id="phone"
-                                            placeholder="شماره تلفن همراه خود را وارد نمائید" pattern="[0-9]{11}"
-                                            oninvalid="document.getElementById('invalids').style.display='block'; 
-                                            setCustomValidity('تکمیل این فیلد ضروری است.')"
-                                            oninput="setCustomValidity('')" required>
+                                            placeholder="شماره تلفن همراه خود را وارد نمائید" 
+                                            >
                                         <label for="phone">شماره تلفن همراه</label>
 
                                         <p class="invalid" id="invalids">وارد کردن شماره تلفن همراه بصورت 11 رقم اجباری است.</p>

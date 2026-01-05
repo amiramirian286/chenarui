@@ -15,7 +15,7 @@
 
 
     @if ($product->categories->first())
-        <x-breadcrumb :title="$product->product_categories->first()->category->title" :category="['فروشگاه', $product->fa_name]" />
+        <x-breadcrumb :title="$product->product_categories->first()->category?->title" :category="['فروشگاه', $product->fa_name]" />
     @else
         <x-breadcrumb :category="['فروشگاه', $product->fa_name]" />
     @endif
@@ -46,7 +46,7 @@
                                                     <div class="slider-image">
                                                         <img src="{{ asset('storage/' . $gallery->image_path) }}"
                                                             data-zoom-image="{{ asset('storage/' . $gallery->image_path) }}"
-                                                            class="img-fluid image_zoom_cls-1 blur-up lazyload"
+                                                            class="img-fluid image_zoom_cls-{{$loop->iteration}} blur-up lazyload"
                                                             alt="">
                                                     </div>
                                                 </div>
@@ -62,6 +62,14 @@
                                                     </div>
                                                 </div>
                                             @endif
+
+                                            <div>
+                                                <div class="slider-image">
+                                                    <img src="{{ asset('storage/' . $product->image_path) }}" id="img-1"
+                                                        data-zoom-image="{{ asset('storage/' . $product->image_path) }}"
+                                                        class=" img-fluid image_zoom_cls-0 blur-up lazyload" alt="">
+                                                </div>
+                                            </div>
 
                                         </div>
                                     </div>
@@ -103,7 +111,6 @@
                             <div class="right-box-contain">
                                 <h2 class="name" style="line-height:30px">{{ $product->fa_name }} </h2>
                                 <h3 class="name" style="color: #747474">{{ $product->en_name }} </h3>
-                                <p> {{ $product->brand->title }} </p>
 
                                 <div class="price-rating">
 
@@ -116,7 +123,7 @@
                                                 {{ number_format($variety->discounted_price) }} تومان
                                                 <del class="text-content"><?= number_format($variety->price) ?>تومان </del>
                                                 @if ($variety->DiscountPercent() > 0)
-                                                    <span class="offer" style="color:#ff9407">(
+                                                    <span class="offer" style="color:#e34348">(
                                                         {{ $variety->DiscountPercent() }} % تخفیف)</span>
                                                 @endif
                                             @endif
@@ -152,9 +159,6 @@
                                 <div class="procuct-contain">
                                     <pre style="text-align: right;">{!! $product->short_des !!}</pre>
 
-                                    <p>تاریخ انقضا:
-                                        {{ $product->expire_date }}
-                                    </p>
 
                                     @if($product->document_path)
                                         <a href="{{ asset('storage/'.$product->document_path) }}">
@@ -187,24 +191,27 @@
                                 </div>
                                 <div class="product-packege">
                                     <div class="product-title">
-                                        <h4>{{ $product->variety->title }}</h4>
+                                        <h4>{{ $product->variety?->title }}</h4>
                                     </div>
                                     <ul class="select-packege">
                                         @foreach ($product->product_variety_details as $i => $variety_detail)
-                                            <span id="stockLsbel"
-                                                style="color: white;background: rgb(255, 44, 44);border-radius: 100%;padding: 5px;font-size: 12px;position: absolute;top: 5px;left: 5px;z-index: 1; visibility: hidden;
-                                                 @if ($i == 0 && $variety_detail->stock == 0) visibility: visible; @endif">ناموجود</span>
-                                            <li
-                                                onclick="changeVariety_price({{ $variety_detail->variety_detail_id }} ,{{ $variety_detail->min }}  , {{ $variety_detail->max }} , {{ $variety_detail->stock }} )">
-                                                <a href="#0" @if ($i == 0) class="active" @endif>
-                                                    @if ($product->variety->have_color == '1')
-                                                        <span
-                                                            style="height: 35px;width: 35px;background-color: {{ $variety_detail->variety_detail->color_code }} ;border: solid 3px #e6e6e6;border-radius: 154px;"></span>
-                                                    @endif
-                                                    {{ $variety_detail->variety_detail->title }}
-                                                </a>
-                                            </li>
+                                            @if ($variety_detail->variety_detail && !$variety_detail->variety_detail->trashed())
+                                                <span id="stockLsbel"
+                                                    style="color: white;background: rgb(255, 44, 44);border-radius: 100%;padding: 5px;font-size: 12px;position: absolute;top: 5px;left: 5px;z-index: 1; visibility: hidden;
+                                                     @if ($i == 0 && $variety_detail->stock == 0) visibility: visible; @endif">ناموجود</span>
+                                                <li
+                                                    onclick="changeVariety_price({{ $variety_detail->variety_detail_id }} ,{{ $variety_detail->min }}  , {{ $variety_detail->max }} , {{ $variety_detail->stock }} )">
+                                                    <a href="#0" @if ($i == 0) class="active" @endif>
+                                                        @if ($product->variety->have_color == '1')
+                                                            <span
+                                                                style="height: 35px;width: 35px;background-color: {{ $variety_detail->variety_detail->color_code }} ;border: solid 3px #e6e6e6;border-radius: 154px;"></span>
+                                                        @endif
+                                                        {{ $variety_detail->variety_detail?->title }}
+                                                    </a>
+                                                </li>
+                                            @endif
                                         @endforeach
+
                                     </ul>
                                 </div>
                             </div>
@@ -423,7 +430,7 @@
                                                             <div class="col-4">
                                                                 <button type="button" onclick="rateCheck()"
                                                                     class="btn btn-warning"
-                                                                    style="background: #fbc22d;padding: 5px 15px;font-size: 15px;">ثبت
+                                                                    style="background: #e34348;padding: 5px 15px;font-size: 15px;color:#fff">ثبت
                                                                     بازخورد
                                                                 </button>
                                                             </div>
@@ -522,23 +529,8 @@
                 <div class="col-xxl-3 col-xl-4 col-lg-5 wow fadeInUp mt-2">
                     <div class="right-sidebar-box">
                         <div class="vendor-box">
-                            <div class="paymnet-option">
-                                <ul style="text-align: center;">
-                                    <li>
-                                        <img src="{{ asset('assets/images/product/1.webp') }}" class="blur-up lazyload"
-                                            alt="">
-                                    </li>
-                                    <li>
-                                        <img src="{{ asset('assets/images/product/2.webp') }}" class="blur-up lazyload"
-                                            alt="">
-                                    </li>
-                                    <li>
-                                        <img src="{{ asset('assets/images/product/3.webp') }}" class="blur-up lazyload"
-                                            alt="">
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="vendor-list">
+                            
+                            {{--<div class="vendor-list">
                                 <ul>
                                     <li>
                                         <div class="address-contact">
@@ -546,7 +538,7 @@
                                                 style="height:20px" alt="gauarantee" />
                                             <h5>تضمین کیفیت :
                                                 <span class="text-content mt-2" style="font-size: 13px;">
-                                                    بررسی و کنترل نهایی توسط دکتر داروساز
+                                                    بررسی و کنترل نهایی توسط فروشگاه رادوینا
                                                 </span>
                                             </h5>
                                         </div>
@@ -557,7 +549,7 @@
                                                 style="height:20px" alt="originality" />
                                             <h5>اصالت کالا :
                                                 <span class="text-content mt-2" style="font-size: 13px;">
-                                                    دارای مجوز رسمی از سازمان غذا و دارو
+                                                    تضمین اصالت و سلامت کالا توسط فروشگاه رادوینا
                                                 </span>
                                             </h5>
                                         </div>
@@ -592,7 +584,7 @@
                                     </li>
                                 </ul>
                             </div>
-                            <hr>
+                            <hr>--}}
                             <form action="{{ route('cart.update') }}" method="post" id="cart1">
                                 @csrf
                                 <input name="sub_variety_id"
@@ -625,9 +617,9 @@
                                             </button>
                                         </div>
                                     </div>
-                                    <button style="background:#ff9407 " type="button" name="cart"
+                                    <button style="background:#e34348 " type="button" name="cart"
                                         onclick="checkQ(1)" id="btncart1"
-                                        class="btn btn-md cart-button text-black w-100">افزودن به سبد
+                                        class="btn btn-md cart-button text-white w-100">افزودن به سبد
                                         خرید</button>
                                 </div>
                             </form>
@@ -667,7 +659,7 @@
                 </div><br>
                 @foreach ($product->tags as $tag)
                     <span style="border: solid 1px #5d6676; padding: 5px 15px; margin: 5px; border-radius: 5px;">
-                        {{ $tag->title }}
+                        {{ $tag?->title }}
                     </span>
                 @endforeach
             </div>

@@ -211,11 +211,11 @@ class OrderController extends Controller
             $user_name = Auth::user()->fname . ' ' . Auth::user()->lname.' عزیز';
         }
         Helper::insert_transaction(Auth::id(), $order->id, $price, $type, '100', time() . rand(100, 99) . Auth::id());
-        Helper::send_sms(2, Auth::user()->phone, 168616, ['fname', 'id'], [$user_name, $order->id]);
+        Helper::send_sms(2, Auth::user()->phone, 562960, ['fname', 'id'], [$user_name, $order->id]);
 
         $contact_sms = Contact::where('type', 'sms')->first();
         if ($contact_sms) {
-            Helper::send_sms(2, $contact_sms->name, 489178, ['SHOPNAME', 'ID'], [config('app.shop_name'), $order->id]);
+            Helper::send_sms(2, $contact_sms->name, 922494, ['SHOPNAME', 'ID'], [config('app.shop_name'), $order->id]);
         }
 
         if (isset($order_detail) && isset($order->id)) {

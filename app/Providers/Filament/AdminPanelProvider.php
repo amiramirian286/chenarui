@@ -28,7 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->profile()
-            ->favicon(asset('assets/images/favicon/1.png'))
+            ->favicon(asset('assets/images/favicon.png'))
             ->colors([
                 'primary' => Color::Indigo,
             ])

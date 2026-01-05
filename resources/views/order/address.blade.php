@@ -350,13 +350,13 @@
                                                 </span>
                                             </label>
                                             <div id="map"
-                                                style="width: 100%;height: 90%; border-radius: 20px 20px 0 0;">
+                                                style="width: 100%;height: 90%; border-radius: 20px 20px 0 0;z-index: 1;">
                                             </div>
                                             <button type="button" id="again" onclick="againn()"
                                                 style="border: none;background: #dfdfdf;width: 100%;margin-bottom: 50px;border-radius: 0 0 20px 20px;">انتخاب
                                                 مجدد</button>
                                             <button type="button" id="" onclick="locate()"
-                                                style="background: #ffffff;position: absolute;right: 20px;top: 40px !important;z-index: 900;border: grey solid 0.5px; width: 40px;height: 40px;margin-bottom: 50px;border-radius: 4px;">
+                                                style="background: #ffffff;position: absolute;right: 20px;top: 40px !important;z-index: 1;border: grey solid 0.5px; width: 40px;height: 40px;margin-bottom: 50px;border-radius: 4px;">
                                                 <img src="{{asset('assets/images/inner-page/location.png')}}"
                                                     style="width: 30px"> </button>
                                             <input required type="hidden" id="lat" name="lat"

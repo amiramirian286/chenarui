@@ -19,8 +19,6 @@ use Illuminate\Support\Str;
  * @property int $id
  * @property string|null $fa_name
  * @property string|null $en_name
- * @property string|null $expire_date
- * @property int $brand_id
  * @property int $variety_id
  * @property string|null $audio_path
  * @property string|null $video_path
@@ -33,7 +31,6 @@ use Illuminate\Support\Str;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * 
- * @property Brand $brand
  * @property Variety $variety
  * @property Collection|Cart[] $carts
  * @property Collection|OrderDetail[] $order_details
@@ -50,15 +47,12 @@ class Product extends Model
 	protected $table = 'products';
 
 	protected $casts = [
-		'brand_id' => 'int',
 		'variety_id' => 'int'
 	];
 
 	protected $fillable = [
 		'fa_name',
 		'en_name',
-		'expire_date',
-		'brand_id',
 		'variety_id',
 		'audio_path',
 		'video_path',
@@ -70,11 +64,6 @@ class Product extends Model
 		'code',
 		'meta'
 	];
-
-	public function brand()
-	{
-		return $this->belongsTo(Brand::class);
-	}
 
 	public function variety()
 	{
@@ -215,5 +204,19 @@ class Product extends Model
 		}
 
         return $variety;
+    }
+    
+    public function minFinalPrice()
+    {
+        return $this->product_variety_details()
+            ->where('stock', '>', 0)
+            ->min('final_price');
+    }
+    
+    public function maxFinalPrice()
+    {
+        return $this->product_variety_details()
+            ->where('stock', '>', 0)
+            ->max('final_price');
     }
 }

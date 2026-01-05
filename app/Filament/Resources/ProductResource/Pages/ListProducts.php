@@ -15,12 +15,12 @@ class ListProducts extends ListRecords
     {
         return [
             Actions\CreateAction::make(),
-            Action::make('custom_link')
-                ->label('اکسل قیمت گذاری')
-                ->url(route('excel.product')) // لینک موردنظر
-                ->color('primary') // رنگ دکمه (optional)
-                ->icon('heroicon-o-document-text') // آیکون (optional)
-                ->openUrlInNewTab(), // باز شدن در تب جدید
+            // Action::make('custom_link')
+            //     ->label('اکسل قیمت گذاری')
+            //     ->url(route('excel.product')) // لینک موردنظر
+            //     ->color('primary') // رنگ دکمه (optional)
+            //     ->icon('heroicon-o-document-text') // آیکون (optional)
+            //     ->openUrlInNewTab(), // باز شدن در تب جدید
         ];
     }
 }

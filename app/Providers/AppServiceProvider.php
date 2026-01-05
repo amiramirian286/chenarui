@@ -39,7 +39,7 @@ class AppServiceProvider extends ServiceProvider
         
         View::composer('*', function ($view) {
             $data = [
-                'shop_name' => 'داروخانه دکتر سفید‌پی',
+                'shop_name' => 'فروشگاه رادوینا',
                 'contacts' => Contact::all(),
                 'socials' => Social::all(),
                 'header_phone' => Contact::where('type','phone')->first(),

@@ -182,6 +182,6 @@
         </div>
     </section>
     <section class="contact-box-section mb-5 pt-0">
-        <iframe title="google map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4576.861364202237!2d51.43932850907939!3d35.79183832502308!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e0500545177b5%3A0x8a1815c9dd60f026!2zRHIuIFNlZmlkcGV5IFBoYXJtYWN5INiv2KfYsdmI2K7Yp9mG2Ycg2K_aqdiq2LEg2LPZgduM2K_ZvtuM!5e0!3m2!1sen!2suk!4v1726920775090!5m2!1sen!2suk" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.6101034349276!2d51.41638045807931!3d35.66197668185128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e01e1f4da0ef3%3A0xcae80abbed0aaeee!2z2KfYs9iq2KfZhiDYqtmH2LHYp9mG2Iwg2KrZh9ix2KfZhtiMINmF2YbYt9mC2Ycg27HbstiMINiu24zYp9io2KfZhiDYrtuM2KfZhdiMINin24zYsdin2YY!5e0!3m2!1sfa!2sus!4v1751878840851!5m2!1sfa!2sus" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
 @endsection

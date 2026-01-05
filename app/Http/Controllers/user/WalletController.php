@@ -35,11 +35,11 @@ class WalletController extends Controller
         if ($wallet >= 5000) {
 
             if ($wallet < 5000) {
-                return redirect()->route('user.wallet')->with('error', 'پرداخت از طریق درگاه برای مبالغ زیر 5,000 تومان مجاز نمی‌باشد.');
+                return redirect()->back()->with('error', 'پرداخت از طریق درگاه برای مبالغ زیر 5,000 تومان مجاز نمی‌باشد.');
             }
 
             if ($wallet > 99000000) {
-                return redirect()->route('user.wallet')->with('error', 'پرداخت از طریق درگاه برای مبالغ بالای 99,000,000 تومان مجاز نمی‌باشد.');
+                return redirect()->back()->with('error', 'پرداخت از طریق درگاه برای مبالغ بالای 99,000,000 تومان مجاز نمی‌باشد.');
             }
             $transaction_id = time() . rand(100, 99) . $user_id;
             $invoice = (new Invoice)->amount($wallet)->transactionId($transaction_id);

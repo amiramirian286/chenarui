@@ -10,7 +10,6 @@ use App\Filament\Resources\ProductResource\RelationManagers\ProductCategoriesRel
 use App\Filament\Resources\ProductResource\RelationManagers\ProductFeaturesRelationManager;
 use App\Filament\Resources\ProductResource\RelationManagers\ReviewsRelationManager;
 use App\Filament\Resources\ProductResource\RelationManagers\VarietyDetailsRelationManager;
-use App\Models\Brand;
 use App\Models\Product;
 use App\Models\ProductVarietyDetail;
 use App\Models\Variety;
@@ -54,10 +53,7 @@ class ProductResource extends Resource
                     ->maxLength(100)
                     ->label('نام انگلیسی محصول'),
 
-                Forms\Components\TextInput::make('expire_date')
-                    ->required()
-                    // ->mask('9999/99/99')
-                    ->label('تاریخ انقضا'),
+   
 
 
                     // Forms\Components\DatePicker::make('moderated_at')
@@ -65,16 +61,6 @@ class ProductResource extends Resource
 
 
 
-                Forms\Components\Select::make('brand_id')
-                    ->options(
-                        function () {
-                            return Brand::all()->pluck('title', 'id');
-                        }
-                    )
-                    ->required()
-                    ->searchable()
-                    ->preload()
-                    ->label('برند'),
 
                 Forms\Components\Select::make('variety_id')
                     ->options(
@@ -169,8 +155,6 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('id')->label('شناسه محصول')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('fa_name')->label('نام فارسی')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('en_name')->label('نام انگلیسی')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('expire_date')->label('تاریخ انقضا')->sortable(),
-                Tables\Columns\TextColumn::make('brand.title')->label('برند')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('variety.title')->label('نوع')->sortable(),
             ])
             ->filters([
@@ -182,7 +166,6 @@ class ProductResource extends Resource
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
 
                     Tables\Actions\BulkAction::make('setStockToZero')
                         ->label('صفر کردن موجودی')
@@ -202,7 +185,7 @@ class ProductResource extends Resource
     {
         return [
             VarietyDetailsRelationManager::class,
-            ProductFeaturesRelationManager::class,
+            // ProductFeaturesRelationManager::class,
             ProductCategoriesRelationManager::class,
             TagsRelationManager::class,
             GalleriesRelationManager::class,

@@ -3,7 +3,7 @@
     تازه ها
 @endsection
 @section('content')
-    <x-breadcrumb title="تازه‌ها" :category="['تازه‌ها']" />
+    <x-breadcrumb title="مقالات" :category="['مقالات']" />
     <section class="blog-section section-b-space">
         <div class="container-fluid-lg">
             <div class="row g-4">
@@ -31,7 +31,7 @@
                                     <button class="accordion-button" type="button" data-bs-toggle="collapse"
                                         data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true"
                                         aria-controls="panelsStayOpen-collapseOne">
-                                        پست های اخیر
+                                        مقالات اخیر
                                     </button>
                                 </h2>
                                 <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show"

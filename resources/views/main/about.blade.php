@@ -21,7 +21,7 @@
                                 <div class="fresh-image-2">
                                     <div>
                                         <img src="{{ asset('storage/'.$about->image) }}" class="bg-img blur-up lazyload"
-                                            alt="درباره داروخانه دکتر سفیدپی بیشتر بدانید">
+                                            alt="درباره فروشگاه رادوینا بیشتر بدانید">
                                     </div>
                                 </div>
                             </div>
@@ -51,7 +51,7 @@
                                     </div>
                                     <div>
                                         <img src="{{ asset('assets/images/leaf.svg') }}" style="width:30px" />
-                                        <p>لوازم آرایشی و بهداشتی اورجینال</p>
+                                        <p>اصالت کالا</p>
                                     </div>
                                     <div>
                                         <img src="{{ asset('assets/images/0x3D3vALVqIFKhN7l6T0ov9m5wISjycEEk2A5M6b.png') }}" style="width:30px" />
@@ -78,7 +78,7 @@
                 <div class="col-12">
                     <div class="about-us-title text-center">
                         <h2>چرا {{ $shop_name }}؟</h2>
-                        <h3 class="center">چه چیزی {{ $shop_name }} را به داروخانه مورد اعتماد شما تبدیل کرده است؟</h3>
+                        <h3 class="center">چه چیزی {{ $shop_name }} را به فروشگاه مورد اعتماد شما تبدیل کرده است؟</h3>
                     </div>
 
                     <div class="slider-3_1 product-wrapper">
@@ -89,7 +89,7 @@
                                 </div>
                                 <h4>سالها تجربه</h4>
                                 <p>
-                                    با سالها تجربه در زمینه داروخانه و مشاوره دارویی و بهداشتی به بیماران، توانسته ایم
+                                    با سالها تجربه در زمینه فروش و مشاوره فروش پارچه به مشتریان، توانسته ایم
                                     سالها تجربه اندوخته را به کار گیریم، تا حداکثر رضایت را برای شما حاصل کنیم. </p>
                             </div>
                         </div>
@@ -97,15 +97,13 @@
                         <div>
                             <div class="clint-contain">
                                 <div class="client-icon">
-                                    <img src="{{ asset('assets/svg/3/buy.svg') }}" class="blur-up lazyload" alt="برندهای معتبر">
+                                    <img src="{{ asset('assets/svg/3/buy.svg') }}" class="blur-up lazyload" alt="پارچه های متنوع">
                                 </div>
-                                <h4>فروش معتبرترین برندهای بهداشتی</h4>
+                                <h4>فروش زیبا ترین و متنوع ترین پارچه ها</h4>
                                 <p>
-                                    {{ $shop_name }} تنها برندهای مورد اعتماد، اصل و دارای مجوزهای لازم را، که از
-                                    سلامت
-                                    و کارائی آنها اطمینان کامل دارد، به فروش می رساند. ما به سلامت شما اهمیت می دهیم.
-
-
+                                    پارچه‌های خاص {{ $shop_name }}، ترکیبی از طرح‌های منحصربه‌فرد و کیفیت بی‌نظیر هستند که به هر دوختی جلوه‌ای لوکس و متمایز می‌بخشند.
+                                    <br>
+                                    با انتخاب این پارچه‌ها، نه‌تنها زیبایی پوشاکتان را تضمین می‌کنید، بلکه حس متفاوت بودن را نیز تجربه خواهید کرد.
                                 </p>
                             </div>
                         </div>
@@ -117,7 +115,7 @@
                                 </div>
                                 <h4>حداکثر رضایت مشتریان</h4>
                                 <p>
-                                    با ارائه مشاوره های دارویی و بهداشتی رایگان و اهمیت به نیازها و خواسته های شما، و
+                                    با ارائه مشاوره های فروش پارچه و اهمیت به نیازها و خواسته های شما، و
                                     احترام ۱۰۰ درصدی به مشتریان، بیشترین رضایت خاطر را برای مشتریان خود فراهم نموده ایم.
                                 </p>
                             </div>
@@ -129,7 +127,13 @@
     </section>
     <!-- Client Section End -->
 
-
+<style>
+    .slick-slider .slick-track, .slick-slider .slick-list {
+    -webkit-transform: translate3d(0, 0, 0) !important;
+    transform: translate3d(0, 0, 0);
+    margin-bottom: 5px;
+}
+</style>
 
     <!-- Blog Section Start -->
     <section class="section-lg-space">

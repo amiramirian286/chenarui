@@ -53,15 +53,15 @@ class EditWithdrawal extends EditRecord
         
 
                 Helper::insert_transaction($record->user_id, null, $record->price, 4, '100', rand(10000, 99999) . $record->user_id);
-                Helper::send_sms(2, $record->user->phone, 656767, ['name', 'id'], [$name, $record->id]);
+                Helper::send_sms(2, $record->user->phone, 669531, ['name', 'id'], [$name, $record->id]);
             }
             if ($data['status'] == 2) {
                 // Helper::insert_transaction($record->user_id, null, $record->price, 4, '100', rand(10000, 99999) . $record->user_id);
-                Helper::send_sms(3, $record->user->phone, 967599, ['name', 'price', 'id'], [$name, number_format($record->price), $record->id]);
+                Helper::send_sms(3, $record->user->phone, 379391, ['name', 'price', 'id'], [$name, number_format($record->price), $record->id]);
             }
             if ($data['status'] == 1) {
                 // Helper::insert_transaction($record->user_id, null, $record->price, 4, '100', rand(10000, 99999) . $record->user_id);
-                Helper::send_sms(2, $record->user->phone, 536172, ['name', 'price'], [$name, number_format($record->price)]);
+                Helper::send_sms(2, $record->user->phone, 553963, ['name', 'price'], [$name, number_format($record->price)]);
             }
 
         }

@@ -79,17 +79,6 @@ class VarietyDetailsRelationManager extends RelationManager
                     ->numeric()
                     ->maxLength(255),
 
-                Forms\Components\TextInput::make('sepid_id')
-                    ->label('شناسه سپید')
-                    ->required()
-                    ->numeric()
-                    ->maxLength(255),
-
-                Forms\Components\TextInput::make('count')
-                    ->label('تعداد در بسته')
-                    ->required()
-                    ->numeric()
-                    ->maxLength(255),
             ]);
     }
 

@@ -55,11 +55,7 @@ class SendResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make()->hidden(
-                    function($record){
-                        return $record->has_order();
-                    }
-                ),
+                Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make()->hidden(
                     function($record){
                         return $record->has_order();
@@ -68,7 +64,7 @@ class SendResource extends Resource
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+                    // Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
     }

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('variety_details', function (Blueprint $table) {
-            $table->bigInteger('price');
+            $table->bigInteger('price')->nullable();
         });
     }
 

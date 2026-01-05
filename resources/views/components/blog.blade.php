@@ -9,8 +9,8 @@
         </div>
 
         <a href="{{ route('blog-detail',$blog->id) }}" target="_blank" class="blog-detail d-block" aria-label="blog">
-            <h3 style="color: black !important;">{{ $blog->title }}</h3>
-            <h4 style="color: black !important;">{!! Str::words(strip_tags($blog->des), 10, ' ...') !!}</h4>
+            <h4 style="color: black !important;font-family: 'yekanBakhFat';" class="mb-2 text-truncate">{{ $blog->title }}</h4>
+            <p style="color: black !important;">{!! Str::words(strip_tags($blog->des), 10, ' ...') !!}</p>
         </a>
     </div>
 </div>

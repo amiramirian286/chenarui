@@ -15,11 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('fa_name')->nullable();
             $table->string('en_name')->nullable();
-            $table->string('expire_date')->nullable();
             $table->string('code')->nullable();
-
-            $table->unsignedBigInteger('brand_id');
-            $table->foreign('brand_id')->references('id')->on('brands')->onDelete('cascade');
 
             $table->unsignedBigInteger('variety_id');
             $table->foreign('variety_id')->references('id')->on('varieties')->onDelete('cascade');

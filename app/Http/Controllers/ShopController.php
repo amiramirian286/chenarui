@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -65,13 +64,7 @@ class ShopController extends Controller
                 });
             }
 
-            // *****
-            // if ($request->brand) {
-            //     $req_brand = $request->brand;
-            //     if($request->sort){$req_brand = json_decode($req_brand = $request->brand,true);}
-
-            //     $products = $products->whereIn('brand_id', $req_brand);
-            // }
+            
         }
 
         if ($request->sort) {
@@ -80,8 +73,6 @@ class ShopController extends Controller
                     $products = $products->orderByDesc('id');
                     break;
                 case 'low':
-              
-
                     $products = $products->select('*')
                         ->selectSub(function ($query) {
                             $query->selectRaw('MIN(final_price)')
@@ -90,10 +81,7 @@ class ShopController extends Controller
                                 ->whereNull('deleted_at');
                         }, 'min_price') 
                         ->orderBy('min_price', 'ASC');
-
                     break;
-
-
                 case 'high':
                     $products = $products->select('*')
                         ->selectSub(function ($query) {
@@ -105,17 +93,25 @@ class ShopController extends Controller
                         ->orderBy('min_price', 'DESC');
                     break;
                 case 'off':
-                    $products = $products->whereHas('product_variety_details', function ($query) {
-                        $query->whereNotNull('discounted_price');
-                    });
+                    $products = $products
+                        ->select('*')
+                        ->selectSub(function ($query) {
+                            $query->selectRaw('MAX((price - discounted_price) / price * 100)')
+                                ->from('product_variety_details')
+                                ->whereColumn('product_variety_details.product_id', 'products.id')
+                                ->whereNotNull('discounted_price')
+                                ->whereNull('deleted_at');
+                        }, 'max_discount_percent')
+                        ->orderByDesc('max_discount_percent');
+                    // $products = $products->whereHas('product_variety_details', function ($query) {
+                    //     $query->whereNotNull('discounted_price');
+                    // });
                     break;
                 case 'aToz':
                     $products = $products->orderBy('fa_name');
                     break;
                 case 'rating':
-                    $products = $products->with(['reviews' => function ($query) {
-                        $query->orderByDesc('rate');
-                    }]);
+                    $products = $products->withAvg('reviews', 'rate')->orderByDesc('reviews_avg_rate');
                     break;
             }
         } else {
@@ -128,10 +124,7 @@ class ShopController extends Controller
             ->paginate(12)
             ;
 
-        
-        $brands = Brand::all();
-
-        return view('shop.shop', compact('products', 'category', 'categories', 'brands'));
+        return view('shop.shop', compact('products', 'category', 'categories'));
     }
 
 
@@ -149,9 +142,6 @@ class ShopController extends Controller
                             ->orWhere('en_name', 'LIKE', "%{$word}%")
                             ->orWhere('short_des', 'LIKE', "%{$word}%")
                             ->orWhere('long_des', 'LIKE', "%{$word}%")
-                            ->orWhereHas('brand', function ($q2) use ($word) {
-                                $q2->where('title', 'LIKE', "%{$word}%");
-                            })
                             ->orWhereHas('categories', function ($q3) use ($word) {
                                 $q3->where('title', 'LIKE', "%{$word}%");
                             });

@@ -51,7 +51,7 @@
                                                 <div class="col-lg-6" style="display: flex; flex-direction: column;">
                                                     <label class="mb-2">مبلغ شارژ (تومان)</label>
                                                     <input type="number" id="mainUpWallet" required name="wallet"
-                                                        min="10000" max="100000000" placeholder="مبلغ را وارد نمائید"
+                                                        placeholder="مبلغ را وارد نمائید"
                                                         style="border: none; background: #f8f8f8; padding: 15px; border-radius: 49px; width: 50%; box-shadow: 1px 1px 3px #00000026;"
                                                         oninvalid="setCustomValidity('حداقل مبلغ شارژ 10,000 تومان می‌باشد.'); document.getElementById('invalid1').style.display='block' "
                                                         oninput="setCustomValidity('')" />

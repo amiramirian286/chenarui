@@ -41,12 +41,12 @@ class AddressController extends Controller
             'name' => 'required|string|max:70',
             'fname' => 'required|string|max:70',
             'lname' => 'required|string|max:70',
-            'lat' => 'required|string|max:255',
-            'lng' => 'required|string|max:255',
-            'number' => 'required',
+            'lat' => 'required|numeric',
+            'lng' => 'required|numeric',
+            'number' => 'required|numeric',
             'phone' => 'required|digits:11',
             'postcode' => 'required|digits:10',
-            'unit' => 'required',
+            'unit' => 'required|numeric',
         ]);
 
         $address = new Address;

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\VarietyResource\RelationManagers;
 
+use App\Models\ProductVarietyDetail;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -9,6 +10,8 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Livewire\Component as Livewire;
+use phpDocumentor\Reflection\Types\Null_;
 
 class VarietyDetailsRelationManager extends RelationManager
 {
@@ -24,6 +27,9 @@ class VarietyDetailsRelationManager extends RelationManager
                     ->label('نام آیتم')
                     ->required()
                     ->maxLength(255),
+                Forms\Components\TextInput::make('price')
+                    ->label('قیمت (تومان)')
+                    ->numeric(),
                 Forms\Components\TextInput::make('color_code')
                     ->label('کد رنگ')
                     ->required()
@@ -35,8 +41,7 @@ class VarietyDetailsRelationManager extends RelationManager
                         }else{
                             return false;
                         }
-                    })
-                    ,
+                    }),
             ]);
     }
 
@@ -47,6 +52,9 @@ class VarietyDetailsRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\TextColumn::make('title')
                     ->label('نام آیتم'),
+                Tables\Columns\TextColumn::make('price')
+                    ->default('--')
+                    ->label('قیمت (تومان)'),
                 Tables\Columns\TextColumn::make('color_code')
                     ->label('کد رنگ')
                     ->getStateUsing(fn($record) => $record->color_code)
@@ -60,24 +68,33 @@ class VarietyDetailsRelationManager extends RelationManager
                         }
                     }),
             ])
+            ->headerActions([
+                Tables\Actions\CreateAction::make()
+                    ->after(function ($record) {
+                        ProductVarietyDetail::where('variety_detail_id', $this->ownerRecord->id)
+                            ->update(['price' => $this->ownerRecord->price]);
+                    }),
+            ])
+            
+            ->actions([
+                Tables\Actions\EditAction::make()
+                    ->after(function ($record, $data) {
+                        ProductVarietyDetail::where('variety_detail_id', $record->id)
+                            ->update([
+                                'price' => $data['price'],
+                                'discounted_price' => null,
+                                'final_price' => $data['price']
+                            ]);
+                    }),
+            
+                Tables\Actions\DeleteAction::make()
+                    ->hidden(fn ($record) => $record->has_order()),
+            ])
+
             ->filters([
                 //
             ])
-            ->headerActions([
-                Tables\Actions\CreateAction::make(),
-            ])
-            ->actions([
-                Tables\Actions\EditAction::make()->hidden(
-                    function ($record) {
-                        return $record->has_order();
-                    }
-                ),
-                Tables\Actions\DeleteAction::make()->hidden(
-                    function ($record) {
-                        return $record->has_order();
-                    }
-                ),
-            ])
+           
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),

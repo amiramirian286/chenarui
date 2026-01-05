@@ -41,7 +41,8 @@ class VarietyDetail extends Model
 	protected $fillable = [
 		'variety_id',
 		'title',
-		'color_code'
+		'color_code',
+		'price'
 	];
 
 	public function variety()
