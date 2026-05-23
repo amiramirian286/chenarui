@@ -31,11 +31,9 @@ class OrderDetailsRelationManager extends RelationManager
         return $table
             // ->recordTitleAttribute('price')
             ->columns([
-                Tables\Columns\TextColumn::make('product.fa_name')->label('نام فارسی محصول'),
-                Tables\Columns\TextColumn::make('product.en_name')->label('نام انگلیسی محصول'),
-                Tables\Columns\TextColumn::make('product.id')->label('شناسه محصول'),
-                Tables\Columns\TextColumn::make('variety_detail.variety.title')->label('تنوع محصول'),
-                Tables\Columns\TextColumn::make('variety_detail.title')->label('جزئيات تنوع انتخابی'),
+                Tables\Columns\TextColumn::make('product_name')->label('نام خدمت'),
+                Tables\Columns\TextColumn::make('product_id')->label('شناسه خدمت'),
+                Tables\Columns\TextColumn::make('variant_summary')->label('مشخصات تنوع انتخابی'),
                 Tables\Columns\TextColumn::make('quantity')->label('تعداد'),
                 Tables\Columns\TextColumn::make('price')->numeric()->label('مبلغ اصلی')->searchable()
                     ->getStateUsing(function ($record) {

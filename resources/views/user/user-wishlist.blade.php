@@ -26,7 +26,7 @@
                                                 <thead>
                                                     <tr>
                                                         <th scope="col">تصویر</th>
-                                                        <th scope="col">نام محصول</th>
+                                                        <th scope="col">نام خدمت</th>
                                                         <th scope="col">حذف</th>
                                                     </tr>
                                                 </thead>

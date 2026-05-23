@@ -8,13 +8,13 @@ use App\Filament\Resources\BlogResource\RelationManagers\TagsRelationManager;
 use App\Models\Blog;
 use App\Models\Category;
 use Filament\Forms;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Mohamedsabil83\FilamentFormsTinyeditor\Components\TinyEditor;
 
 class BlogResource extends Resource
 {
@@ -82,17 +82,21 @@ class BlogResource extends Resource
                     ->columnSpanFull()
                     ->label('توضیحات کوتاه'),
 
-                TinyEditor::make('des')->toolbarSticky(true)->showMenuBar()
+                RichEditor::make('des')
 
                     ->columnSpanFull()
                     ->required()
                     ->label('توضیحات'),
+                
 
-
-                // Forms\Components\RichEditor::make('des')
-                //     ->required()
-                //     ->columnSpanFull()
-                //     ->label('توضیحات'),
+                Forms\Components\ToggleButtons::make('impo')
+                    ->label('نمایش در مقالات مهم')
+                    ->options([
+                        0 => 'نمایش داده نشود',
+                        1 => 'نمایش داده شود',
+                    ])
+                    ->inline()
+                    ->required(),
 
                 Forms\Components\Textarea::make('meta')
                     ->columnSpanFull()

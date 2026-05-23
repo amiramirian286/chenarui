@@ -38,7 +38,7 @@
                                  بیشترین تخفیف
                                  @break
                              @case('aToz')
-                                 نام محصول (ترتیب حروف الفبا)
+                                 نام خدمت (ترتیب حروف الفبا)
                                  @break
                              @case('rating')
                                  محبوب‌‌ترین
@@ -65,7 +65,7 @@
                         <a class="dropdown-item" id="off" onclick="Sort('off')">بیشترین تخفیف</a>
                     </li>
                     <li>
-                        <a class="dropdown-item" id="aToz" onclick="Sort('aToz')">نام محصول (ترتیب حروف الفبا)</a>
+                        <a class="dropdown-item" id="aToz" onclick="Sort('aToz')">نام خدمت (ترتیب حروف الفبا)</a>
                     </li>
                     <li>
                         <a class="dropdown-item" id="rating" onclick="Sort('rating')">محبوب‌‌ترین</a>

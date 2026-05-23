@@ -5,7 +5,7 @@
 @section('content')
 
 
-    <x-breadcrumb title="سبد خرید" :category="['فروشگاه', 'سبد‌خرید']" />
+    <x-breadcrumb title="سبد خرید" :category="['خدمات', 'سبد‌خرید']" />
 
     <section class="checkout-section section-b-space">
         <div class="container-fluid-lg">
@@ -64,22 +64,16 @@
                                                 <tbody>
 
                                                     @foreach ($carts as $cart)
-                                                        <input name="variety_detail_id[]"
-                                                            value="{{ $cart->variety_detail_id }}" id="final_subVarId"
-                                                            type="hidden" />
-                                                        <input name="product_id[]" value="{{ $cart->product->id }}"
-                                                            id="" type="hidden" />
-                                                        <input name="cart_id[]" value="{{ $cart->id }}" id=""
-                                                            type="hidden" />
+                                                        
 
-                                                            {{-- {{dd($cart->priceDown())}} --}}
-                                                        @if ($cart->priceDown() || $cart->priceUp())
+
+                                                        {{-- @if ($cart->priceDown() || $cart->priceUp())
                                                             <tr class="product-box-contain">
                                                                 @if ($cart->priceUp())
                                                                     <td style="padding-bottom: 0;border: none;">
                                                                         <p class="price-up">
                                                                             <i class="fa-solid fa-arrow-up"></i>
-                                                                            این محصول {{ $cart->priceUp() }} تومان افزایش
+                                                                            این خدمت {{ $cart->priceUp() }} تومان افزایش
                                                                             قیمت
                                                                             داشته است.
                                                                         </p>
@@ -90,7 +84,7 @@
                                                                     <td style="padding-bottom: 0;border: none;">
                                                                         <p class="price-down">
                                                                             <i class="fa-solid fa-arrow-down"></i>
-                                                                            این محصول {{ $cart->priceDown() }} تومان کاهش
+                                                                            این خدمت {{ $cart->priceDown() }} تومان کاهش
                                                                             قیمت
                                                                             داشته است.
                                                                         </p>
@@ -98,8 +92,28 @@
                                                                 @endif
 
                                                             </tr>
-                                                            @endif
-                                                            {{ $cart->priceUpdated() }}
+                                                        @endif --}}
+
+                                                        @php
+
+                                                            if ($cart->product_variant_id) {
+                                                                $product_variant = App\Models\ProductVariant::where(
+                                                                    'product_id',
+                                                                    $cart->product_id,
+                                                                )->find($cart->product_variant_id);
+                                                            }
+                                                            $max = $cart->product_variant_id
+                                                                ? min(
+                                                                    $product_variant->max_order,
+                                                                    $product_variant->stock + $cart->quantity,
+                                                                )
+                                                                : min(
+                                                                    $cart->product->base_stock + $cart->quantity,
+                                                                    $cart->product->base_max_order,
+                                                                );
+
+                                                        @endphp
+                                                        {{ $cart->priceUpdated() }}
                                                         <tr class="product-box-contain">
                                                             <td class="product-detail">
                                                                 <div class="product border-0">
@@ -115,14 +129,21 @@
                                                                                 <a
                                                                                     href="{{ route('product.detail', ['id' => $cart->product->id]) }}">{{ $cart->product->fa_name }}</a>
                                                                             </li>
-
                                                                             <li class="text-content"><span
                                                                                     class="text-title">
                                                                                     {{ $cart->product->en_name }}</span>
                                                                             </li>
-
                                                                             <li class="text-content">
-                                                                                {{ $cart->variety_detail->variety->title . ' : ' . $cart->variety_detail->title }}
+
+                                                                                @if ($cart->product_variant_id)
+                                                                                    @foreach ($product_variant->product_variant_details as $detail)
+                                                                                        {{ $detail->product_variety_detail->variety_detail->variety->title }}:
+                                                                                        {{ $detail->product_variety_detail->variety_detail->title }}
+                                                                                        @if (!$loop->last)
+                                                                                            |
+                                                                                        @endif
+                                                                                    @endforeach
+                                                                                @endif
                                                                             </li>
 
 
@@ -133,19 +154,14 @@
 
                                                             <td class="price">
                                                                 <h4 class="table-title text-content mb-1">قیمت هر عدد</h4>
-
                                                                 <h5>
-                                                                    @if ($cart->productVariety->discounted_price)
-                                                                        {{ number_format($cart->productVariety->discounted_price) }}
-                                                                        تومان
-                                                                        <del class="text-content"
-                                                                            style="font-size:12px"><?= number_format($cart->productVariety->price) ?>تومان
-                                                                        </del>
-                                                                    @else
-                                                                        {{ number_format($cart->productVariety->price) }}
-                                                                        تومان
-                                                                    @endif
+                                                                    {{ number_format($cart->price) }} تومان
                                                                 </h5>
+                                                                @if ($cart->original_price > $cart->price)
+                                                                    <del class="text-content"
+                                                                        style="font-size:12px"><?= number_format($cart->original_price) ?>تومان
+                                                                    </del>
+                                                                @endif
 
                                                             </td>
 
@@ -157,27 +173,30 @@
 
                                                                             <button type="button" class="qty-left-minus"
                                                                                 data-type="minus" data-field=""
-                                                                                onclick="changePrices('-1', '{{ $cart->productVariety->min }}','{{ $cart->productVariety->max }}','{{ $cart->id }}', '{{ $cart->productVariety->discounted_price }}', '{{ $cart->productVariety->price }}')"
+                                                                                onclick="changePrices('-1', '1','{{ $max }}','{{ $cart->id }}', '{{ $cart->original_price }}', '{{ $cart->price }}')"
                                                                                 id="minusBTN{{ $cart->id }}"
-                                                                                title="حداقل میزان سفارش این محصول  {{$cart->productVariety->min}}  می‌باشد "
-                                                                                @if ($cart->productVariety->min == $cart->quantity) disabled @endif>
+                                                                                title="حداقل میزان سفارش این خدمت  1  می‌باشد "
+                                                                                @if (1 == $cart->quantity) disabled @endif>
                                                                                 <i class="fa fa-minus"
                                                                                     aria-hidden="true"></i>
                                                                             </button>
 
                                                                             <input
-                                                                                class="form-control input-number qty-input"
-                                                                                type="text" name="quantity[]"
+                                                                                class="form-control input-number qty-input item-counter basket-items"
+                                                                                max="{{ $max }}"
+                                                                                name="quantity-{{ $cart->id }}"
+                                                                                min="1"
                                                                                 id="quantites{{ $cart->id }}"
                                                                                 value="{{ $cart->quantity }}"
+                                                                                data-row-id="{{ $cart->id }}"
                                                                                 min="1">
 
                                                                             <button type="button" class="qty-right-plus"
                                                                                 data-type="plus" data-field=""
-                                                                                onclick="changePrices('+1', '{{ $cart->productVariety->min }}','{{ $cart->productVariety->max }}','{{ $cart->id }}', '{{ $cart->productVariety->discounted_price }}', '{{ $cart->productVariety->price }}')"
+                                                                                onclick="changePrices('+1', '1','{{ $max }}','{{ $cart->id }}', '{{ $cart->original_price }}', '{{ $cart->price }}')"
                                                                                 id="plusBTN{{ $cart->id }}"
-                                                                                title="حداکثر میزان سفارش این محصول {{$cart->productVariety->max}} می‌باشد"
-                                                                                @if ($cart->productVariety->max == $cart->quantity) disabled @endif>
+                                                                                title="حداکثر میزان سفارش این خدمت {{ $max }} می‌باشد"
+                                                                                @if ($max == $cart->quantity) disabled @endif>
 
                                                                                 <i class="fa fa-plus"
                                                                                     aria-hidden="true"></i>
@@ -192,17 +211,13 @@
 
 
                                                                 <h5 id="total_price_preview{{ $cart->id }}">
-                                                                    @if ($cart->productVariety->discounted_price)
-                                                                        {{ number_format($cart->productVariety->discounted_price * $cart->quantity) }}
-                                                                    @else
-                                                                        {{ number_format($cart->productVariety->price * $cart->quantity) }}
-                                                                    @endif تومان
-                                                                </h5>
-                                                                @if ($cart->productVariety->discounted_price)
+                                                                    {{ number_format($cart->price * $cart->quantity) }}
+                                                                    تومان</h5>
+                                                                @if ($cart->original_price > $cart->price)
                                                                     <h6 class="theme-color" style="text-wrap: nowrap ;"
                                                                         id="total_dis_preview{{ $cart->id }}">
                                                                         سود شما :
-                                                                        {{ number_format(($cart->productVariety->price - $cart->productVariety->discounted_price) * $cart->quantity) }}
+                                                                        {{ number_format(($cart->original_price - $cart->price) * $cart->quantity) }}
                                                                         تومان
                                                                     </h6>
                                                                 @endif
@@ -228,7 +243,7 @@
                                                     <button type="button"
                                                         class="btn btn-light shopping-button text-dark">
                                                         <i class="fa-solid fa-arrow-right-long ms-0"></i>
-                                                        بازگشت به فروشگاه
+                                                        بازگشت به خدمات
                                                     </button>
                                                 </a>
                                             </li>
@@ -241,10 +256,9 @@
                                                 </li>
                                                 <li>
                                                     <a href="{{ route('address.show') }}">
-                                                    <button type="button" 
-                                                        class="btn btn-animation proceed-btn">
-                                                        ادامه
-                                                    </button>
+                                                        <button type="button" class="btn btn-animation proceed-btn">
+                                                            ادامه
+                                                        </button>
                                                     </a>
                                                 </li>
                                             </div>
@@ -281,32 +295,27 @@
             box-shadow: 2px 2px 3px #00000017;
             margin: 0
         }
-
-
     </style>
 
-    
+
     <script>
-
-
         function changePrices(t, min, max, id, discount, price) {
 
+            console.log('t:',t,'min:', min, 'max:', max, 'discount:', discount, 'price:',price)
+
             const q = Number($('#quantites' + id).val()) + Number(t) * 2;
+            
+            console.log('q:', q)
 
-
-            // console.log( '*q');
             if (q < min) {
-                alert(' حداقل میزان سفارش این محصول ' + min + ' می‌باشد ');
                 $('#minusBTN' + id).attr('disabled', true);
                 $('#plusBTN' + id).attr('disabled', false);
             } else
             if (q > max) {
-                alert(' حداکثر میزان سفارش این محصول ' + max + ' می‌باشد ');
+                alert(' حداکثر میزان سفارش این خدمت ' + max + ' می‌باشد ');
                 $('#plusBTN' + id).attr('disabled', true);
                 $('#minusBTN' + id).attr('disabled', false);
             }
-            // else{
-
             if (q <= max && q >= min) {
                 $('#minusBTN' + id).attr('disabled', false);
                 $('#plusBTN' + id).attr('disabled', false);
@@ -314,22 +323,94 @@
 
             const cur_q = Number($('#quantites' + id).val()) + Number(t)
 
-            const discount1 = Number(discount);
+            const original_price = Number(discount);
             const price1 = Number(price);
-            if (!discount1) {
-                // alert('here2');
+            if (original_price == price1) {
                 $('#total_price_preview' + id).html((cur_q * price).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') +
                     ' تومان ');
             } else {
-                // alert('here');
-                const soud = price1 - discount1;
+                const soud = original_price - price1;
                 $('#total_dis_preview' + id).html(' سود شما: ' + (cur_q * soud).toString().replace(/\B(?=(\d{3})+(?!\d))/g,
                     ',') + ' تومان ');
-                $('#total_price_preview' + id).html((cur_q * discount1).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') +
+                $('#total_price_preview' + id).html((cur_q * price1).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') +
                     ' تومان ');
             }
-            // }
 
         }
+    </script>
+
+    <script>
+        // Disable main.js productCounter to prevent duplicate handlers
+        window.productCounterDisabled = true;
+
+        // Cart quantity counter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle minus button clicks
+            document.querySelectorAll('.count-minus.cart-quantity-btn').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var rowId = this.getAttribute('data-row-id');
+                    var input = document.querySelector('input[data-row-id="' + rowId + '"]');
+
+                    if (input) {
+                        var currentVal = parseInt(input.value) || 1;
+                        var minVal = parseInt(input.getAttribute('min')) || 1;
+
+                        if (currentVal > minVal) {
+                            input.value = currentVal - 1;
+                            // Trigger change event to update any listeners
+                            input.dispatchEvent(new Event('change'));
+                        }
+                    }
+                });
+            });
+
+            // Handle plus button clicks
+            document.querySelectorAll('.count-plus.cart-quantity-btn').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var rowId = this.getAttribute('data-row-id');
+                    var input = document.querySelector('input[data-row-id="' + rowId + '"]');
+
+                    if (input) {
+                        var currentVal = parseInt(input.value) || 1;
+                        var maxVal = parseInt(input.getAttribute('max')) || 999;
+
+                        if (currentVal < maxVal) {
+                            input.value = currentVal + 1;
+                            // Trigger change event to update any listeners
+                            input.dispatchEvent(new Event('change'));
+                        } else {
+                            // Optional: Show message that max quantity reached
+                            console.log('حداکثر تعداد قابل سفارش: ' + maxVal);
+                        }
+                    }
+                });
+            });
+
+            // Handle direct input changes (validate min/max)
+            document.querySelectorAll('.basket-items').forEach(function(input) {
+                input.addEventListener('change', function() {
+                    var val = parseInt(this.value) || 1;
+                    var minVal = parseInt(this.getAttribute('min')) || 1;
+                    var maxVal = parseInt(this.getAttribute('max')) || 999;
+
+                    if (val < minVal) {
+                        this.value = minVal;
+                    } else if (val > maxVal) {
+                        this.value = maxVal;
+                        // Optional: Show message that max quantity reached
+                        console.log('حداکثر تعداد قابل سفارش: ' + maxVal);
+                    }
+                });
+
+                // Prevent negative numbers and enforce min on input
+                input.addEventListener('input', function() {
+                    if (this.value < 0) {
+                        this.value = 1;
+                    }
+                });
+            });
+        });
     </script>
 @endsection

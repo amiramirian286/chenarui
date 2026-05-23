@@ -24,6 +24,7 @@ class SendResource extends Resource
     protected static ?string $title = 'روش ارسال';
     protected static ?string $modelLabel = 'روش ارسال';
     protected static ?string $pluralModelLabel  = 'روش ارسال';
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form

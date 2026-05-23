@@ -7,6 +7,7 @@ use App\Models\Cart;
 use App\Models\City;
 use App\Models\Neighbourhood;
 use App\Models\Product;
+use App\Models\ProductVariant;
 use App\Models\ProductVarietyDetail;
 use App\Models\Province;
 use App\Models\Send;
@@ -15,172 +16,404 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
+use Log;
 
 class CartController extends Controller
 {
     public function cart_show()
     {
-        Cart::whereDoesntHave('productVariety')->delete();
-        
-        if (Auth::check()) {
-            $user_id = Auth::id();
-            $carts = Cart::where('user_id', $user_id)->get();
-        } else {
-            $user_key = Session::get('user_key');
-            $carts = Cart::where('user_key', $user_key)->whereNotNull('user_key')->get();
+        $identity = $this->getCartIdentifier();
+        if ($identity[0] == 'user') {
+            $carts = Cart::where('user_id', $identity[1])->get();
+        }else{
+            $carts = Cart::where('user_key', $identity[1])->get();
         }
         return view('order.cart', compact('carts'));
     }
 
 
+    
+
     public function cart_update(Request $request)
     {
         $request->validate([
             'product_id' => 'required|integer|exists:products,id',
-            'sub_variety_id' => 'required|integer|exists:variety_details,id',
             'quantity' => 'required|integer',
         ]);
 
-        Cart::whereDoesntHave('productVariety')->delete();
+        $product_id = $request->product_id;
+        $quantity = $request->quantity;
 
-        $product_variety_detail = ProductVarietyDetail::where('variety_detail_id', $request->sub_variety_id)->where('product_id', $request->product_id)->first();
-        $user_id = null;
-        $user_key = null;
-        if (Auth::check()) {
-            $user_id = Auth::id();
-            $check = Cart::where('user_id', $user_id)
-                ->where('product_id', $request->product_id)
-                ->where('variety_detail_id', $request->sub_variety_id)->first();
-        } else {
-            if (!Session::has('user_key')) {
-                Session::put('user_key', Str::uuid()->toString());
-            }
-            $user_key = Session::get('user_key');
-            $check = Cart::where('user_key', $user_key)
-                ->whereNotNull('user_key')
-                ->where('product_id', $request->product_id)
-                ->where('variety_detail_id', $request->sub_variety_id)->first();
-        }
-
-        if (!$product_variety_detail) {
+        if ($quantity <= 0) {
             return redirect()->back()->with('error', 'شناسه کالا صحیح نمی‌باشد.');
         }
-        // ***********************dd($product_variety_detail->stock);
-        if ($check && $product_variety_detail->stock < $request->quantity) {
-            return redirect()->back()->with('error', 'موجودی کالا کافی نمی‌باشد.');
-        }
-        if ($check && $product_variety_detail->max < $request->quantity + $check->quantity) {
-            return redirect()->back()->with('error', 'حداکثر میزان سفارش این محصول رعایت نشده است.');
-        }
-        if ($check && $product_variety_detail->min > $request->quantity + $check->quantity) {
-            return redirect()->back()->with('error', 'حداقل میزان سفارش این محصول رعایت نشده است.');
-        }
 
-        DB::transaction(function () use ($request, $user_id, $user_key, $check, $product_variety_detail) {
-            if ($check) {
-                if ($request->quantity > 0) {
-                    $check->quantity  = $check->quantity + $request->quantity;
-                    $check->price  = $product_variety_detail->price;
-                    if ($product_variety_detail->discounted_price) {
-                        $check->discounted_price  = $product_variety_detail->discounted_price;
-                    }
-                    $check->save();
-                } else {
-                    $check->delete();
-                }
-            } else {
-                $new_cart = new Cart;
-                if (Auth::check()) {
-                    $new_cart->user_id = $user_id;
-                } else {
-                    $new_cart->user_key = $user_key;
-                }
-                $new_cart->product_variety_detail_id = $product_variety_detail->id;
-                $new_cart->product_id = $request->product_id;
-                $new_cart->variety_detail_id = $request->sub_variety_id;
-                $new_cart->quantity = $request->quantity;
-                $new_cart->price = $product_variety_detail->price;
-                if ($product_variety_detail->discounted_price) {
-                    $new_cart->discounted_price = $product_variety_detail->discounted_price;
-                }
-                $new_cart->save();
+        $product = Product::findOrFail($product_id);
+
+        $selectedDetails = collect($request->all())
+            ->filter(function ($value, $key) {
+                return str_starts_with($key, 'variety_');
+            })
+            ->values()
+            ->map(fn($id) => (int) $id)
+            ->sort()
+            ->values()
+            ->all();
+
+        $product_variant = null;
+        $product_variant_id = null;
+
+
+        if (count($selectedDetails) > 0) {
+
+            $n = count($selectedDetails);
+
+            $matchingVariantIds = DB::table('product_variant_details as pvd')
+                ->join('product_variants as pv', 'pv.id', '=', 'pvd.product_variant_id')
+                ->where('pv.product_id', $product_id)
+                ->whereIn('pvd.product_variety_detail_id', $selectedDetails)
+                ->select('pvd.product_variant_id')
+                ->groupBy('pvd.product_variant_id')
+                ->havingRaw(
+                    'COUNT(DISTINCT pvd.product_variety_detail_id) = ? 
+                     AND (SELECT COUNT(*) 
+                          FROM product_variant_details pvdd 
+                          WHERE pvdd.product_variant_id = pvd.product_variant_id) = ?',
+                    [$n, $n]
+                )
+                ->limit(1)
+                ->pluck('pvd.product_variant_id');
+
+            if ($matchingVariantIds->isEmpty()) {
+                return redirect()->back()->with('error', 'ترکیب انتخاب‌شده موجود نیست.');
             }
-        });
 
-        return redirect()->back()->with('success', 'کالا با موفقیت به سبد شما اضافه شد.');
+            $product_variant = ProductVariant::find($matchingVariantIds->first());
+
+            if (!$product_variant) {
+                return redirect()->back()->with('error', 'ترکیب انتخاب‌شده موجود نیست.');
+            }
+
+            if ($product_variant->product_id != $product->id) {
+                return redirect()->back()->with('error', 'اطلاعات نامعتبر است.');
+            }
+
+            $product_variant_id = $product_variant->id;
+        }
+
+        $has_variant = !is_null($product_variant);
+
+        $identity = $this->getCartIdentifier();
+
+        if ($identity[0] == 'user') {
+            $carts = Cart::where('user_id', $identity[1])->get();
+        } else {
+            $carts = Cart::where('user_key', $identity[1])->get();
+        }
+
+        if ($product->discount_percent > 0) {
+            $discount = 1;
+        } else {
+            $discount = 0;
+        }
+
+        if ($has_variant) {
+
+            if ($quantity > $product_variant->stock) {
+                return redirect()->back()->with('error', 'تعداد اضافه شده بیش از موجودی خدمت است. موجودی باقیمانده: ' . $product_variant->stock . ' عدد');
+            }
+
+            $existingItem = false;
+
+            foreach ($carts as $cart) {
+                if ($cart->product_variant_id == $product_variant_id) {
+                    $existingItem = true;
+                    $existingCartItem = $cart;
+                    break;
+                }
+            }
+
+            $removed_quantity = $quantity;
+
+            if ($existingItem) {
+
+                $quantity += $existingCartItem->quantity;
+
+                if ($quantity > $product_variant->max_order) {
+                    return redirect()->back()->with('error', 'حداکثر تعداد قابل سفارش: ' . $product_variant->max_order . ' عدد. در حال حاضر ' . $existingCartItem->quantity . ' عدد در سبد شما وجود دارد.');
+                }
+
+            } else {
+
+                if ($quantity > $product_variant->max_order) {
+                    return redirect()->back()->with('error', 'تعداد اضافه شده بیش از سقف مجاز خدمت است. حداکثر: ' . $product_variant->max_order . ' عدد');
+                }
+
+            }
+
+            $original_price = $product_variant->price;
+
+        } else {
+            if ($quantity > $product->base_stock) {
+                return redirect()->back()->with('error', 'تعداد اضافه شده بیش از موجودی خدمت است. موجودی باقیمانده: ' . $product->base_stock . ' عدد');
+            }
+            $existingItem = false;
+            foreach ($carts as $cart) {
+                if ($cart->product_id == $product_id && is_null($cart->product_variant_id)) {
+                    $existingItem = true;
+                    $existingCartItem = $cart;
+                    break;
+                }
+            }
+            $removed_quantity = $quantity;
+            if ($existingItem) {
+
+                $quantity += $existingCartItem->quantity;
+
+                if ($quantity > $product->base_max_order) {
+                    return redirect()->back()->with('error', 'حداکثر تعداد قابل سفارش: ' . $product->base_max_order . ' عدد. در حال حاضر ' . $existingCartItem->quantity . ' عدد در سبد شما وجود دارد.');
+                }
+
+            } else {
+
+                if ($quantity > $product->base_max_order) {
+                    return redirect()->back()->with('error', 'تعداد اضافه شده بیش از سقف مجاز خدمت است. حداکثر: ' . $product->base_max_order . ' عدد');
+                }
+
+            }
+
+            $original_price = $product->base_price;
+
+        }
+
+        if($discount == 1){
+            $price = round(((100 - $product->discount_percent) / 100)*$original_price);
+        }else{
+            $price = $original_price;
+        }
+
+        try{
+            $existingCartItem = $existingCartItem ?? null;
+
+
+            DB::transaction(function() use ($product_id, $product, $quantity, $price, $original_price, $discount, $product_variant_id, $has_variant, $product_variant, $existingItem, $existingCartItem, $identity, $removed_quantity) {
+                
+
+                if($existingItem){
+                    $existingCartItem->update([
+                        'quantity' => $quantity
+                    ]);
+                }else{
+                    if ($identity[0] == 'user') {
+                        Cart::create([
+                            'user_id' => $identity[1],
+                            'product_id' => $product_id,
+                            'product_variant_id' => $product_variant_id,
+                            'quantity' => $quantity,
+                            'price' => $price,
+                            'original_price' => $original_price,
+                        ]);
+                    }else{
+                        Cart::create([
+                            'user_key' => $identity[1],
+                            'product_id' => $product_id,
+                            'product_variant_id' => $product_variant_id,
+                            'quantity' => $quantity,
+                            'price' => $price,
+                            'original_price' => $original_price,
+                        ]);
+                    }
+                    
+                }
+                
+                // Decrement stock (with pessimistic locking for race condition prevention)
+                if($has_variant){
+                    // Re-fetch with lock to prevent race conditions
+                    $lockedVariant = ProductVariant::lockForUpdate()->findOrFail($product_variant->id);
+                    $lockedVariant->stock -= $removed_quantity;
+                    $lockedVariant->save();
+                }else{
+                    // Re-fetch with lock to prevent race conditions
+                    $lockedProduct = Product::lockForUpdate()->findOrFail($product->id);
+                    $lockedProduct->base_stock -= $removed_quantity;
+                    $lockedProduct->save();
+                }
+                
+            });
+            return redirect()->back()->with('success', 'کالا با موفقیت به سبد خرید اضافه شد.');
+
+        }catch(\Exception $e){
+            Log::error('Cart add failed: ' . $e->getMessage(), [
+                'product_id' => $product_id,
+                'quantity' => $quantity,
+                'has_variant' => $has_variant,
+                'product_variant_id' => $product_variant_id,
+                'user' => Auth::guard('web')->id(),
+                'user_key' => session()->getId(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return redirect()->back()->with('error', 'خطایی در افزودن خدمت به سبد خرید رخ داد. لطفا دوباره تلاش کنید.');
+
+        }
+
     }
-
-
+   
     public function cartUpdate(Request $request)
     {
-        $stock = [];
-        $max = [];
-        $min = [];
+        Log::info('Cart update request received', [
+            'all_data' => $request->all(),
+            'user_id' => Auth::id(),
+            'session_id' => session()->getId()
+        ]);
 
-        Cart::whereDoesntHave('productVariety')->delete();
-        
-        foreach ($request->cart_id as $key => $cart_id) {
+        foreach ($request->all() as $row => $q) {
+            if (strpos($row, 'quantity') !== false && is_numeric($q)) {
+                $id = str_replace('quantity-', '', $row);
+                $quantity = (int) $q;
+                if ($quantity > 0) {
 
-            $product_variety_detail = ProductVarietyDetail::where('variety_detail_id', $request->variety_detail_id[$key])->where('product_id', $request->product_id[$key])->first();
+                    try{
 
-            $check = Cart::findOrFail($cart_id);
+                        DB::transaction(function() use ($id, $quantity) {
+                            $current_cart = Cart::find($id);
 
-            if (!$product_variety_detail) {
-                return redirect()->back()->with('error', 'شناسه کالا صحیح نمی‌باشد.');
-            }
-            if ($product_variety_detail->stock < $request->quantity[$key]) {
-                $stock[] = 'موجودی محصول «' . $check->product->fa_name . ' | ' . $product_variety_detail->variety_detail->variety->title . ' : ' . $product_variety_detail->variety_detail->title . '»  کافی نمی‌باشد ';
-                continue;
-                // return redirect()->back()->with('error', 'موجودی کالا کافی نمی‌باشد.');
-            }
-            if ($check && $product_variety_detail->max < $request->quantity[$key]) {
-                $max[] = 'حداکثر میزان سفارش محصول «' . $check->product->fa_name . ' | ' . $product_variety_detail->variety_detail->variety->title . ' : ' . $product_variety_detail->variety_detail->title . '» رعایت نشده است. ';
-                continue;
-                // return redirect()->back()->with('error', 'حداکثر میزان سفارش این محصول رعایت نشده است.');
-            }
-            if ($check && $product_variety_detail->min > $request->quantity[$key]) {
-                $min[] = 'حداقل میزان سفارش محصول «' . $check->product->fa_name . ' | ' . $product_variety_detail->variety_detail->variety->title . ' : ' . $product_variety_detail->variety_detail->title . '» رعایت نشده است. ';
-                continue;
-                // return redirect()->back()->with('error', 'حداقل میزان سفارش این محصول رعایت نشده است.');
-            }
+                            if (!$current_cart) {
+                                Log::warning('Cart item not found', ['id' => $id]);
+                                return;
+                            }
 
-            if ($check) {
-                if ($request->quantity[$key] > 0) {
-                    $check->quantity  = $request->quantity[$key];
-                    $check->price  = $product_variety_detail->price;
-                    if ($product_variety_detail->discounted_price) {
-                        $check->discounted_price  = $product_variety_detail->discounted_price;
+                            $product = Product::find($current_cart->product_id);
+
+                            if (!$product) {
+                                Log::warning('Product not found in cart update', ['product_id' => $current_cart->product_id]);
+                                return;
+                            }
+
+                            $old_quantity = $current_cart->quantity;
+                            $quantity_diff = $quantity - $old_quantity;
+
+                            Log::info('Cart update calculation', [
+                                'id' => $id,
+                                'product_id' => $current_cart->product_id,
+                                'old_quantity' => $old_quantity,
+                                'new_quantity' => $quantity,
+                                'quantity_diff' => $quantity_diff,
+                                'has_variant' => !empty($current_cart->product_variant_id)
+                            ]);
+
+                            if($current_cart->product_variant_id){
+
+                                $product_variant = ProductVariant::lockForUpdate()
+                                    ->where('product_id', $current_cart->product_id)
+                                    ->find($current_cart->product_variant_id);
+
+                                if($product_variant){
+
+                                    $available_stock = $product_variant->stock + $old_quantity;
+
+                                    if ($quantity > $available_stock){
+                                        throw new \Exception('موجودی خدمت "'.$product->name.'" '.$available_stock.' عدد می‌باشد و تعداد وارد شده مجاز نیست.');
+                                    }
+
+                                    if($quantity > $product_variant->max_order){
+                                        throw new \Exception('مقدار درخواستی بیش از سقف مجاز خدمت است.');
+                                    }
+
+                                    $product_variant->stock -= $quantity_diff;
+                                    $product_variant->save();
+                                    
+                                }
+
+                            }else{
+
+                                $lockedProduct = Product::lockForUpdate()->findOrFail($product->id);
+                                $available_stock = $lockedProduct->base_stock + $old_quantity;
+                                Log::info('Base product stock check', [
+                                    'product_id' => $lockedProduct->id,
+                                    'current_db_stock' => $lockedProduct->base_stock,
+                                    'old_cart_qty' => $old_quantity,
+                                    'available_stock' => $available_stock,
+                                    'requested_qty' => $quantity,
+                                    'max_order' => $lockedProduct->base_max_order,
+                                    'will_pass' => $quantity <= $available_stock && $quantity <= $lockedProduct->base_max_order
+                                ]);
+
+                                if ($quantity > $available_stock){
+                                    throw new \Exception('موجودی خدمت "'.$product->name.'" '.$available_stock.' عدد می‌باشد و تعداد وارد شده مجاز نیست.');
+                                }
+                                if($quantity > $lockedProduct->base_max_order){
+                                    throw new \Exception('مقدار درخواستی بیش از سقف مجاز خدمت است.');
+                                }
+
+                                $lockedProduct->base_stock -= $quantity_diff;
+                                $lockedProduct->save();
+
+                                Log::info('Stock adjusted', [
+                                    'product_id' => $lockedProduct->id,
+                                    'quantity_diff' => $quantity_diff,
+                                    'new_db_stock' => $lockedProduct->base_stock
+                                ]);
+                            }
+
+                            $current_cart->update([
+                                'quantity' => $quantity
+                            ]);
+
+                            Log::info('Cart updated successfully', [
+                                'id' => $id,
+                                'new_qty' => $quantity
+                            ]);
+
+                        });
+
+                    }catch(\Exception $e){
+                        Log::error('Cart update failed: ' . $e->getMessage(), [
+                            'id' => $id,
+                            'quantity' => $quantity,
+                            'user' => Auth::guard('web')->id(),
+                            'trace' => $e->getTraceAsString()
+                        ]);
+
+                        return redirect()->back()->with('error', 'خطایی رخ داد.');
                     }
-                    $check->save();
-                } else {
-                    $check->delete();
+
                 }
             }
         }
 
-        if (count($stock) > 0 || count($max) > 0 || count($min) > 0) {
-            // dd('**', $stock, $max, $min);
-            return redirect()->route('cart.show')
-                ->with('stock', $stock)
-                ->with('max', $max)
-                ->with('min', $min);
-        }
-
-        if (!Auth::check()) {
-            return redirect()->route('login');
-        }
-
-        return redirect()->route('cart.show')->with('success', 'سبد خرید با موفقیت بروزرسانی شد.');
+        return redirect()->back()->with('success', 'سبد خرید بروزرسانی شد');
     }
-
-
     public function cart_delete(Request $request)
     {
         $request->validate([
             'id' => 'required|integer|exists:carts,id',
         ]);
-        Cart::findOrFail($request->id)->delete();
-        return redirect()->back()->with('success', 'کالا با موفقیت از سبد خرید شما حذف شد.');
+        $id = $request->id;
+        $cartItem = Cart::find($id);
+        
+        if($cartItem){
+
+            $product = $cartItem->product;
+            
+            if($product){
+                // Restore stock when removing from cart
+                if($cartItem->product_variant){
+                    $product_variant = $cartItem->product_variant;
+                    if($product_variant){
+                        $product_variant->stock += $cartItem->quantity;
+                        $product_variant->save();
+                    }
+                }else{
+                    $product->base_stock += $cartItem->quantity;
+                    $product->save();
+                }
+            }
+
+            $cartItem->delete();
+        }
+        
+        return redirect()->back()->with('success', 'خدمت از سبد خرید حذف شد');
     }
 
 
@@ -215,5 +448,15 @@ class CartController extends Controller
         $carts = Cart::where('user_id', Auth::id())->get();
         $send_price = Send::findOrFail($request->sendMethod)->price;
         return view('order.checkout', compact('carts', 'send_price'));
+    }
+
+
+    protected function getCartIdentifier(): array
+    {
+        if (Auth::check()) {
+            return ['user', Auth::id()];
+        }
+
+        return ['guest', session()->getId()];
     }
 }

@@ -18,14 +18,14 @@ class VarietyResource extends Resource
 {
     protected static ?string $model = Variety::class;
 
-    protected static ?string $navigationGroup = 'مدیریت فروشگاه';
+    protected static ?string $navigationGroup = 'مدیریت خدمات';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $navigationLabel = 'تنوع‌ها';
     protected static ?int $navigationSort = 3;
     protected static ?string $title = 'تنوع‌ها';
     protected static ?string $modelLabel = 'تنوع';
-    protected static ?string $pluralModelLabel  = 'تنوع‌ها';
-
+    protected static ?string $pluralModelLabel = 'تنوع‌ها';
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form
@@ -68,7 +68,7 @@ class VarietyResource extends Resource
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\DeleteAction::make()->hidden(
-                    function($record){
+                    function ($record) {
                         return $record->has_order();
                     }
                 )

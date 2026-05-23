@@ -8,36 +8,42 @@ use App\Filament\Resources\ProductResource\RelationManagers;
 use App\Filament\Resources\ProductResource\RelationManagers\GalleriesRelationManager;
 use App\Filament\Resources\ProductResource\RelationManagers\ProductCategoriesRelationManager;
 use App\Filament\Resources\ProductResource\RelationManagers\ProductFeaturesRelationManager;
+use App\Filament\Resources\ProductResource\RelationManagers\ProductVariantsRelationManager;
+use App\Filament\Resources\ProductResource\RelationManagers\ProductVarietiesRelationManager;
+use App\Filament\Resources\ProductResource\RelationManagers\ProductVarietyDetailsRelationManager;
 use App\Filament\Resources\ProductResource\RelationManagers\ReviewsRelationManager;
 use App\Filament\Resources\ProductResource\RelationManagers\VarietyDetailsRelationManager;
 use App\Models\Product;
 use App\Models\ProductVarietyDetail;
 use App\Models\Variety;
 use Filament\Forms;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Support\Facades\FilamentIcon;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-
+use Filament\Notifications\Notification;
 use App\Filament\Imports\ProductImporter;
-use Filament\Actions\Action;
+use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\ImportAction;
-use Mohamedsabil83\FilamentFormsTinyeditor\Components\TinyEditor;
+
 
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
-    protected static ?string $navigationGroup = 'مدیریت فروشگاه';
+    protected static ?string $navigationGroup = 'مدیریت خدمات';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationLabel = 'محصولات';
+    protected static ?string $navigationLabel = 'خدمات';
     protected static ?int $navigationSort = 4;
-    protected static ?string $title = 'محصول';
-    protected static ?string $modelLabel = 'محصول';
-    protected static ?string $pluralModelLabel  = 'محصول';
+    protected static ?string $title = 'خدمت';
+    protected static ?string $modelLabel = 'خدمت';
+    protected static ?string $pluralModelLabel = 'خدمت';
 
     public static function form(Form $form): Form
     {
@@ -46,33 +52,29 @@ class ProductResource extends Resource
                 Forms\Components\TextInput::make('fa_name')
                     ->required()
                     ->maxLength(100)
-                    ->label('نام فارسی محصول'),
+                    ->label('نام فارسی خدمت'),
 
                 Forms\Components\TextInput::make('en_name')
                     ->required()
                     ->maxLength(100)
-                    ->label('نام انگلیسی محصول'),
+                    ->label('نام انگلیسی خدمت'),
 
-   
+                TextInput::make('code')->required()->label('کد خدمت'),
+                // TextInput::make('base_price')->required()->numeric()->minValue(0)->default(0)->label('قیمت پایه (پایین ترین قیمت خدمت)'),
+                // TextInput::make('base_stock')->required()->numeric()->minValue(0)->default(0)->label('موجودی پایه'),
+                // TextInput::make('base_max_order')->required()->numeric()->minValue(1)->default(1)->label('سقف سفارش پایه'),
+                // TextInput::make('discount_percent')->required()->numeric()->minValue(0)->maxValue(99)->default(0)->label('درصد تخفیف'),
 
-
-                    // Forms\Components\DatePicker::make('moderated_at')
-                    // ->jalali(),
-
-
-
-
-                Forms\Components\Select::make('variety_id')
-                    ->options(
-                        function () {
-                            return Variety::all()->pluck('title', 'id');
-                        }
-                    )
-                    ->required()
-                    ->searchable()
-                    ->preload()
-                    // ->disabledOn('edit')
-                    ->label('تنوع'),
+                // Forms\Components\Select::make('variety_id')
+                //     ->options(
+                //         function () {
+                //             return Variety::all()->pluck('title', 'id');
+                //         }
+                //     )
+                //     ->required()
+                //     ->searchable()
+                //     ->preload()
+                //     ->label('تنوع'),
 
                 Forms\Components\FileUpload::make('image_path')
                     ->directory('blog')
@@ -105,17 +107,17 @@ class ProductResource extends Resource
                     ->openable()
                     ->label('فایل PDF'),
 
-                TinyEditor::make('short_des')
+                RichEditor::make('short_des')
                     ->required()
                     ->columnSpanFull()
                     ->label('توضیحات کوتاه'),
 
-                TinyEditor::make('review')
+                // RichEditor::make('review')
 
-                    ->columnSpanFull()
-                    ->label('نقد و بررسی'),
+                //     ->columnSpanFull()
+                //     ->label('نقد و بررسی'),
 
-                TinyEditor::make('long_des')
+                RichEditor::make('long_des')
 
                     ->columnSpanFull()
                     ->label('توضیحات'),
@@ -132,7 +134,7 @@ class ProductResource extends Resource
                 //     ->inline()
                 //     ->live()
                 //     ->default('fa')
-                //     ->label('نمایش در بخش محصولات ویژه'),
+                //     ->label('نمایش در بخش خدمات ویژه'),
 
 
                 // Forms\Components\ToggleButtons::make('lang')
@@ -152,7 +154,7 @@ class ProductResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('id')->label('شناسه محصول')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('id')->label('شناسه خدمت')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('fa_name')->label('نام فارسی')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('en_name')->label('نام انگلیسی')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('variety.title')->label('نوع')->sortable(),
@@ -162,7 +164,55 @@ class ProductResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Action::make('duplicate')
+                    ->label('کپی')
+                    ->tooltip('ایجاد یک کپی از این محصوا')
+                    ->action(function (Product $record) {
 
+                        // 1. ساخت رکورد اصلی (کپی با حذف فیلدهای مشخص شده)
+                        $newRecord = $record->replicate(['image_path', 'code']);
+                        $newRecord->fa_name = $record->fa_name . ' (کپی)';
+                        $newRecord->save(); // ذخیره رکورد جدید در دیتابیس
+            
+                        // ----------- 2. کپی کردن رابطه product_varieties ----------
+                        // این رابطه از نوع hasMany است
+                        foreach ($record->product_varieties as $item) {
+                            $newItem = $item->replicate(); // کپی کردن آیتم رابطه
+                            $newItem->product_id = $newRecord->id; // تنظیم foreign key به رکورد جدید
+                            $newItem->save(); // ذخیره آیتم کپی شده
+                        }
+
+                        // ----------- 3. کپی کردن رابطه product_variety_details ----------
+                        // این رابطه از نوع hasMany است
+                        foreach ($record->product_variety_details as $item) {
+                            $newItem = $item->replicate();
+                            $newItem->product_id = $newRecord->id;
+                            $newItem->save();
+                        }
+
+                        // ----------- 4. کپی کردن رابطه product_variants ----------
+                        // این رابطه از نوع hasMany است
+                        foreach ($record->product_variants as $item) {
+                            $newItem = $item->replicate();
+                            $newItem->product_id = $newRecord->id;
+                            $newItem->save();
+                        }
+
+                        // ----------- 5. کپی کردن رابطه product_categories ----------
+                        // این رابطه از نوع hasMany است (همانطور که تأیید کردید)
+                        foreach ($record->product_categories as $item) {
+                            $newItem = $item->replicate();
+                            $newItem->product_id = $newRecord->id;
+                            $newItem->save();
+                        }
+
+                        // ارسال نوتیفیکیشن موفقیت‌آمیز
+                        Notification::make()
+                            ->title('رکورد و تمام روابط مرتبط با موفقیت کپی شدند!')
+                            ->success()
+                            ->send();
+                    })
+                    ->icon(FilamentIcon::resolve('actions::copy-action') ?? 'heroicon-m-document-duplicate'),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -184,12 +234,14 @@ class ProductResource extends Resource
     public static function getRelations(): array
     {
         return [
-            VarietyDetailsRelationManager::class,
-            // ProductFeaturesRelationManager::class,
+                // VarietyDetailsRelationManager::class,
+            // ProductVarietiesRelationManager::class,
+            // ProductVarietyDetailsRelationManager::class,
+            // ProductVariantsRelationManager::class,
             ProductCategoriesRelationManager::class,
             TagsRelationManager::class,
             GalleriesRelationManager::class,
-            ReviewsRelationManager::class
+            // ReviewsRelationManager::class
         ];
     }
 

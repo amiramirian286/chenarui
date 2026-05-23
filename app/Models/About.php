@@ -35,6 +35,9 @@ class About extends Model
 		'des',
 		'image',
 		'meta',
-		'lang'
+		'lang',
+		'second_image',
+		'link_url',
+		'link_title'
 	];
 }

@@ -3,7 +3,7 @@
 روش ارسال
 @endsection
 @section('content')
-    <x-breadcrumb title="روش ارسال" :category="['فروشگاه', 'روش ارسال']" />
+    <x-breadcrumb title="روش ارسال" :category="['خدمات', 'روش ارسال']" />
 
     <section class="checkout-section section-b-space">
         <div class="container-fluid-lg">

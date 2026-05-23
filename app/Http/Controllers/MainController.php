@@ -3,24 +3,38 @@
 namespace App\Http\Controllers;
 
 use App\Models\About;
+use App\Models\ApplicationService;
 use App\Models\Banner;
 use App\Models\Blog;
 use App\Models\Category;
 use App\Models\Certificate;
 use App\Models\Contact;
 use App\Models\ContactUs;
+use App\Models\CustomerLogo;
 use App\Models\Faq;
+use App\Models\GarphicService;
+use App\Models\MarketingService;
+use App\Models\Portfolio;
+use App\Models\PortfolioCategory;
+use App\Models\PriceList;
 use App\Models\Privacy;
 use App\Models\Product;
 use App\Models\ProductVarietyDetail;
 use App\Models\Review;
 use App\Models\CategoryBanner;
+use App\Models\SeoService;
+use App\Models\Tag;
 use App\Models\Term;
+use App\Models\VideoSlider;
+use App\Models\WebsiteService;
+use App\Models\WesiteTemplate;
+use App\Models\WesiteTemplateFeature;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use League\Uri\UriTemplate\Template;
 
 
 class MainController extends Controller
@@ -29,45 +43,10 @@ class MainController extends Controller
 
     public function index()
     {
-        $banners = Banner::all();
-        $home_categories = Category::where('show_home', 1)->withoutGlobalScope('ordered')->orderBy('sort2', 'asc')->get();
-        
-        $discounted_categories = Category::whereHas('products', function ($query) {
-            $query->whereHas('product_variety_details', function ($q) {
-                $q->whereColumn('final_price', '<', 'price')
-                    ->where('stock', '>', 0);
-            });
-        })
-        ->withoutGlobalScope('ordered')
-        ->orderBy('sort2', 'asc')
-        ->get();
-        $discounted_products = Product::whereHas('product_variety_details', function ($query) {
-            $query->whereColumn('final_price', '<', 'price')
-                ->where('stock', '>', 0);
-        })
-        ->join('product_categories', 'products.id', '=', 'product_categories.product_id')
-        ->join('categories', 'product_categories.category_id', '=', 'categories.id')
-        ->orderBy('categories.sort2', 'asc')
-        ->select('products.*') // مهم برای جلوگیری از تداخل ستون‌ها
-        ->get();
-
-        $popular_products = Product::whereHas('product_variety_details', function ($query) {
-                $query->where('stock', '>', 0);
-            })
-            ->whereHas('reviews', function ($query) {
-                $query->where('rate', '>', 0);
-            })
-            ->withAvg('reviews', 'rate')
-            ->orderByDesc('reviews_avg_rate')
-            ->get();
-            
-        $category_banners = CategoryBanner::all();
-        
-        // dd($discounted_products);
-
-        $blogs = Blog::all();
-        
-        return view('main.index', compact('banners', 'home_categories', 'discounted_products', 'discounted_categories', 'blogs', 'popular_products', 'category_banners'));
+        $customer_logos = CustomerLogo::orderByDesc('id')->get();
+        $portfolios = Portfolio::orderByDesc('id')->take(5)->get();
+        $blogs = Blog::orderByDesc('id')->take(3)->get();
+        return view('main.index', compact('customer_logos', 'portfolios', 'blogs'));
     }
 
 
@@ -95,8 +74,8 @@ class MainController extends Controller
     public function about()
     {
         $abouts = About::all();
-        $blogs = Blog::orderBy('created_at', 'desc')->take(6)->get();
-        return view('main.about', compact('abouts', 'blogs'));
+        $customer_logos = CustomerLogo::orderBy('created_at', 'desc')->take(18)->get();
+        return view('main.about', compact('abouts', 'customer_logos'));
     }
 
 
@@ -104,7 +83,19 @@ class MainController extends Controller
     {
         $blogs = Blog::orderBy('created_at', 'desc')->paginate(15);
         $recent_blogs = Blog::orderBy('created_at', 'desc')->take(4)->get();
-        return view('main.blogs', compact('blogs', 'recent_blogs'));
+        $tags = Tag::orderBy('created_at', 'desc')->orderByDesc('id')->take(8)->get();
+        return view('main.blogs', compact('blogs', 'recent_blogs', 'tags'));
+    }
+    public function portfolios()
+    {
+        $portfolios = Portfolio::orderBy('created_at', 'desc')->get();
+        $portfolio_categories = PortfolioCategory::orderBy('created_at', 'desc')->get();
+        return view('main.portfolios', compact('portfolios', 'portfolio_categories'));
+    }
+    public function portfolio_detail($id)
+    {
+        $portfolio = Portfolio::findOrFail($id);  
+        return view('main.portfolio', compact('portfolio'));
     }
 
 
@@ -113,12 +104,50 @@ class MainController extends Controller
         $faqs = Faq::all();
         return view('main.faq', compact('faqs'));
     }
+    public function web_development()
+    {
+        $site_service = WebsiteService::with(['counters','features'])->first();
+        $wordpress_prices = PriceList::where('type', 'wordpress')->orderBy("id", 'asc')->get();
+        $web_prices = PriceList::where('type', 'web')->orderBy("id", 'asc')->get();
+        return view('main.web_development', compact('site_service', 'wordpress_prices', 'web_prices'));
+    }
+    public function app_development()
+    {
+        $app_service = ApplicationService::with(['mockups','features'])->first();
+        $application_prices = PriceList::where('type', 'application')->orderBy("id", 'asc')->get();
+        return view('main.app_development', compact('app_service', 'application_prices'));
+    }
+    public function seo()
+    {
+        $seo_service = SeoService::with(['features'])->first();
+        $seo_prices = PriceList::where('type', 'seo')->orderBy("id", 'asc')->get();
+        return view('main.seo', compact('seo_service', 'seo_prices'));
+    }
+    public function graphic()
+    {
+        $graphic_service = GarphicService::with(['features'])->first();
+        return view('main.graphic', compact('graphic_service'));
+    }
+    public function marketing()
+    {
+        $marketing_service = MarketingService::with(['features'])->first();
+        return view('main.digital_marketing', compact('marketing_service'));
+    }
+    public function template($type)
+    {
+        $templates = WesiteTemplate::where('type', $type)->orderByDesc('id')->get();
+        $features = WesiteTemplateFeature::where('type', $type)->orderByDesc('id')->get();
+        return view('main.template', compact('templates', 'type', 'features'));
+    }
 
 
     public function contact()
     {
         $contacts = Contact::all();
-        return view('main.contact', compact('contacts'));
+        $offices = Contact::where('type', 'office')->get();
+        $phones = Contact::where('type', 'phone')->get();
+        $emails = Contact::where('type', 'email')->get();
+        return view('main.contact', compact('contacts', 'offices', 'phones', 'emails'));
     }
 
 
@@ -147,8 +176,9 @@ class MainController extends Controller
     public function blog_detail($id)
     {
         $blog = Blog::findOrFail($id);
-        $recent_blogs = Blog::orderBy('created_at', 'desc')->take(6)->get();
-        return view('main.blog', compact('blog', 'recent_blogs'));
+        $recent_blogs = Blog::orderBy('created_at', 'desc')->with('tags')->take(6)->get();
+        $blogs_asc = Blog::orderBy('created_at', 'asc')->with('category')->take(10)->get();
+        return view('main.blog', compact('blog', 'recent_blogs', 'blogs_asc'));
     }
 
 
@@ -170,7 +200,7 @@ class MainController extends Controller
             $check_review = Review::where('product_id', $request->product_id)->where('user_key', $user_key)->get();
         }
         if (count($check_review) > 0) {
-            return redirect()->back()->with('error', 'شما قبلا برای این محصول نظر ثبت کرده اید.');
+            return redirect()->back()->with('error', 'شما قبلا برای این خدمت نظر ثبت کرده اید.');
         } else {
             $review = new Review;
             $review->product_id = $request->product_id;

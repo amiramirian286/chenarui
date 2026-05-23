@@ -20,18 +20,27 @@ Route::get('/term', [MainController::class, 'term'])->name('term');
 Route::get('/privacy', [MainController::class, 'privacy'])->name('privacy');
 Route::get('/certificate', [MainController::class, 'certificate'])->name('certificate');
 Route::get('/', [MainController::class, 'index'])->name('index');
-Route::get('/about', [MainController::class, 'about'])->name('about');
+Route::get('/about-us', [MainController::class, 'about'])->name('about');
 Route::get('/blogs', [MainController::class, 'blogs'])->name('blogs');
 Route::get('/faqs', [MainController::class, 'faqs'])->name('faqs');
 Route::get('/contact', [MainController::class, 'contact'])->name('contact');
+Route::get('/portfolios', [MainController::class, 'portfolios'])->name('portfolios');
 Route::post('/submit-contact-us', [MainController::class, 'submit_contact_us'])->name('submit-contact-us');
 Route::get('/blog-detail/{id}', [MainController::class, 'blog_detail'])->name('blog-detail');
+Route::get('/portfolio-detail/{id}', [MainController::class, 'portfolio_detail'])->name('portfolio-detail');
 Route::post('/submit-review', [MainController::class, 'submit_review'])->name('user.submit-review');
+Route::get('/web-development', [MainController::class, 'web_development'])->name('web-development');
+Route::get('/app-developmentt', [MainController::class, 'app_development'])->name('app-development');
+Route::get('/seo', [MainController::class, 'seo'])->name('seo');
+Route::get('/graphic', [MainController::class, 'graphic'])->name('graphic');
+Route::get('/digital-marketing', [MainController::class, 'marketing'])->name('digital-marketing');
+Route::get('/template/{type}', [MainController::class, 'template'])->name('template');
 
 Route::get('/shop', [ShopController::class, 'shop'])->name('shop');
 Route::get('/search', [ShopController::class, 'search'])->name('search');
 Route::get('/shop/{id}', [ShopController::class, 'shop'])->name('shop.category');
 Route::get('/product/{id}', [ShopController::class, 'product_detail'])->name('product.detail');
+Route::post('/get-variant', [ShopController::class, 'get_variant'])->name('get_variant');
 
 Route::group(['middleware' => 'guest'], function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');

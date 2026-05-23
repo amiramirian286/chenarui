@@ -24,8 +24,8 @@ class NeighbourhoodResource extends Resource
     protected static ?string $modelLabel = 'محله';
     protected static ?string $navigationLabel = 'محله ها';
     protected static ?string $title = 'محله ها';
-    protected static ?string $pluralModelLabel  = 'محله ها';
-
+    protected static ?string $pluralModelLabel = 'محله ها';
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form

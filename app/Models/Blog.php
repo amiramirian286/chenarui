@@ -52,7 +52,10 @@ class Blog extends Model
 		'short_des',
 		'des',
 		'meta',
-		'lang'
+		'lang',
+		'impo',
+		'alt',
+		'is_popular'
 	];
 
 	public function category()

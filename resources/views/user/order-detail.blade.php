@@ -108,10 +108,8 @@
 
                                             <div class="col-lg-5">
 
-                                                <a href="{{ route('product.detail',$product->id) }}">
-                                                    <p> <span style="font-weight:bold"> {{ $product->fa_name }} </span>
-                                                        <br>
-                                                        {{ $product->en_name }}
+                                                <a href="{{ route('product.detail',$detail->product_id) }}">
+                                                    <p> <span style="font-weight:bold"> {{ $detail->product_name }} </span>
                                                     </p>
                                                 </a>
                                                 @if(is_null($detail->discounted_price-$detail->price) || empty($detail->discounted_price-$detail->price) || $detail->discounted_price-$detail->price==0)
@@ -135,8 +133,8 @@
 
                                             <div class="col-lg-4">
 
-                                                <p> <span style="font-weight:bold">{{ $detail->variety_detail->variety->title }} : </span>
-                                                    {{ $detail->variety_detail->title }}
+                                                <p> 
+                                                    {{ $detail->variant_summary }}
                                                 </p>
 
                                                 <p> <span style="font-weight:bold"> تعداد : </span>

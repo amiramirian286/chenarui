@@ -17,14 +17,14 @@ class StatusResource extends Resource
 {
     protected static ?string $model = Status::class;
 
-    protected static ?string $navigationGroup = 'مدیریت فروشگاه';
+    protected static ?string $navigationGroup = 'مدیریت خدمات';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $navigationLabel = 'وضعیت سفارشات';
     protected static ?int $navigationSort = 4;
     protected static ?string $title = 'وضعیت';
     protected static ?string $modelLabel = 'وضعیت';
-    protected static ?string $pluralModelLabel  = 'وضعیت';
-
+    protected static ?string $pluralModelLabel = 'وضعیت';
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form

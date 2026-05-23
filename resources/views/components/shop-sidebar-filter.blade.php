@@ -44,8 +44,7 @@
         <div class="accordion custome-accordion" id="accordionExample">
 
             <button class="btn btn-warning"
-                style=" background: var(--theme-color); padding: 5px 15px; font-size: 13px; margin: auto; margin-top: 5px; color: #ffffff;">اعمال
-                فیلتر‌ها</button>
+                style=" background: var(--theme-color); padding: 5px 15px; font-size: 13px; margin: auto; margin-top: 5px; color: #ffffff;">اعمال فیلتر‌ها</button>
 
             <a href="{{request()->Url()}}">
                 <button class="btn btn-warning" type="button"
@@ -67,8 +66,8 @@
                     <div class="accordion-body">
 
                         <ul class="category-list custom-padding custom-height">
-                            @foreach ($categories as $category)
-                                @foreach ($category->children as $cats)
+                            @foreach ($categories as $cats)
+                                {{-- @foreach ($category->children as $cats) --}}
                                     <li>
                                         <div class="form-check ps-0 m-0 category-list-box">
                                             <input class="checkbox_animated" type="checkbox" name="category[]"
@@ -81,7 +80,7 @@
                                             </label>
                                         </div>
                                     </li>
-                                @endforeach
+                                {{-- @endforeach --}}
                             @endforeach
 
                         </ul>
@@ -94,7 +93,7 @@
                 <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        <span>انواع محصولات</span>
+                        <span>انواع خدمات</span>
                     </button>
                 </h2>
 
@@ -107,7 +106,7 @@
                                     <input class="checkbox_animated" name="mojudi"
                                         @if (request()->get('mojudi') == 'on') checked @endif type="checkbox" id="veget">
                                     <label class="form-check-label" for="veget">
-                                        <span class="name">محصولات موجود</span>
+                                        <span class="name">خدمات موجود</span>
                                     </label>
                                 </div>
                             </li>
@@ -117,7 +116,7 @@
                                     <input class="checkbox_animated" name="discount"
                                         @if (request()->get('discount') == 'on') checked @endif type="checkbox" id="non">
                                     <label class="form-check-label" for="non">
-                                        <span class="name">محصولات با تخفیف</span>
+                                        <span class="name">خدمات با تخفیف</span>
                                     </label>
                                 </div>
                             </li>

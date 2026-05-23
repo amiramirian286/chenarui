@@ -14,7 +14,7 @@
             <div class="row">
                 <div class="col-xxl-6 col-xl-8 mx-auto">
                     <div class="title d-block text-center">
-                        <h2>جستجو در محصولات</h2>
+                        <h2>جستجو در خدمات</h2>
                         <span class="title-leaf">
                             <svg class="icon-width">
                                 <use xlink:href="assets/svg/leaf.svg#leaf"></use>
@@ -26,7 +26,7 @@
                         <form method="GET" action="{{ route('search') }}">
                         @csrf
                             <div class="input-group">
-                                <input type="text" class="form-control" placeholder="نام محصول را تایپ کنید ..."
+                                <input type="text" class="form-control" placeholder="نام خدمت را تایپ کنید ..."
                                     name="search"
                                     aria-label="">
                                 <button class="btn theme-bg-color text-white m-0" type="submit"
@@ -56,7 +56,7 @@
             </div>
         </div>
     </section>
-    <x-pagination :item="$products" />
+    {{-- <x-pagination :item="$products" /> --}}
 
     <style>
         .delivery-list p {

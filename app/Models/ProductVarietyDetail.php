@@ -32,7 +32,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class ProductVarietyDetail extends Model
 {
-	use SoftDeletes;
 	protected $table = 'product_variety_details';
 
 	protected $casts = [

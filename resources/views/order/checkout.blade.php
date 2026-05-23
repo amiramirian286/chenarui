@@ -4,7 +4,7 @@
 @endsection
 
 @section('content')
-    <x-breadcrumb title="خلاصه سفارش" :category="['فروشگاه', 'خلاصه سفارش']" />
+    <x-breadcrumb title="خلاصه سفارش" :category="['خدمات', 'خلاصه سفارش']" />
 
     <section class="checkout-section section-b-space">
         <div class="container-fluid-lg">
@@ -27,12 +27,26 @@
 
                                             @foreach ($carts as $cart)
                                                 <li>
-                                                    <h4 style="padding-left: 25px;text-align: right;text-align-last: justify;">
+                                                    <div>
+                                                        <h4 style="padding-left: 25px;text-align: right;text-align-last: justify;">
                                                         {{ $cart->product->fa_name }} 
-                                                        <span> - تعداد:
-                                                            {{ $cart->quantity }}
-                                                        </span>
-                                                    </h4>
+                                                            <span> - تعداد:
+                                                                {{ $cart->quantity }}
+                                                            </span>
+                                                        </h4>
+                                                        @if(!is_null($cart->product_variant_id))
+                                                            @php
+                                                            $product_variant = $cart->product_variant;
+                                                            @endphp
+                                                            @foreach ($product_variant->product_variant_details as $product_variant_detail)
+                                                            
+                                                                <span>
+                                                                    {{ $product_variant_detail?->product_variety_detail?->variety_detail?->title }} @if($loop->iteration < count($product_variant->product_variant_details)) - @endif
+                                                                </span>
+                                                            @endforeach
+                                                        @endif
+
+                                                    </div>
 
                                                     <h4 class="price">
                                                         @if ($cart->discounted_price)

@@ -8,7 +8,9 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -41,20 +43,20 @@ class Cart extends Model
 	protected $casts = [
 		'user_id' => 'int',
 		'product_id' => 'int',
-		'variety_detail_id' => 'int',
+		'product_variant_id' => 'int',
 		'quantity' => 'int',
 		'price' => 'int',
-		'discounted_price' => 'int'
+		'original_price' => 'int'
 	];
 
 	protected $fillable = [
 		'user_id',
 		'user_key',
 		'product_id',
-		'variety_detail_id',
+		'product_variant_id',
 		'quantity',
 		'price',
-		'discounted_price'
+		'original_price'
 	];
 
 	public function product()
@@ -77,23 +79,15 @@ class Cart extends Model
 		return $this->belongsTo(ProductVarietyDetail::class, 'product_variety_detail_id');
 	}
 	
-// 	public function productVariety()
-// 	{
-// 		return $this->hasOne(ProductVarietyDetail::class, 'variety_detail_id', 'variety_detail_id')
-// 			->where('product_id', $this->product_id);;
-// 	}
-
 	public static function TotalPrice()
 	{
 		if (Auth::check()) {
 			$carts = Cart::where('user_id', Auth::id())->get();
 			$final = 0; 
 			foreach($carts as $cart){
-				if($cart->discounted_price){
-					$final += $cart->discounted_price*$cart->quantity;
-				}else{
+				
 					$final += $cart->price*$cart->quantity;
-				}
+				
 			}
 			return $final;
 		} else {
@@ -107,7 +101,7 @@ class Cart extends Model
 			$carts = Cart::where('user_id', Auth::id())->get();
 			$final = 0; 
 			foreach($carts as $cart){
-				$final += $cart->productVariety->final_price*$cart->quantity;
+				$final += $cart->price*$cart->quantity;
 			}
 			return $final;
 		} else {
@@ -178,8 +172,22 @@ class Cart extends Model
 	}
 	public function priceUpdated()
 	{
-		$this->price =  $this->productVariety->price;
-		$this->discounted_price =  $this->productVariety->discounted_price;
+		if(!is_null($this->product_variant_id)){
+			$this->price =  $this->product_variant->price * (100-$this->product->discount_percent)/100;
+			$this->original_price =  $this->product_variant->price;
+		}else{
+			$this->price =  $this->product->base_price * (100-$this->product->discount_percent)/100;
+			$this->original_price =  $this->product->base_price;
+		}
 		$this->save();
 	}
+
+
+
+	
+
+    public function product_variant(): BelongsTo
+    {
+        return $this->belongsTo(ProductVariant::class)->withoutGlobalScope(SoftDeletingScope::class);
+    }
 }

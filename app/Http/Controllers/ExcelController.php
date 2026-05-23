@@ -16,7 +16,7 @@ class ExcelController extends Controller
     public function excel_export()
     {
         $columnHeader =   
-              "نام محصول \ قیمت " . "\t"
+              "نام خدمت \ قیمت " . "\t"
             . "شناسه" . "\t"
             . "شناسه سامانه سپید" . "\t"
             . "تعداد در بسته" . "\t"
@@ -40,7 +40,7 @@ class ExcelController extends Controller
         }
 
         header("Content-type: application/octet-stream");
-        header("Content-Disposition: attachment; filename=لیست محصولات" . date('Y/m/d - H:i') . ".xls");
+        header("Content-Disposition: attachment; filename=لیست خدمات" . date('Y/m/d - H:i') . ".xls");
         header('Content-Transfer-Encoding: binary');
         header("Pragma: no-cache");
         header("Expires: 0");
@@ -78,7 +78,7 @@ class ExcelController extends Controller
             
             if ($p_var) {
                 if($getData[5] >= $getData[4]){
-                    return redirect()->back()->with('error', 'در سطر  '.$i.' قیمت با تخفیف بیشتر از قیمت اصلی محصول وارد شده است.');
+                    return redirect()->back()->with('error', 'در سطر  '.$i.' قیمت با تخفیف بیشتر از قیمت اصلی خدمت وارد شده است.');
                 }
 
                 if($getData[6] < 1){
@@ -160,7 +160,7 @@ class ExcelController extends Controller
         fclose($csvFile);
 
         $columnHeader =   
-               "نام محصول \ قیمت " . "\t"
+               "نام خدمت \ قیمت " . "\t"
             . "شناسه" . "\t"
             . "شناسه سامانه سپید" . "\t"
             . "تعداد در بسته" . "\t"
@@ -170,7 +170,7 @@ class ExcelController extends Controller
 
 
         header("Content-type: application/octet-stream");
-        header("Content-Disposition: attachment; filename=لیست تبدیل شده محصولات" . date('Y/m/d - H:i') . ".xls");
+        header("Content-Disposition: attachment; filename=لیست تبدیل شده خدمات" . date('Y/m/d - H:i') . ".xls");
         header('Content-Transfer-Encoding: binary');
         header("Pragma: no-cache");
         header("Expires: 0");

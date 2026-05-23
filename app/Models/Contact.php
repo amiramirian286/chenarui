@@ -35,6 +35,7 @@ class Contact extends Model
 		'title',
 		'link',
 		'name',
-		'lang'
+		'lang',
+		'is_direct'
 	];
 }

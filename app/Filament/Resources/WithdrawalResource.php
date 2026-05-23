@@ -23,8 +23,8 @@ class WithdrawalResource extends Resource
     protected static ?string $navigationLabel = 'برداشت از حساب';
     protected static ?string $title = 'برداشت از حساب';
     protected static ?string $modelLabel = 'درخواست برداشت';
-    protected static ?string $pluralModelLabel  = 'درخواست‌های برداشت از حساب';
-
+    protected static ?string $pluralModelLabel = 'درخواست‌های برداشت از حساب';
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form
@@ -58,10 +58,10 @@ class WithdrawalResource extends Resource
                             ->numeric()
                             ->suffix('تومان')
                             ->disabled(),
-                            
+
                         Forms\Components\Placeholder::make('wallet_old')
                             ->label('موجودی فعلی کیف پول')
-                            ->content(fn($record) => number_format($record->user->wallet).' تومان' ?? 'نامشخص'),
+                            ->content(fn($record) => number_format($record->user->wallet) . ' تومان' ?? 'نامشخص'),
 
 
                     ])->columns(2), // نمایش در دو ستون
@@ -121,7 +121,7 @@ class WithdrawalResource extends Resource
 
                 Forms\Components\Section::make('زمان‌ثبت')
                     ->schema([
-                  
+
 
                         Forms\Components\Placeholder::make('created_at')
                             ->label('زمان ثبت درخواست')
@@ -131,7 +131,7 @@ class WithdrawalResource extends Resource
                             ->label('آخرین تغییر وضعیت')
                             ->content(fn($record) => \Morilog\Jalali\CalendarUtils::strftime('j F Y / H:i', strtotime($record->updated_at)) ?? 'نامشخص'),
 
-                  
+
                     ])->hiddenOn('create'),
             ]);
     }

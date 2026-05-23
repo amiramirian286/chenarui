@@ -2,162 +2,134 @@
 @section('meta')
     {!! $blog->meta !!}
     <link rel="canonical" href="{{ route('blog-detail', $blog->id) }}" />
-
 @endsection
 @section('page_name')
     {{ $blog->title }}
 @endsection
 @section('content')
-    <x-breadcrumb title="{{ $blog->title }}" :category="[$blog->title]" />
+<link rel="stylesheet" media="screen" href="{{ asset('assets/css/blog-style.css') }}">
 
-    <section class="blog-section section-b-space">
-        <div class="container-fluid-lg">
-            <div class="row g-sm-4 g-3">
-                <div class="col-xxl-3 col-xl-4 col-lg-5">
-                    <div class="left-sidebar-box">
+    <div class="page-title d-flex" aria-label="Page title"
+        style="background-image: url({{ asset('assets/img/page-title/blog-pattern.jpg') }}); margin-bottom: -3rem !important;">
+        <div class="container text-right align-self-center">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ route('index') }}">صفحه اصلی</a>
+                    </li>
+                    <li class="breadcrumb-item"><a href="{{route("blogs")}}">وبلاگ</a>
+                    </li>
+                    <li class="breadcrumb-item"><a href="#">{{ $blog->title }}</a>
+                    </li>
+                </ol>
+            </nav>
+            <h1 class="page-title-heading" style="text-align: center;">{{ $blog->title }}</h1>
+        </div>
+    </div>
+
+    <div class="container pb-5 mb-3">
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center pb-3">
+                    <div><a class="scroll-to post-author" href="#author">
+                            <div class="post-author-name">امیر امیریان</div>
+                        </a></div>
+
+                    <div class="post-meta">
+                        <span class="text-sm"><i class="fe-icon-clock"></i>
+                            {{ \Morilog\Jalali\CalendarUtils::strftime('Y/m/d', strtotime($blog->updated_at)) }}</span>
+                    </div>
+
+                </div>
+                <hr class="mb-4">
+                <!-- Carousel-->
+                <div class="owl-carousel"
+                    data-owl-carousel="{ &quot;rtl&quot;: true, &quot;nav&quot;: true, &quot;dots&quot;: true, &quot;loop&quot;: true }">
+                    <img src="{{ asset('storage/' . $blog->image_path) }}" alt="{{ $blog->alt }}" />
+                </div>
+
+                <br>
+                <div id="pos-article-text-90214"></div>
+
+                <p class="pb-3">
+
+                    {!! $blog->short_des !!}
+                </p>
+                <h4>
+
+                   {{ $blog->title }}
+                </h4>
 
 
-                        <div class="accordion left-accordion-box" id="accordionPanelsStayOpenExample">
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="panelsStayOpen-headingOne">
-                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true"
-                                        aria-controls="panelsStayOpen-collapseOne">
-                                        پست های اخیر
-                                    </button>
-                                </h2>
-                                <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show"
-                                    aria-labelledby="panelsStayOpen-headingOne">
-                                    <div class="accordion-body pt-0">
-                                        <div class="recent-post-box">
-                                            @foreach ($recent_blogs as $recent_blog)
-                                                <div class="recent-box">
-                                                    <a href="{{ route('blog-detail', $recent_blog->id) }}"
-                                                        class="recent-image">
 
-                                                        <img src="{{ asset('storage/'.$recent_blog->image_path) }}"
-                                                            style="height: 100px; width:100%; object-fit:cover;"
-                                                            class="img-fluid blur-up lazyload"
-                                                            alt="{{ $recent_blog->title }}">
-                                                    </a>
 
-                                                    <div class="recent-detail">
+                <div class="pb-4 aten">
+                {!! $blog->des !!}
+                    
 
-                                                        <ul class="contain-list">
-                                                            <li>
-                                                                <a>دسته:
-                                                                    {{ $recent_blog->category->title }}</a>
-                                                            </li>
-                                                        </ul>
-                                                        <a href="{{ route('blog-detail', $recent_blog->id) }}">
-                                                            <h5 class="recent-name">{{ $recent_blog->title }}</h5>
-                                                        </a>
-                                                        <h6>{{ \Morilog\Jalali\CalendarUtils::strftime('Y/m/d', strtotime($recent_blog->updated_at)) }}
-                                                        </h6>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
+                </div>
+
+                
+            </div>
+            <div class="col-lg-3">
+                <a class="offcanvas-toggle" href="#blog-single-sidebar" data-toggle="offcanvas"><i class="fe-icon-sidebar"></i></a>
+                <aside class="offcanvas-container" id="blog-single-sidebar">
+                    <div class="offcanvas-scrollable-area px-4 pt-5 px-lg-0 pt-lg-0">
+                        <span class="offcanvas-close"><i class="fe-icon-x"></i></span>
+                        <div class="widget widget-featured-posts">
+                            <h4 class="widget-title"> نوشته های اخیر</h4>
+                            @foreach ($recent_blogs as $recent)
+                            
+                                <a class="featured-post" href="{{ route('blog-detail',$recent->id) }}">
+                                <div class="featured-post-thumb">
+                                    <img src="{{ asset("storage/". $recent->image_path ) }}" alt="{{ $recent->alt }}"/>
                                 </div>
-                            </div>
+                                <div class="featured-post-info">
+                                <div class="featured-post-meta"><span class="text-primary opacity-70"><i class="fe-icon-clock"></i> {{ \Morilog\Jalali\CalendarUtils::strftime('Y/m/d', strtotime($recent->updated_at)) }}</span></div>
+                                
+                                
+                                <div class="featured-post-title" href="{{ route('blog-detail',$recent->id) }}">{{ $recent->title }}</div>
+                                
+                                </div>
+                            </a>
+                            @endforeach
                         </div>
+
                     </div>
+                </aside>
+            </div>
+            <div class="col-lg-12">
+<div class="d-sm-flex align-items-center border-top border-bottom mb-5 py-2">
+
+                    @foreach ($blog->tags as $tag)
+                         <a class="tag-link" href="#">{{$tag->title}}</a>
+                    @endforeach
+
+
+
                 </div>
 
-                <div class="col-xxl-9 col-xl-8 col-lg-7 ratio_50">
-                    <div class="blog-detail-image rounded-3 mb-4">
-                        <img src="{{ asset('storage/'.$blog->image_path) }}" class="bg-img blur-up lazyload" alt="">
-                        <div class="blog-image-contain">
-                            <ul class="contain-list">
-                                <li>
-                                    <a style="color:black">دسته: {{ $blog->category->title }}</a>
-                                </li>
-                            </ul>
-                            <h2>{{ $blog->title }}</h2>
-                            <ul class="contain-comment-list">
-                                <li>
-                                    <div class="user-list">
-                                        <i data-feather="user"></i>
-                                        <span>{{ $shop_name }}</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="user-list">
-                                        <i data-feather="calendar"></i>
-                                        <span>
-                                            @if (!is_null($blog->updated_at))
-                                                بروزرسانی شده در
-                                                <span>{{ \Morilog\Jalali\CalendarUtils::strftime('Y-m-d', strtotime($blog->updated_at)) }}</span>
-                                            @else
-                                                ثبت شده در
-                                                <span>{{ \Morilog\Jalali\CalendarUtils::strftime('Y-m-d', strtotime($blog->created_at)) }}</span>
-                                            @endif
-                                        </span>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="blog-detail-contain aten">
-                        <div class="blog-details-quote aten2">
-                            <h3>{!! $blog->short_des !!}</h3>
-                            @if (!is_null($blog->document_path) && !empty($blog->document_path))
-                                <a class="pdf-download" href="/storage/{{ $blog->document_path }}">دانلود فایل PDF</a>
-                            @endif
-                        </div>
-                        @if (!is_null($blog->audio_path) && !empty($blog->audio_path))
-                            <audio controls style="width: 100%">
-                                <source src="{{ asset('storage/'.$blog->audio_path) }}" type="audio/mpeg">
-                            </audio>
-                        @endif
-                        @if (!is_null($blog->video_path) && !empty($blog->video_path))
-                            <video width="100%" height="auto" controls>
-                                <source src="{{ asset('storage/'.$blog->video_path) }}" type="video/mp4">
-                            </video>
-                        @endif
-                        {!! $blog->des !!}
-                    </div>
-                </div>
             </div>
         </div>
+    </div>
 
-        
-        @if ($blog->tags->count() > 0)
-            <div class="container-fluid-lg mt-5">
-                <div class="title">
-                    <h2>برچسب‌ها</h2>
-                </div><br>
-                @foreach ($blog->tags as $tag)
-                    <span style="border: solid 1px #5d6676; padding: 5px 15px; margin: 5px; border-radius: 5px;">
-                        {{ $tag->title }}
+    <div class="container pt-3 pb-5">
+        <h3 class="h4 text-center pb-4">دیگر مطالب وبلاگ</h3>
+        <div class="owl-carousel carousel-flush" data-owl-carousel="{ &quot;rtl&quot;: true,&quot;nav&quot;: false, &quot;dots&quot;: true,&quot;responsive&quot;: {&quot;0&quot;:{&quot;items&quot;:1},&quot;576&quot;:{&quot;items&quot;:2},&quot;768&quot;:{&quot;items&quot;:3},&quot;991&quot;:{&quot;items&quot;:4},&quot;1200&quot;:{&quot;items&quot;:4}} }">
+            @foreach ($blogs_asc as $item )
+            
+            <div class="product-card mx-auto mb-5 pt-0">
+                <a class="product-thumb" href="{{ route('blog-detail',$item->id) }}"><img style="height: 150px;object-fit: cover;" src="{{ asset("storage/".$item->image_path) }}" alt="{{ $item->alt }}"/></a>
+                <div class="product-card-body" style="min-height: 150px"><a class="product-meta" href="">{{ $item->category?->title }}</a>
+                    <h5 class="product-title" style="font-family: 'IRANSans !important';"><a style="font-family: 'IRANSans';" href="{{ route('blog-detail',$item->id) }}">{{ $item->title }}</a></h5>
+                    <span  style="font-family: 'IRANSans'">
+                        <i class="fe-icon-clock" >
+
+                        </i>
+                        {{ \Morilog\Jalali\CalendarUtils::strftime('Y/m/d', strtotime($item->updated_at)) }}
                     </span>
-                @endforeach
+                </div>
             </div>
-        @endif
-
-    </section>
-
-    <style>
-        .aten p img {
-            height: auto !important;
-            width: 100% !important;
-            border-radius: 12px !important;
-        }
-
-        .aten img {
-
-            border-radius: 12px !important;
-        }
-
-        .aten2 p {
-            color: white !important;
-        }
-
-        .pdf-download {}
-
-        .pdf-download:hover {
-            color: #fff
-        }
-    </style>
+            @endforeach
+        </div>
+    </div>
 @endsection

@@ -3,10 +3,10 @@
 نشانی تحویل
 @endsection
 @section('content')
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
-        integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin="" />
+{{-- <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+        integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin="" /> --}}
 
-    <x-breadcrumb title="نشانی تحویل" :category="['فروشگاه', 'نشانی تحویل']" />
+    <x-breadcrumb title="نشانی تحویل" :category="['خدمات', 'نشانی تحویل']" />
 
     <section class="checkout-section section-b-space">
         <div class="container-fluid-lg">
@@ -349,9 +349,9 @@
                                                     *
                                                 </span>
                                             </label>
-                                            <div id="map"
+                                            {{-- <div id="map"
                                                 style="width: 100%;height: 90%; border-radius: 20px 20px 0 0;z-index: 1;">
-                                            </div>
+                                            </div> --}}
                                             <button type="button" id="again" onclick="againn()"
                                                 style="border: none;background: #dfdfdf;width: 100%;margin-bottom: 50px;border-radius: 0 0 20px 20px;">انتخاب
                                                 مجدد</button>
@@ -372,7 +372,7 @@
                             </form>
 
                         
-                              <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+                              {{-- <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
                               integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin=""></script>
                           <script src="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.74.0/dist/L.Control.Locate.min.js" charset="utf-8">
                           </script>
@@ -490,7 +490,7 @@
                                   }
                               }
                           </script>
-                         
+                          --}}
 
                         </div>
                     </div>

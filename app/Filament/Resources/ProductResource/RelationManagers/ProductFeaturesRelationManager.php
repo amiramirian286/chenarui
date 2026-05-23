@@ -3,13 +3,13 @@
 namespace App\Filament\Resources\ProductResource\RelationManagers;
 
 use Filament\Forms;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Mohamedsabil83\FilamentFormsTinyeditor\Components\TinyEditor;
 
 
 class ProductFeaturesRelationManager extends RelationManager
@@ -46,7 +46,7 @@ class ProductFeaturesRelationManager extends RelationManager
                 //     ->columnSpanFull()
                 //     ->required(),
                 
-                TinyEditor::make('des')
+                RichEditor::make('des')
                     ->columnSpanFull()
                     ->required()
                     ->label('توضیحات')

@@ -62,9 +62,27 @@ class Product extends Model
 		'long_des',
 		'review',
 		'code',
-		'meta'
+		'meta',
+		'base_price',
+		'base_stock',
+		'base_max_order',
+		'discount_percent',
 	];
 
+	 public function is_available(): bool
+    {
+        // If product has variants
+        if ($this->product_variants()->exists()) {
+            return $this->product_variants()
+                ->where('stock', '>', 0)
+                ->exists();
+        }
+
+        // Otherwise, check base stock
+        return $this->base_stock > 0;
+    }
+
+	
 	public function variety()
 	{
 		return $this->belongsTo(Variety::class);
@@ -90,11 +108,6 @@ class Product extends Model
 		return $this->hasMany(ProductFeature::class);
 	}
 
-
-	public function product_variety_details(): HasMany
-	{
-		return $this->hasMany(ProductVarietyDetail::class);
-	}
 
 
 	public function variety_details()
@@ -131,92 +144,118 @@ class Product extends Model
 
 
 	public function categories()
-    {
-        return $this->belongsToMany(Category::class, 'product_categories', 'product_id', 'category_id')->withTimestamps();
-    }
+	{
+		return $this->belongsToMany(Category::class, 'product_categories', 'product_id', 'category_id')->withTimestamps();
+	}
 
 
 	public static function generateUniqueCode(int $productId): string
-    {
-		$num = rand(10, 99); 
-        $randomString = str::random(3);
-        return "$num$productId-$randomString";
-    }
+	{
+		$num = rand(10, 99);
+		$randomString = str::random(3);
+		return "$num$productId-$randomString";
+	}
 
 
 	protected static function booted()
-    {
-        static::created(function ($product) {
-            $product->update([
-                'code' => self::generateUniqueCode($product->id),
-            ]);
-        });
-    }
-
-
-
-	
+	{
+		static::created(function ($product) {
+			$product->update([
+				'code' => self::generateUniqueCode($product->id),
+			]);
+		});
+	}
 
 	public function avgRate()
 	{
- 		return number_format($this->reviews()->avg('rate'), 1) ?? 0;
+		return number_format($this->reviews()->avg('rate'), 1) ?? 0;
 	}
 
 	public function eachRate($rate)
 	{
 		$rates = $this->reviews()->where('rate', $rate)->count();
-		if(!$rates){
-			return 0 ;
-		}else{
-			return round($rates/$this->reviews->count()*100, 1);
+		if (!$rates) {
+			return 0;
+		} else {
+			return round($rates / $this->reviews->count() * 100, 1);
 		}
 	}
-   
-    public function isOutOfStock()
-    {
-        return !$this->product_variety_details()->where('stock', '>', 0)->exists();
-    }
-   
-    public function cardVariety($type)
-    {
-		$variety = $this->product_variety_details() ; 
-		if($type == 'discount'){
-			$variety = $variety 
-					   ->whereColumn('final_price', '<', 'price')
-					   ->where('stock', '>', 0)
-					   ->get()
-					   ->sortBy('final_price') 
-					   ->first();
 
-		}elseif($type == 'low'){
-			$variety = $variety 
-					   ->where('stock', '>', 0)
-					   ->get()
-					   ->sortBy('final_price') 
-					   ->first();
-		
-		}elseif($type == 'high'){
-			$variety = $variety 
-					   ->where('stock', '>', 0)
-					   ->get()
-					   ->sortByDesc('final_price') 
-					   ->first();
+	public function isOutOfStock()
+	{
+		return !$this->product_variety_details()->where('stock', '>', 0)->exists();
+	}
+
+	public function cardVariety($type)
+	{
+		$variety = $this->product_variety_details();
+		if ($type == 'discount') {
+			$variety = $variety
+				->whereColumn('final_price', '<', 'price')
+				->where('stock', '>', 0)
+				->get()
+				->sortBy('final_price')
+				->first();
+
+		} elseif ($type == 'low') {
+			$variety = $variety
+				->where('stock', '>', 0)
+				->get()
+				->sortBy('final_price')
+				->first();
+
+		} elseif ($type == 'high') {
+			$variety = $variety
+				->where('stock', '>', 0)
+				->get()
+				->sortByDesc('final_price')
+				->first();
 		}
 
-        return $variety;
-    }
-    
-    public function minFinalPrice()
-    {
-        return $this->product_variety_details()
-            ->where('stock', '>', 0)
-            ->min('final_price');
-    }
-    
-    public function maxFinalPrice()
-    {
-        return $this->product_variety_details()
-            ->where('stock', '>', 0)
-            ->max('final_price');
-    }
+		return $variety;
+	}
+
+	public function minFinalPrice()
+	{
+		 
+		$min_price = $this->base_price;
+		$product_variety_details  = $this->product_variants()->where('stock', '>', 0)->get();
+
+		if(count($product_variety_details)>0){
+			$base_variety_price = $this->product_variants()
+			->where('stock', '>', 0)
+			->min('price');
+			$min_price = min([$this->base_price, $base_variety_price]);
+		}
+		return $min_price;
+	}
+
+	public function maxFinalPrice()
+	{
+		$max_price = $this->base_price;
+		$product_variety_details  = $this->product_variants()->where('stock', '>', 0)->get();
+
+		if(count($product_variety_details)>0){
+			$base_variety_price = $this->product_variants()
+			->where('stock', '>', 0)
+			->max('price');
+			$max_price = max([$this->base_price, $base_variety_price]);
+		}
+		return $max_price;
+	}
+
+	public function product_varieties(): HasMany
+	{
+		return $this->hasMany(ProductVariety::class);
+	}
+
+	public function product_variants(): HasMany
+	{
+		return $this->hasMany(ProductVariant::class);
+	}
+
+	public function product_variety_details(): HasMany
+	{
+		return $this->hasMany(ProductVarietyDetail::class);
+	}
 }

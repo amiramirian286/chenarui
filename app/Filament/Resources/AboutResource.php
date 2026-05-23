@@ -47,6 +47,12 @@ class AboutResource extends Resource
                 Forms\Components\Textarea::make('meta')
                     ->columnSpanFull()
                     ->label('متا تگ ها'),
+                Forms\Components\TextInput::make('link_title')
+                        ->maxLength(191)
+                        ->label('عنوان لینک'),
+                Forms\Components\TextInput::make('link_url')
+                    ->maxLength(191)
+                    ->label('آدرس لینک'),
                 // Forms\Components\ToggleButtons::make('lang')
                 //     ->options([
                 //         'fa' => 'فارسی',

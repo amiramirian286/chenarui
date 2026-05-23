@@ -1,23 +1,18 @@
-<div class="col-xxl-4 col-sm-6">
-    <div class="blog-box wow fadeInUp">
-        <div class="blog-image">
-            <a href="{{ route('blog-detail', $blog->id) }}">
-                <img src="{{ asset('storage/'. $blog->image_path) }}" class="bg-img blur-up lazyload" alt="{{ $blog->title }}">
-            </a>
-        </div>
 
-        <div class="blog-contain">
-            <div class="blog-label">
-                <span class="time"><i data-feather="clock"></i>
-                    <span>{{ \Morilog\Jalali\CalendarUtils::strftime('Y/m/d', strtotime($blog->created_at)) }}</span></span>
-                <span class="super"><i data-feather="user"></i>
-                    <span>{{ $shop_name }}</span></span>
-            </div>
-            <a href="{{ route('blog-detail', $blog->id) }}">
-                <h3>{{ $blog->title }}</h3>
-            </a>
-            <button onclick="location.href = '{{ route('blog-detail', $blog->id) }}';" class="blog-button">بیشتر بخوانید
-                <i class="fa-solid fa-left-long"></i></button>
-        </div>
-    </div>
-</div>
+              <div class="grid-item">
+                <div class="card blog-card mb-2"><a class="post-thumb" href="{{ route('blog-detail', $blog->id) }}"><img src="{{ asset('storage/'. $blog->image_path) }}" alt="Post Thumbnail"/></a>
+                  <div class="card-body">
+                    <h5 class="post-title"><a href="{{ route('blog-detail', $blog->id) }}">{{ $blog->title }}</a></h5>
+                    <p class="text-muted" style="text-align: justify; text-align-last: center;"> {!! strip_tags($blog->short_des) !!}</p>
+                    @foreach ($blog->tags as $tag)
+                    
+                    <a class="tag-link" href="#">{{ $tag->title }}</a>
+                    @endforeach
+                  </div>
+                  <div class="card-footer"><a class="post-author" href="{{ route('blog-detail', $blog->id) }}">
+                      <div class="post-author-avatar"><img src="{{ asset('assets/images/favicon.png') }}" alt="چنارخیام"/>
+                      </div>
+                      <div class="post-author-name">چنارخیام</div></a>
+                  </div>
+                </div>
+              </div>

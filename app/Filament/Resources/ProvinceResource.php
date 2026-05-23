@@ -22,8 +22,8 @@ class ProvinceResource extends Resource
     protected static ?string $navigationLabel = 'استان‌ها';
     protected static ?string $title = 'استان‌ها';
     protected static ?string $modelLabel = 'استان';
-    protected static ?string $pluralModelLabel  = 'استان‌ها';
-
+    protected static ?string $pluralModelLabel = 'استان‌ها';
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form

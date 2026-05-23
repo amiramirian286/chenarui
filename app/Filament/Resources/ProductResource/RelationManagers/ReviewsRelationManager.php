@@ -33,7 +33,7 @@ class ReviewsRelationManager extends RelationManager
                     //     ->content(fn($record) => $record->user->name ?? 'نامشخص'),
 
                     Forms\Components\Placeholder::make('product_id')
-                        ->label('نام محصول')
+                        ->label('نام خدمت')
                         ->content(fn($record) => $record->product->fa_name ?? 'نامشخص'),
 
                     Forms\Components\Placeholder::make('rate')
@@ -63,7 +63,7 @@ class ReviewsRelationManager extends RelationManager
 
                 Tables\Columns\TextColumn::make('product.fa_name')
                     ->searchable()
-                    ->label('نام محصول'),
+                    ->label('نام خدمت'),
 
                 Tables\Columns\TextColumn::make('rate')
                     ->searchable()

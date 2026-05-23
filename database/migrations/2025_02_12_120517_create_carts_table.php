@@ -22,13 +22,13 @@ return new class extends Migration
             $table->unsignedBigInteger('product_id')->nullable();
             $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
 
-            $table->unsignedBigInteger('variety_detail_id')->nullable();
-            $table->foreign('variety_detail_id')->references('id')->on('variety_details')->onDelete('cascade');
+            $table->unsignedBigInteger('product_variant_id')->nullable();
+            $table->foreign('product_variant_id')->references('id')->on('product_variants')->onDelete('cascade');
 
             $table->integer('quantity')->default(1);
 
             $table->bigInteger('price')->comment('for each product');
-            $table->bigInteger('discounted_price')->nullable()->comment('for each product');
+            $table->bigInteger('original_price')->nullable()->comment('for each product');
 
             $table->timestamps();
             $table->softDeletes();

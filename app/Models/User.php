@@ -103,9 +103,7 @@ class User extends Authenticatable
 
 	public function wishlists()
 	{
-		return $this->hasMany(Wishlist::class)->whereHas('product', function($q){
-			$q->whereHas('product_variety_details');
-		});
+		return $this->hasMany(Wishlist::class);
 	}
 
 	public function withdrawals()

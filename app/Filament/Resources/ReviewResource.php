@@ -18,13 +18,13 @@ class ReviewResource extends Resource
     protected static ?string $model = Review::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationGroup = 'مدیریت فروشگاه';
+    protected static ?string $navigationGroup = 'مدیریت خدمات';
     protected static ?int $navigationSort = 6;
-    protected static ?string $navigationLabel = 'نظرات محصولات';
-    protected static ?string $title = 'مدیریت نظرات محصولات';
-    protected static ?string $modelLabel = 'نظرات محصولات';
-    protected static ?string $pluralModelLabel  = 'نظرات محصولات';
-
+    protected static ?string $navigationLabel = 'نظرات خدمات';
+    protected static ?string $title = 'مدیریت نظرات خدمات';
+    protected static ?string $modelLabel = 'نظرات خدمات';
+    protected static ?string $pluralModelLabel = 'نظرات خدمات';
+    protected static bool $shouldRegisterNavigation = false;
 
     public static function form(Form $form): Form
     {
@@ -41,7 +41,7 @@ class ReviewResource extends Resource
                     //     ->content(fn($record) => $record->user->fname.' '.$record->user->lname ?? 'نامشخص'),
 
                     Forms\Components\Placeholder::make('product_id')
-                        ->label('نام محصول')
+                        ->label('نام خدمت')
                         ->content(fn($record) => $record->product->fa_name ?? 'نامشخص'),
 
                     Forms\Components\Placeholder::make('rate')
@@ -73,7 +73,7 @@ class ReviewResource extends Resource
 
                 Tables\Columns\TextColumn::make('product.fa_name')
                     ->searchable()
-                    ->label('نام محصول'),
+                    ->label('نام خدمت'),
 
                 Tables\Columns\TextColumn::make('rate')
                     ->searchable()

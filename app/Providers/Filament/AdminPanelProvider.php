@@ -28,10 +28,13 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->profile()
+            ->spa()
+            ->assets([])
             ->favicon(asset('assets/images/favicon.png'))
             ->colors([
                 'primary' => Color::Indigo,
             ])
+            ->font('Vazirmatn', asset('assets/css/filament-font.css'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

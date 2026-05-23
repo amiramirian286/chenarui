@@ -8,6 +8,8 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 /**
  * Class OrderDetail
@@ -47,7 +49,9 @@ class OrderDetail extends Model
 		'variety_detail_id',
 		'price',
 		'discounted_price',
-		'quantity'
+		'quantity',
+		'variant_summary',
+		'product_variant_id'
 	];
 
 	public function order()
@@ -60,8 +64,13 @@ class OrderDetail extends Model
 		return $this->belongsTo(Product::class);
 	}
 
-	public function variety_detail()
-	{
-		return $this->belongsTo(VarietyDetail::class);
-	}
+	 public function getTotalPriceAttribute()
+    {
+        return $this->price * $this->quantity;
+    }
+
+    public function product_variant(): BelongsTo
+    {
+        return $this->belongsTo(ProductVariant::class)->withoutGlobalScope(SoftDeletingScope::class);
+    }
 }

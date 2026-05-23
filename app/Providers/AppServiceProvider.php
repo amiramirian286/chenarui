@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Blog;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Pagination\Paginator;
@@ -39,9 +40,11 @@ class AppServiceProvider extends ServiceProvider
         
         View::composer('*', function ($view) {
             $data = [
-                'shop_name' => 'فروشگاه رادوینا',
+                'shop_name' => 'خدمات شرکت برنامه نویسی چنارخیام',
                 'contacts' => Contact::all(),
+                'direct_call' => Contact::where('is_direct', 1)->first(),
                 'socials' => Social::all(),
+                'impo_blogs' => Blog::where('impo', '1')->get(),
                 'header_phone' => Contact::where('type','phone')->first(),
                 'header_categories' => Category::where('show_menu',1)->orderBy('sort', 'ASC')->get(),
                 'route_name'=>Route::currentRouteName(),

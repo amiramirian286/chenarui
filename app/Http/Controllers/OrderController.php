@@ -93,7 +93,7 @@ class OrderController extends Controller
 
     public function pre_order()
     {
-        Cart::whereDoesntHave('productVariety')->delete();
+
 
         if (!Session::has('address_cart')) {
             return redirect()->route('address.show')->with('error', 'آدرس تحویل گیرنده انتخاب نشده است.');
@@ -113,15 +113,7 @@ class OrderController extends Controller
             return redirect()->route('cart.show')->with('error', 'سبد خرید شما خالی است.');
         }
 
-        foreach ($carts as $cart) {
-            //// stock check
-            if (!$cart->productVariety || $cart->productVariety->stock < $cart->quantity) {
-                $productName = $cart->productVariety ? $cart->productVariety->product->fa_name : 'محصول نامشخص';
-                $varietyName = $cart->productVariety ? $cart->productVariety->variety_detail->title : 'مشخصه نامشخص';
 
-                return redirect()->route('cart.show')->with('error', 'موجودی کالا « ' . $productName . ' | ' . $varietyName . ' » کافی نمی‌باشد. لطفا سبد‌خرید خود را وایرایش کنید.');
-            }
-        }
 
         $paymentPrice = Cart::PaymentPrice();
         if ($paymentPrice == 0) {
@@ -186,29 +178,38 @@ class OrderController extends Controller
             $order_detail = new OrderDetail;
             $order_detail->order_id = $order->id;
             $order_detail->product_id = $cart->product_id;
-            $order_detail->variety_detail_id = $cart->variety_detail_id;
+           
             $order_detail->quantity = $cart->quantity;
-            $order_detail->price = $cart->quantity * $cart->price;
-            if ($cart->discounted_price) {
-                $order_detail->discounted_price = $cart->quantity * $cart->discounted_price;
+            $order_detail->price = $cart->quantity * $cart->original_price;
+            $order_detail->discounted_price = $cart->quantity * $cart->price;
+
+            $product = $cart->product;
+            if ($cart->product_variant_id) {
+                $product_variant = $cart->product_variant;
+                $product_variant_id = $cart->product_variant_id;
+                $variant_summary = '';
+                if ($product_variant) {
+                    foreach ($product_variant->product_variant_details as $detail) {
+                        $variant_summary .= $detail->product_variety_detail->variety_detail->variety->title . ": " . $detail->product_variety_detail->variety_detail->title . " | ";
+                    }
+                }
+
             } else {
-                $order_detail->discounted_price = $cart->quantity * $cart->price;
+                $product_variant_id = null;
+                $variant_summary = null;
             }
+            $order_detail->product_variant_id = $product_variant_id;
+            $order_detail->variant_summary = $variant_summary;
+            $order_detail->product_name = $product->fa_name;
             $order_detail->save();
 
-            $product_variety = $cart->productVariety;
-            if (!$product_variety) {
-                return false; 
-                // return redirect()->route('cart.show')->with('error', 'سبد خرید شما خالی است.');
-            }
-            $product_variety->stock -= $cart->quantity;
-            $product_variety->save();
+
         }
 
         if (Str::contains(Auth::user()->fname, 'کاربرعزیز')) {
             $user_name = Auth::user()->fname;
-        }else{
-            $user_name = Auth::user()->fname . ' ' . Auth::user()->lname.' عزیز';
+        } else {
+            $user_name = Auth::user()->fname . ' ' . Auth::user()->lname . ' عزیز';
         }
         Helper::insert_transaction(Auth::id(), $order->id, $price, $type, '100', time() . rand(100, 99) . Auth::id());
         Helper::send_sms(2, Auth::user()->phone, 562960, ['fname', 'id'], [$user_name, $order->id]);

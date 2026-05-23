@@ -25,7 +25,7 @@
                                             <table class="table product-table">
                                                 <thead>
                                                     <tr>
-                                                        <th scope="col">محصول</th>
+                                                        <th scope="col">خدمت</th>
                                                         <th scope="col">امتیاز شما</th>
                                                         <th scope="col">نظر شما</th>
                                                         <th scope="col">تاریخ</th>
@@ -89,7 +89,7 @@
                                                 </tbody>
                                             </table>
                                         @else
-                                            شما برای محصولی، نظری ثبت نکرده اید.
+                                            شما برای خدمتی، نظری ثبت نکرده اید.
                                         @endif
                                     </div>
                                 </div>

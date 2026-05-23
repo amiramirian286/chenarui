@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اکسل محصولات</title>
+    <title>اکسل خدمات</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -32,7 +32,7 @@
 <body class="bg-gray-100 flex items-center justify-center min-h-screen">
 
     <div class="w-full max-w-lg bg-white shadow-lg rounded-2xl p-6" dir="rtl">
-        <h2 class="text-xl font-bold text-primary-600 mb-4">بروزرسانی قیمت محصولات</h2>
+        <h2 class="text-xl font-bold text-primary-600 mb-4">بروزرسانی قیمت خدمات</h2>
         <x-msg-handle />
         <form action="{{ route('excel.import') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf

@@ -14,10 +14,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use App\Models\Contact;
+use Log;
 
 class AuthController extends Controller
 {
-    
+
     public function login()
     {
         return view('auth.login');
@@ -41,25 +42,28 @@ class AuthController extends Controller
             $user = new User;
             $user->phone = $phone;
             $user->save();
-        }elseif($user->has_access == 0){
+        } elseif ($user->has_access == 0) {
             $phoneContact = Contact::where('type', 'phone')->first();
-            return redirect()->back()->with('error', 'دسترسی شما مسدود شده است لطفا با پشتیبانی به شماره '.
-            $phoneContact->name.'تماس بگیرید.' ?? '0912 344 4547 تماس بگیرید'
+            return redirect()->back()->with(
+                'error',
+                'دسترسی شما مسدود شده است لطفا با پشتیبانی به شماره ' .
+                $phoneContact->name . 'تماس بگیرید.' ?? '0912 344 4547 تماس بگیرید'
             );
         }
-        
+
         $verification_code = random_int(10000, 99999);
 
         $user->phone_verify_code = Hash::make($verification_code, [
             'rounds' => 12,
         ]);
-        
+
         $user->save();
 
         Session::put('phone', $phone);
         Session::put('verification_code', $user->phone_verify_code);
 
-        if (Helper::send_sms(2, $phone, '200250', ['code', 'shopname'], [$verification_code, 'فروشگاه رادوینا'])) {
+        if (Helper::send_sms(2, $phone, '200250', ['code', 'shopname'], [$verification_code, 'خدمات شرکت برنامه نویسی چنارخیام'])) {
+            // Log::info($verification_code);
             return redirect()->route('user.verification');
         } else {
             return redirect()->back()->with('error', 'رمز یکبار مصرف ارسال نشد.');
@@ -70,7 +74,7 @@ class AuthController extends Controller
     {
         return view('auth.verification');
     }
-    
+
 
     public function verify(Request $request)
     {
@@ -90,7 +94,7 @@ class AuthController extends Controller
             $user->save();
 
             ////// Cart
-            $user_key = Session::get('user_key');
+            $user_key = session()->getId();
 
             Session::flush();
             Auth::login($user);
@@ -99,34 +103,16 @@ class AuthController extends Controller
             if ($carts->count() > 0) {
                 foreach ($carts as $cart) {
                     
-                    $check = Cart::where('user_id', Auth::id())->where('product_id', $cart->product_id)->where('variety_detail_id', $cart->variety_detail_id)->first();
-                    // ***********************dd($product_variety_detail->stock);
-                    if ($check && $check->productVariety->stock < $cart->quantity + $check->quantity) {
-                        return redirect()->route('cart.show')->with('error', 'موجودی کالا کافی نمی‌باشد.');
-                    }
-                    if ($check && $check->productVariety->max < $cart->quantity + $check->quantity) {
-                        return redirect()->route('cart.show')->with('error', 'حداکثر میزان سفارش این محصول رعایت نشده است.');
-                    }
-                    if ($check && $check->productVariety->min > $cart->quantity + $check->quantity) {
-                        return redirect()->route('cart.show')->with('error', 'حداقل میزان سفارش این محصول رعایت نشده است.');
-                    }
-
-                  
-                    if ($check) {
-                        $check->quantity  = $check->quantity + $check->quantity;
-                        $check->price  = $check->productVariety->price;
-                        $check->discounted_price  = $check->productVariety->discounted_price;
-                        $check->save();
-                    } else {
-                        $cart->user_key = null;
-                        $cart->user_id = Auth::id();
-                        $cart->save();
-                    }
+                    $cart->user_key = null;
+                    $cart->user_id = Auth::id();
+                    $cart->save();
                 }
                 return redirect()->route('cart.show');
             }
 
             $reviews = Review::where('user_key', $user_key)->whereNotNull('user_key')->get();
+
+
             if ($reviews->count() > 0) {
                 foreach ($reviews as $review) {
                     $review->user_key = null;
@@ -149,7 +135,7 @@ class AuthController extends Controller
     {
         return view('user.dashboard');
     }
-    
+
 
     public function logout()
     {

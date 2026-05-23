@@ -22,12 +22,12 @@ class OrderResource extends Resource
     protected static ?string $model = Order::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationGroup = 'مدیریت فروشگاه';
+    protected static ?string $navigationGroup = 'مدیریت خدمات';
     protected static ?int $navigationSort = 5;
     protected static ?string $title = 'سفارشات';
     protected static ?string $modelLabel = 'سفارشات';
-    protected static ?string $pluralModelLabel  = 'سفارشات';
-
+    protected static ?string $pluralModelLabel = 'سفارشات';
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form
@@ -66,7 +66,7 @@ class OrderResource extends Resource
                 Forms\Components\Placeholder::make('discount_price')
                     ->label('مجموع مبلغ تخفیف در این سفارش')
                     ->content(fn(Order $record): ?string => number_format($record->orginal_prices() - $record->total_price()) . ' تومان'),
-                    
+
                 Forms\Components\Placeholder::make('price')
                     ->label('مبلغ پرداخت شده')
                     ->content(fn(Order $record): ?string => number_format($record->price) . ' تومان'),
@@ -154,7 +154,7 @@ class OrderResource extends Resource
                 Tables\Filters\SelectFilter::make('status')
                     ->relationship(name: 'status', titleAttribute: 'title')
                     ->label('وضعیت'),
-                    
+
                 Tables\Filters\Filter::make('show_home')
                     ->label('در انتظار بررسی')
                     ->query(fn(Builder $query): Builder => $query->whereNull('status_id'))

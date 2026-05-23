@@ -10,7 +10,9 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+use Filament\Models\Contracts\HasAvatar;
 /**
  * Class Admin
  * 
@@ -31,7 +33,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  *
  * @package App\Models
  */
-class Admin extends Authenticatable
+class Admin extends Authenticatable implements FilamentUser, HasAvatar
 {
 	use SoftDeletes;
 	protected $table = 'admins';
@@ -58,4 +60,15 @@ class Admin extends Authenticatable
 		'profile_photo_path',
 		'remember_token'
 	];
+
+	public function canAccessPanel(Panel $panel): bool
+    {
+        return true;
+    }
+    
+    
+    public function getFilamentAvatarUrl(): ?string
+    {
+        return asset('assets/images/profile-9.png');
+    }
 }

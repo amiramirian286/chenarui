@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('fname')->default('کاربر رادوینا');
+            $table->string('fname')->default('کاربر شرکت برنامه نویسی چنارخیام');
             $table->string('lname')->nullable();
             $table->string('phone')->unique();
             $table->timestamp('phone_verified_at')->nullable();

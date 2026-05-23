@@ -23,8 +23,8 @@ class WalletPriceResource extends Resource
     protected static ?string $navigationLabel = 'مبلغ پیشنهادی';
     protected static ?string $title = 'مبلغ پیشنهادی';
     protected static ?string $modelLabel = 'مبلغ پیشنهادی';
-    protected static ?string $pluralModelLabel  = 'مبلغ پیشنهادی شارژ کیف‌پول';
-
+    protected static ?string $pluralModelLabel = 'مبلغ پیشنهادی شارژ کیف‌پول';
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form

@@ -133,13 +133,6 @@
       0 => 'Livewire\\LivewireServiceProvider',
     ),
   ),
-  'mohamedsabil83/filament-forms-tinyeditor' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Mohamedsabil83\\FilamentFormsTinyeditor\\FilamentFormsTinyeditorServiceProvider',
-    ),
-  ),
   'nesbot/carbon' => 
   array (
     'providers' => 

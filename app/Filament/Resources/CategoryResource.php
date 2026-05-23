@@ -20,7 +20,7 @@ class CategoryResource extends Resource
 {
     protected static ?string $model = Category::class;
 
-    protected static ?string $navigationGroup = 'مدیریت فروشگاه';
+    protected static ?string $navigationGroup = 'مدیریت خدمات';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $navigationLabel = 'دسته‌بندی‌ها';
     protected static ?int $navigationSort = 2;
@@ -127,7 +127,7 @@ class CategoryResource extends Resource
                     ->label('نوع دسته‌بندی')
                     ->formatStateUsing(function ($state) {
                         return [
-                            0 => 'دارای محصول',
+                            0 => 'دارای خدمت',
                             1 => 'دارای زیردسته',
                         ][$state] ?? 'ناشناس';
                     })

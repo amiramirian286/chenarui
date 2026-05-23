@@ -38,21 +38,21 @@ class AccountController extends Controller
     {
         $wishlist = Wishlist::findOrFail($id);
         $wishlist->delete();
-        return redirect()->back()->with('success', 'محصول با موفقیت از لیست علاقه مندی های شما حذف شد.');
+        return redirect()->back()->with('success', 'خدمت با موفقیت از لیست علاقه مندی های شما حذف شد.');
     }
     public function add_to_wishlist($id)
     {
         $user_id = Auth::user()->id;
         $check = Wishlist::where('user_id', $user_id)->where('product_id', $id)->get();
         if (count($check) > 0) {
-            return redirect()->back()->with('success', 'محصول با موفقیت به لیست علاقه مندی شما افزوده شد.');
+            return redirect()->back()->with('success', 'خدمت با موفقیت به لیست علاقه مندی شما افزوده شد.');
         } else {
 
             $wishlist = new Wishlist;
             $wishlist->user_id = $user_id;
             $wishlist->product_id = $id;
             $wishlist->save();
-            return redirect()->back()->with('success', 'محصول با موفقیت به لیست علاقه مندی شما افزوده شد.');
+            return redirect()->back()->with('success', 'خدمت با موفقیت به لیست علاقه مندی شما افزوده شد.');
         }
     }
 

@@ -25,7 +25,7 @@ class CityResource extends Resource
     protected static ?string $navigationLabel = 'شهر ها';
     protected static ?string $title = 'شهر ها';
     protected static ?string $pluralModelLabel  = 'شهر ها';
-
+    protected static bool $shouldRegisterNavigation = false;
     public static function form(Form $form): Form
     {
         return $form

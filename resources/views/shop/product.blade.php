@@ -6,8 +6,7 @@
 @endsection
 @section('meta')
     {!! $product->meta !!}
-    <link rel="canonical" href="{{ config('app.url') }}/product/{{$product->id}}" />
-    
+    <link rel="canonical" href="{{ config('app.url') }}/product/{{ $product->id }}" />
 @endsection
 
 
@@ -15,20 +14,20 @@
 
 
     @if ($product->categories->first())
-        <x-breadcrumb :title="$product->product_categories->first()->category?->title" :category="['فروشگاه', $product->fa_name]" />
+        <x-breadcrumb :title="$product->product_categories->first()->category?->title" :category="['خدمات', $product->fa_name]" />
     @else
-        <x-breadcrumb :category="['فروشگاه', $product->fa_name]" />
+        <x-breadcrumb :category="['خدمات', $product->fa_name]" />
     @endif
 
     <x-msg-handle />
 
     <section class="product-section">
-        <div class="container-fluid-lg">
+        <div class="container">
             <div class="row">
-                <div class="col-xxl-9 col-xl-8 col-lg-7 wow fadeInUp">
+                <div class="col-xxl-12 col-xl-12 col-lg-12 wow fadeInUp">
                     <div class="row g-4">
-                        <div class="col-xl-4 wow fadeInUp">
-                            <div class="product-left-box">
+                        <div class="col-xl-6 wow fadeInUp">
+                            {{-- <div class="product-left-box">
                                 <div class="row g-2">
                                     <div class="col-12">
                                         <div class="product-main no-arrow">
@@ -105,78 +104,141 @@
                                     </div>
 
                                 </div>
+                            </div> --}}
+                            <div class="card border overflow-hidden p-2" style="height: 100%;border: none !important">
+
+                                <div class="col-md-12 overflow-hidden">
+                                    <div class="card shadow" style="border: none">
+                                        <style>
+                                            #customize-mw {
+                                                direction: ltr;
+                                            }
+
+                                            .tns-outer {
+                                                width: 100%;
+                                            }
+                                        </style>
+                                        <div class="rounded-3 filter-container" data-isotope='{"layoutMode": "masonry"}'>
+                                            <div class="customize" id="customize">
+
+
+                                                <div>
+                                                    <a class="" data-glightbox data-gallery="gallery"
+                                                        href="{{ asset('storage/' . $product->image_path) }}">
+                                                        <img style="border-radius:0.5rem;object-fit:cover;width: 100%; aspect-ratio: 1;"
+                                                            src="{{ asset('storage/' . $product->image_path) }}"
+                                                            alt="" width="600" height="400">
+                                                    </a>
+                                                </div>
+                                                @foreach ($product->galleries as $gallery)
+                                                    <div>
+                                                        <a class="" data-glightbox data-gallery="gallery"
+                                                            href="{{ asset('storage/' . $gallery->image_path) }}">
+                                                            <img style="border-radius:0.5rem;object-fit:cover;width: 100%; aspect-ratio: 1;"
+                                                                src="{{ asset('storage/' . $gallery->image_path) }}"
+                                                                alt="" width="600" height="400">
+                                                        </a>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                            <div class="customize-tools">
+                                                <ul class="thumbnails" id="customize-thumbnails"
+                                                    style="padding-right: 0px;">
+                                                    <li>
+                                                        <img src="{{ asset('storage/' . $product->image_path) }}"
+                                                            alt="" style="height:50px;width:50px;object-fit:cover"
+                                                            width="600" height="400">
+                                                    </li>
+                                                    @foreach ($product->galleries as $gallery)
+                                                        <li>
+                                                            <img src="{{ asset('storage/' . $gallery->image_path) }}"
+                                                                alt=""
+                                                                style="height:50px;width:50px;object-fit:cover"
+                                                                width="600" height="400">
+                                                        </li>
+                                                    @endforeach
+
+                                                </ul>
+                                                <ul class="controls" id="customize-controls">
+                                                    <li class="prev">
+                                                        <i class="fas fa-chevron-left"></i>
+                                                    </li>
+                                                    <li class="next">
+                                                        <i class="fas fa-chevron-right"></i>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <style>
+                                            .controls li:hover {
+                                                background: rgb(253 126 20) !important;
+                                                color: #fff;
+                                            }
+
+                                            .customize-tools {
+                                                position: relative;
+                                                width: 100%;
+                                            }
+
+                                            .thumbnails {
+                                                margin: 20px 0;
+                                                text-align: center;
+                                            }
+
+                                            .thumbnails li {
+                                                display: inline-block;
+                                                cursor: pointer;
+                                                /*border: 5px solid #fff;*/
+                                            }
+
+                                            .thumbnails .tns-nav-active {
+                                                background: none;
+                                                /*border-color: #000;*/
+                                            }
+
+                                            .thumbnails li {
+                                                width: 50px;
+                                            }
+
+                                            .thumbnails img {
+                                                vertical-align: bottom;
+                                                height: auto;
+                                                max-height: 50px;
+                                                border-radius: 5px;
+                                            }
+                                        </style>
+                                    </div>
+
+
+
+                                </div>
+
                             </div>
                         </div>
-                        <div class="col-xl-8 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="col-xl-6 wow fadeInUp" data-wow-delay="0.1s">
                             <div class="right-box-contain">
-                                <h2 class="name" style="line-height:30px">{{ $product->fa_name }} </h2>
-                                <h3 class="name" style="color: #747474">{{ $product->en_name }} </h3>
+                                <div class="row">
+                                    <div class="col-md-8">
 
-                                <div class="price-rating">
-
-                                    @foreach ($product->product_variety_details as $i => $variety)
-                                        <h3 class="theme-color price price-container variety-{{ $variety->variety_detail_id }}"
-                                            @if ($i != 0) style="display:none" @endif>
-                                            @if (empty($variety->discounted_price))
-                                                {{ number_format($variety->price) }} تومان
-                                            @else
-                                                {{ number_format($variety->discounted_price) }} تومان
-                                                <del class="text-content"><?= number_format($variety->price) ?>تومان </del>
-                                                @if ($variety->DiscountPercent() > 0)
-                                                    <span class="offer" style="color:#e34348">(
-                                                        {{ $variety->DiscountPercent() }} % تخفیف)</span>
-                                                @endif
-                                            @endif
-                                        </h3>
-                                    @endforeach
-
-                                    <div class="product-rating custom-rate">
-                                        <ul class="rating">
-                                            <li>
-                                                <i data-feather="star"
-                                                    @if ($product->avgRate() >= 1) class="fill" @endif></i>
-                                            </li>
-                                            <li>
-                                                <i data-feather="star"
-                                                    @if ($product->avgRate() >= 2) class="fill" @endif></i>
-                                            </li>
-                                            <li>
-                                                <i data-feather="star"
-                                                    @if ($product->avgRate() >= 3) class="fill" @endif></i>
-                                            </li>
-                                            <li>
-                                                <i data-feather="star"
-                                                    @if ($product->avgRate() >= 4) class="fill" @endif></i>
-                                            </li>
-                                            <li>
-                                                <i data-feather="star"
-                                                    @if ($product->avgRate() >= 5) class="fill" @endif></i>
-                                            </li>
-                                        </ul>
-                                        <span class="review">{{ $product->reviews->count() }} نظر</span>
+                                        <h2 class="name" style="line-height:30px">{{ $product->fa_name }} </h2>
+                                        <h3 class="name" style="color: #747474">{{ $product->en_name }} </h3>
                                     </div>
+
                                 </div>
+
                                 <div class="procuct-contain">
-                                    <pre style="text-align: right;">{!! $product->short_des !!}</pre>
-
-
-                                    @if($product->document_path)
-                                        <a href="{{ asset('storage/'.$product->document_path) }}">
-                                            <i data-feather="download"   style="width: 10px;"></i>
+                                    @if ($product->document_path)
+                                        <a href="{{ asset('storage/' . $product->document_path) }}">
+                                            <i data-feather="download" style="width: 10px;"></i>
                                             دانلود PDF توضیحات</a>
                                     @endif
                                 </div>
 
 
-                                
+
                                 <div class="procuct-contain py-1">
                                     <div class="row">
-                                        <div class="col-lg-6" style="display: flex;align-items: center;">
-                                            <a href="{{ route('user.add-to-wishlist', $product->id) }}">
-                                                <i data-feather="heart"></i>
-                                                <span style="color: black !important;">افزودن به لیست علاقه مندی ها</span>
-                                            </a>
-                                        </div>
+
                                         @if ($product->audio_path)
                                             <div class="col-lg-6">
                                                 <audio controls>
@@ -189,46 +251,120 @@
                                         @endif
                                     </div>
                                 </div>
-                                <div class="product-packege">
-                                    <div class="product-title">
-                                        <h4>{{ $product->variety?->title }}</h4>
-                                    </div>
-                                    <ul class="select-packege">
-                                        @foreach ($product->product_variety_details as $i => $variety_detail)
-                                            @if ($variety_detail->variety_detail && !$variety_detail->variety_detail->trashed())
-                                                <span id="stockLsbel"
-                                                    style="color: white;background: rgb(255, 44, 44);border-radius: 100%;padding: 5px;font-size: 12px;position: absolute;top: 5px;left: 5px;z-index: 1; visibility: hidden;
-                                                     @if ($i == 0 && $variety_detail->stock == 0) visibility: visible; @endif">ناموجود</span>
-                                                <li
-                                                    onclick="changeVariety_price({{ $variety_detail->variety_detail_id }} ,{{ $variety_detail->min }}  , {{ $variety_detail->max }} , {{ $variety_detail->stock }} )">
-                                                    <a href="#0" @if ($i == 0) class="active" @endif>
-                                                        @if ($product->variety->have_color == '1')
-                                                            <span
-                                                                style="height: 35px;width: 35px;background-color: {{ $variety_detail->variety_detail->color_code }} ;border: solid 3px #e6e6e6;border-radius: 154px;"></span>
-                                                        @endif
-                                                        {{ $variety_detail->variety_detail?->title }}
-                                                    </a>
-                                                </li>
-                                            @endif
-                                        @endforeach
 
-                                    </ul>
-                                </div>
+
+                                <form action="{{ route('cart.update') }}" method="post" id="cart1">
+                                    @csrf
+                                    <!-- Variations Selection -->
+                                    @foreach ($product->product_varieties()->orderBy('sort', 'ASC')->get() as $product_variety)
+                                        @php
+                                            $variety = $product_variety->variety;
+                                            $variety_id = $variety->id;
+                                        @endphp
+                                        <div class="mb-3">
+                                            <p style="font-size: 16px; margin-top: 10px;">{{ $variety->title }}:</p>
+                                            <div class="d-flex flex-wrap mt-1">
+                                                @foreach ($product->product_variety_details()->whereHas('variety_detail', function ($q) use ($variety_id) {
+                $q->where('variety_id', $variety_id);
+            })->get() as $detail)
+                                                    @php
+                                                        $variety_detail = $detail->variety_detail;
+                                                    @endphp
+                                                    @if ($variety->has_color && $variety_detail->color_code)
+                                                        <label class="variant-option me-2 mb-2"
+                                                            style="border-radius: 16px;min-width: 5rem;height: 5rem;cursor:pointer; text-align: center; align-items:center; border:1px solid #ccc; padding:0;margin-left: 0.5rem;color: var(--dark);"
+                                                            data-variety="{{ $variety->id }}"
+                                                            data-detail="{{ $variety_detail->id }}">
+                                                            <div>
+                                                                <span
+                                                                    style="border-top-right-radius: 16px;border-top-left-radius: 16px;display:inline-block; width:100%; height:2.5rem; background:{{ $variety_detail->color_code }}; margin-right:0;"></span>
+                                                            </div>
+                                                            <div style="padding-right: 7px;padding-left: 7px;">
+                                                                <span>{{ $variety_detail->title }}</span>
+                                                            </div>
+                                                            <input type="radio" name="variety_{{ $variety->id }}"
+                                                                value="{{ $detail->id }}" class="d-none">
+                                                        </label>
+                                                    @else
+                                                        <label class="variant-option me-2 mb-2"
+                                                            style="cursor:pointer; display:inline-flex; align-items:center; border:1px solid #ccc; padding:5px 10px; border-radius:5px;margin-left: 0.5rem;color: var(--dark);"
+                                                            data-variety="{{ $variety->id }}"
+                                                            data-detail="{{ $variety_detail->id }}">
+
+
+                                                            <span>{{ $variety_detail->title }}</span>
+                                                            <input type="radio" name="variety_{{ $variety->id }}"
+                                                                value="{{ $detail->id }}" class="d-none">
+                                                        </label>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    @endforeach
+
+                                    <!-- Quantity & Price -->
+                                    @php
+                                        $initialPrice =
+                                            $product->product_variants->count() > 0
+                                                ? $product->product_variants->first()->price
+                                                : $product->base_price;
+                                        $initialStock =
+                                            $product->product_variants->count() > 0
+                                                ? $product->product_variants->first()->stock
+                                                : $product->base_stock;
+                                        $initialMaxOrder =
+                                            $product->product_variants->count() > 0
+                                                ? $product->product_variants->first()->max_order
+                                                : $product->base_max_order;
+                                        $maxQty = min($initialStock, $initialMaxOrder);
+                                    @endphp
+
+
+
+                                </form>
                             </div>
                         </div>
+
+                         
+
                         <div class="col-12">
-                            <h4>
-                                درباره محصول: 
-                            </h4>
-                            <div class="product-section-box">
-                                <ul class="nav nav-tabs custom-nav" id="myTab" role="tablist">
+
+                            <div class="product-section-box mt-0">
+                                <ul class="nav nav-tabs custom-nav" id="myTab" role="tablist"
+                                    style="background: #f1f1f1;width: fit-content;padding: 20px;border-radius: 8px;gap: 10px;">
+
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="description-tab" data-bs-toggle="tab"
+                                            data-bs-target="#description" type="button" role="tab"
+                                            aria-controls="description" aria-selected="true">
+                                            توضیحات
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="description-ta</li>b-long" data-bs-toggle="tab"
+                                            data-bs-target="#description-long" type="button" role="tab"
+                                            aria-controls="description-long" aria-selected="true">
+                                            توضیحات تکمیلی
+                                        </button>
+                                    </li>
+
+
+                                    @if ($product->video_path)
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="video-tab" data-bs-toggle="tab"
+                                                data-bs-target="#video" type="button" role="tab"
+                                                aria-controls="video-tab" aria-selected="true">
+                                                ویدیوی شناخت پارچه
+                                            </button>
+                                        </li>
+                                    @endif
+
                                     @foreach ($product->product_features as $k => $feature)
                                         <li class="nav-item" role="presentation">
-                                            <button class="nav-link @if ($k == 0) active @endif"
-                                                id="description-tab-{{ $feature->id }}" data-bs-toggle="tab"
-                                                data-bs-target="#description-{{ $feature->id }}" type="button"
-                                                role="tab" aria-controls="description-{{ $feature->id }}"
-                                                aria-selected="true">
+                                            <button class="nav-link " id="description-tab-{{ $feature->id }}"
+                                                data-bs-toggle="tab" data-bs-target="#description-{{ $feature->id }}"
+                                                type="button" role="tab"
+                                                aria-controls="description-{{ $feature->id }}" aria-selected="true">
                                                 @if ($feature->type == 0)
                                                     مشخصات اختصاصی
                                                 @elseif($feature->type == 1)
@@ -247,278 +383,48 @@
                                             </button>
                                         </li>
                                     @endforeach
+
                                 </ul>
 
                                 <div class="tab-content custom-tab" id="myTabContent">
+                                    <div class="tab-pane fade show active" id="description" role="tabpanel"
+                                        aria-labelledby="description-tab">
+                                        <div class="product-description product-descriptions">
+                                            {!! $product->short_des !!}
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="description-long" role="tabpanel"
+                                        aria-labelledby="description-tab-long">
+                                        <div class="product-description product-descriptions">
+                                            {!! $product->long_des !!}
+                                        </div>
+                                    </div>
                                     @foreach ($product->product_features as $k => $feature)
-                                        <div class="tab-pane fade @if ($k == 0) show active @endif"
-                                            id="description-{{ $feature->id }}" role="tabpanel"
+                                        <div class="tab-pane fade " id="description-{{ $feature->id }}" role="tabpanel"
                                             aria-labelledby="description-tab-{{ $feature->id }}">
 
-                                            
-                                            <div class="product-description @if($feature->type==5) product-descriptions @endif" style="overflow-x:auto">
+
+                                            <div class="product-description @if ($feature->type == 5) product-descriptions @endif"
+                                                style="overflow-x:auto">
                                                 {{-- <pre> --}}
-                                                    {!! $feature->des !!}
+                                                {!! $feature->des !!}
                                                 {{-- </pre> --}}
                                             </div>
                                         </div>
                                     @endforeach
 
 
-                                    <div class="tab-pane fade active show" id="review" role="tabpanel"
-                                        aria-labelledby="review-tab" style="margin-top: 3rem;">
-                                        <div class="review-box">
-                                            <div class="row g-4">
-                                                <div class="col-xl-6">
-                                                    <div class="review-title">
-                                                        <h4 class="fw-500">بازخورد</h4>
-                                                    </div>
-                                                    <div class="d-flex">
-                                                        <div class="product-rating">
-                                                            <ul class="rating">
-                                                                <li>
-                                                                    <i data-feather="star"
-                                                                        @if ($product->avgRate() >= 1) class="fill" @endif></i>
-                                                                </li>
-                                                                <li>
-                                                                    <i data-feather="star"
-                                                                        @if ($product->avgRate() >= 2) class="fill" @endif></i>
-                                                                </li>
-                                                                <li>
-                                                                    <i data-feather="star"
-                                                                        @if ($product->avgRate() >= 3) class="fill" @endif></i>
-                                                                </li>
-                                                                <li>
-                                                                    <i data-feather="star"
-                                                                        @if ($product->avgRate() >= 4) class="fill" @endif></i>
-                                                                </li>
-                                                                <li>
-                                                                    <i data-feather="star"
-                                                                        @if ($product->avgRate() >= 5) class="fill" @endif></i>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <p class="ms-3">{{ $product->avgRate() }}</p>
-                                                    </div>
-                                                    <div class="rating-box">
 
-                                                        <ul>
-                                                            <li>
-                                                                <div class="rating-list">
-                                                                    <h5>5 ستاره</h5>
-                                                                    <div class="progress">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="width: {{ $product->eachRate(5) }}%"
-                                                                            aria-valuenow="100" aria-valuemin="0"
-                                                                            aria-valuemax="100" aria-label="num 5">
-                                                                            {{ $product->eachRate(5) }} %
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                            <li>
-                                                                <div class="rating-list">
-                                                                    <h5>4 ستاره</h5>
-                                                                    <div class="progress">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="width:  {{ $product->eachRate(4) }}%"
-                                                                            aria-valuenow="100" aria-valuemin="0"
-                                                                            aria-valuemax="100" aria-label="num 4">
-                                                                            {{ $product->eachRate(4) }} %
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                            <li>
-                                                                <div class="rating-list">
-                                                                    <h5>3 ستاره</h5>
-                                                                    <div class="progress">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="width:  {{ $product->eachRate(3) }}%"
-                                                                            aria-valuenow="100" aria-valuemin="0"
-                                                                            aria-valuemax="100" aria-label="num 3">
-                                                                            {{ $product->eachRate(3) }} %
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                            <li>
-                                                                <div class="rating-list">
-                                                                    <h5>2 ستاره</h5>
-                                                                    <div class="progress">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="width:  {{ $product->eachRate(2) }}%"
-                                                                            aria-valuenow="100" aria-valuemin="0"
-                                                                            aria-valuemax="100" aria-label="num 2">
-                                                                            {{ $product->eachRate(2) }} %
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                            <li>
-                                                                <div class="rating-list">
-                                                                    <h5>1 ستاره</h5>
-                                                                    <div class="progress">
-                                                                        <div class="progress-bar" role="progressbar"
-                                                                            style="width:  {{ $product->eachRate(1) }}%"
-                                                                            aria-valuenow="100" aria-valuemin="0"
-                                                                            aria-valuemax="100" aria-label="num 1">
-                                                                            {{ $product->eachRate(1) }} %
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                                <div class="col-xl-6">
-                                                    <div class="review-title">
-                                                        <h4 class="fw-500">افزودن بازخورد</h4>
-                                                    </div>
-                                                    <form action="{{ route('user.submit-review') }}" method="post"
-                                                        id="Review">
-                                                        @csrf
-                                                        <input name="product_id" value="{{ $product->id }}"
-                                                            type="hidden" />
-                                                        <div class="row g-4">
-                                                            <div class="col-md-12">
-                                                                <div class="form-floating theme-form-floating">
-                                                                    <input type="text" class="form-control"
-                                                                        id="name" name="name" required
-                                                                        oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.')"
-                                                                        oninput="setCustomValidity('')">
-                                                                    <label for="name">نام</label>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-12">
-                                                                <div class="form-floating theme-form-floating">
-                                                                    <textarea class="form-control" name="cm" required id="Cm"
-                                                                        oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.')" onva="setCustomValidity('')"
-                                                                        placeholder="نظر خود را به اشتراک بگذارید" style="height: 150px"></textarea>
-                                                                    <label>دیدگاه خود را تایپ کنید</label>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-8" style="display:flex">
-                                                                <div class="rating">
-                                                                    <input class="star_rate" type="radio"
-                                                                        id="star5" name="rating" value="5" />
-                                                                    <label class="star" for="star5"
-                                                                        title="عالی"><i data-feather="star"
-                                                                            class="fill"></i></label>
-                                                                    <input class="star_rate" type="radio"
-                                                                        id="star4" name="rating" value="4" />
-                                                                    <label class="star" for="star4"
-                                                                        title="خیلی خوب"><i data-feather="star"
-                                                                            class="fill"></i></label>
-                                                                    <input class="star_rate" type="radio"
-                                                                        id="star3" name="rating" value="3" />
-                                                                    <label class="star" for="star3"
-                                                                        title="خوب"><i data-feather="star"
-                                                                            class="fill"></i></label>
-                                                                    <input class="star_rate" type="radio"
-                                                                        id="star2" name="rating" value="2" />
-                                                                    <label class="star" for="star2"
-                                                                        title="بد"><i data-feather="star"
-                                                                            class="fill"></i></label>
-                                                                    <input class="star_rate" type="radio"
-                                                                        id="star1" name="rating" value="1" />
-                                                                    <label class="star" for="star1"
-                                                                        title="خیلی بد"><i data-feather="star"
-                                                                            class="fill"></i></label>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-4">
-                                                                <button type="button" onclick="rateCheck()"
-                                                                    class="btn btn-warning"
-                                                                    style="background: #e34348;padding: 5px 15px;font-size: 15px;color:#fff">ثبت
-                                                                    بازخورد
-                                                                </button>
-                                                            </div>
-                                                            <script>
-                                                                function rateCheck() {
-                                                                    isAnyRadioChecked = false;
-                                                                    $('.star_rate').each(function() {
-                                                                        if ($(this).is(':checked')) {
-                                                                            isAnyRadioChecked = true;
-                                                                        }
-                                                                    });
-                                                                    if (!isAnyRadioChecked) {
-                                                                        alert('لطفا تمامی مقادیر را وارد کرده و سپس نظر خود را ثبت کنید.');
-                                                                    } else if ($('#name').val() && $('#Cm').val()) {
-                                                                        $('#Review').submit();
-                                                                    } else {
-                                                                        alert('لطفا تمامی مقادیر را وارد کرده و سپس نظر خود را ثبت کنید.');
-                                                                    }
-                                                                }
-                                                            </script>
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                                @if ($product->accepted_reviews->count() > 0)
-                                                    <div class="col-12">
-                                                        <div class="review-title">
-                                                            <h4 class="fw-500">دیدگاه مشتریان</h4>
-                                                        </div>
-                                                        <div class="review-people">
-                                                            <ul class="review-list">
-                                                                @foreach ($product->accepted_reviews as $review)
-                                                                    <li>
-                                                                        <div class="people-box">
-                                                                            <div>
-                                                                                <div class="people-image">
-                                                                                    <img src="{{ asset('assets/images/vendor-page/user.avif') }}"
-                                                                                        class="img-fluid blur-up lazyload"
-                                                                                        alt="">
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="people-comment">
-                                                                                <a class="name">{{ $review->name }}</a>
-                                                                                <div class="date-time">
-                                                                                    <h6 class="text-content">
-                                                                                        {{ \Morilog\Jalali\CalendarUtils::strftime('Y-m-d', strtotime($review->created_at)) }}
-                                                                                    </h6>
-                                                                                    <div class="product-rating">
-                                                                                        <ul class="rating">
-                                                                                            <li>
-                                                                                                <i data-feather="star"
-                                                                                                    @if ($review->rate >= 1) class="fill" @endif></i>
-                                                                                            </li>
-                                                                                            <li>
-                                                                                                <i data-feather="star"
-                                                                                                    @if ($review->rate >= 2) class="fill" @endif></i>
-                                                                                            </li>
-                                                                                            <li>
-                                                                                                <i data-feather="star"
-                                                                                                    @if ($review->rate >= 3) class="fill" @endif></i>
-                                                                                            </li>
-                                                                                            <li>
-                                                                                                <i data-feather="star"
-                                                                                                    @if ($review->rate >= 4) class="fill" @endif></i>
-                                                                                            </li>
-                                                                                            <li>
-                                                                                                <i data-feather="star"
-                                                                                                    @if ($review->rate >= 5) class="fill" @endif></i>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="reply">
-                                                                                    <p>{{ $review->cm }}</p>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                @endforeach
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                @else
-                                                    <p>
-                                                        در حال حاضر دیدگاهی برای این محصول ثبت نشده است
-                                                    </p>
-                                                @endif
-                                            </div>
-                                        </div>
+
+                                    <div class="tab-pane fade" id="video" role="tabpanel"
+                                        aria-labelledby="video-tab">
+
+
+                                        <video width="100%" height="400" controls
+                                            style="height: 400px;width: 400px;">
+                                            <source src="{{ asset('storage/' . $product->video_path) }}"
+                                                type="video/mp4">
+                                        </video>
                                     </div>
                                 </div>
 
@@ -526,106 +432,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-xxl-3 col-xl-4 col-lg-5 wow fadeInUp mt-2">
-                    <div class="right-sidebar-box">
-                        <div class="vendor-box">
-                            
-                            {{--<div class="vendor-list">
-                                <ul>
-                                    <li>
-                                        <div class="address-contact">
-                                            <img src="{{ asset('assets/images/CTA3.png') }}" height="20"
-                                                style="height:20px" alt="gauarantee" />
-                                            <h5>تضمین کیفیت :
-                                                <span class="text-content mt-2" style="font-size: 13px;">
-                                                    بررسی و کنترل نهایی توسط فروشگاه رادوینا
-                                                </span>
-                                            </h5>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="address-contact">
-                                            <img src="{{ asset('assets/images/CTA11.png') }}" height="20"
-                                                style="height:20px" alt="originality" />
-                                            <h5>اصالت کالا :
-                                                <span class="text-content mt-2" style="font-size: 13px;">
-                                                    تضمین اصالت و سلامت کالا توسط فروشگاه رادوینا
-                                                </span>
-                                            </h5>
-                                        </div>
-                                    </li>
-                                    <li style="width:100%">
-                                        <div class="address-contact">
-                                            <img src="{{ asset('assets/images/CTA12.png') }}" height="22"
-                                                style="height:22px" alt="sending products" />
-                                            <h5>ارسال کالا :
-                                                <span class="text-content mt-2" style="font-size: 13px;">
-                                                </span>
-                                            </h5>
-                                        </div>
-                                    </li>
-                                    <li style="margin-right: 26px; margin-top:-16px">
-                                        <div class="address-contact">
-                                            <h5>
-                                                <span class="text-content mt-2" style="font-size: 13px;">
-                                                    پوشش تمام نقاط تهران
-                                                </span>
-                                            </h5>
-                                        </div>
-                                    </li>
-                                    <li style="margin-right: 26px; margin-top:-16px">
-                                        <div class="address-contact">
-                                            <h5>
-                                                <span class="text-content mt-2" style="font-size: 13px;">
-                                                    هزینه ارسال ثابت برای هر نقطه از تهران
-                                                </span>
-                                            </h5>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                            <hr>--}}
-                            <form action="{{ route('cart.update') }}" method="post" id="cart1">
-                                @csrf
-                                <input name="sub_variety_id"
-                                    value="{{ $product->product_variety_details->first()->variety_detail_id }}"
-                                    id="final_subVarId" type="hidden" />
-                                <input name="product_id" value="{{ $product->id }}" id="" type="hidden" />
 
-                                <div class="note-box product-packege"
-                                    style="display: flex;flex-direction: column;align-items: center;">
-                                    <div class="cart_qty qty-box product-qty m-0  mb-3">
-                                        <div class="input-group ">
-                                            <button type="button" class="qty-left-minus" data-type="minus"
-                                                onclick="changePrices('-1')"
-                                                id="minusBTN"
-                                                @if ($product->product_variety_details->first()->min == 1) disabled @endif
-                                                data-field="" aria-label="minus product">
-                                                <i class="fa fa-minus" aria-hidden="true"></i>
-                                            </button>
-                                            <input class="form-control input-number qty-input" type="text"
-                                                name="quantity" value="1" required
-                                                min="{{ $product->product_variety_details->first()->min }}"
-                                                max="{{ $product->product_variety_details->first()->max }}"
-                                                id="pro_q">
-                                            <button type="button" class="qty-right-plus" data-type="plus"
-                                                onclick="changePrices('+1')"
-                                                id="plusBTN"
-                                                @if ($product->product_variety_details->first()->max == 1) disabled @endif
-                                                data-field="" aria-label="plus buy">
-                                                <i class="fa fa-plus" aria-hidden="true"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <button style="background:#e34348 " type="button" name="cart"
-                                        onclick="checkQ(1)" id="btncart1"
-                                        class="btn btn-md cart-button text-white w-100">افزودن به سبد
-                                        خرید</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -640,16 +447,7 @@
             </div>
         @endif
 
-        @if ($product->long_des)
-            <div class="container-fluid-lg mt-5 aten col-lg-9 col-12 aten desc-contain">
-                <div class="title aten ">
-                    <h2>توضیحات</h2>
-                </div><br>
-                {{-- <pre> --}}
-                    {!! $product->long_des !!}
-                {{-- </pre> --}}
-            </div>
-        @endif
+
 
 
         @if ($product->tags->count() > 0)
@@ -665,6 +463,34 @@
             </div>
         @endif
     </section>
+
+    @if ($related_products->count() > 0)
+        <section style="padding-bottom: 40px;padding-top: 40px;">
+            <div class="container"
+                style="background: #bb770f;padding-bottom: 30px;padding-top: 30px;padding-inline: 44px;border-radius: 10px;">
+                <h3 class="text-white text-center" style="padding-bottom: 40px;font-weight: 700;">خدمات مرتبط</h3>
+                <div class="row g-3">
+                    <div class="col-xxl-12 col-xl-12 ">
+                        <div class="row containerProduct">
+                            <div class="col-xxl-12 col-xl-12">
+
+                                <div class="product-box-slider-2 arrow slider" id="slickat" style="direction: rtl;">
+                                    @if ($related_products->count() > 0)
+                                        @foreach ($related_products as $product)
+                                            <div
+                                                class="allcat @foreach ($product->categories as $category) cat-{{ $category->id }} @endforeach">
+                                                <x-product :product="$product" :variety="$product->cardVariety('low')" />
+                                            </div>
+                                        @endforeach
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
     <script>
         function checkQ(x) {
             var min = $('#pro_q').attr('min');
@@ -672,10 +498,10 @@
 
 
             if (Number($('#pro_q').val()) < min) {
-                alert(' حداقل میزان سفارش این محصول ' + min + ' می‌باشد ')
+                // alert(' حداقل میزان سفارش این خدمت ' + min + ' می‌باشد ')
             } else
             if (Number($('#pro_q').val()) > max) {
-                alert(' حداکثر میزان سفارش این محصول ' + max + ' می‌باشد ')
+                alert(' حداکثر میزان سفارش این خدمت ' + max + ' می‌باشد ')
             } else {
                 $('#btncart' + x).attr('type', 'submit')
                 $('#cart' + x).submit();
@@ -696,7 +522,7 @@
             $('#pro_q').attr('min', min)
             $('#pro_q').attr('max', max)
         }
-        
+
         function changePrices(t) {
 
             const q = Number($('#pro_q').val()) + Number(t) * 2;
@@ -705,12 +531,12 @@
 
 
             if (q < min) {
-                alert(' حداقل میزان سفارش این محصول ' + min + ' می‌باشد ');
+                // alert(' حداقل میزان سفارش این خدمت ' + min + ' می‌باشد ');
                 $('#minusBTN').attr('disabled', true);
                 $('#plusBTN').attr('disabled', false);
             } else
             if (q > max) {
-                alert(' حداکثر میزان سفارش این محصول ' + max + ' می‌باشد ');
+                alert(' حداکثر میزان سفارش این خدمت ' + max + ' می‌باشد ');
                 $('#plusBTN').attr('disabled', true);
                 $('#minusBTN').attr('disabled', false);
             }
@@ -723,22 +549,26 @@
 
 
         }
-        
-        
     </script>
-    
-    <style>
 
-        .procuct-contain ul , .product-description ul{
-            padding-right: 15px ;
+    <style>
+        .procuct-contain ul,
+        .product-description ul {
+            padding-right: 15px;
         }
-        .procuct-contain li , .product-description li{
+
+        .procuct-contain li,
+        .product-description li {
             display: list-item;
         }
-        .desc-contain ul , .product-description ul{
-            padding-right: 15px ;
+
+        .desc-contain ul,
+        .product-description ul {
+            padding-right: 15px;
         }
-        .desc-contain li , .product-description li{
+
+        .desc-contain li,
+        .product-description li {
             display: list-item;
         }
 
@@ -769,15 +599,16 @@
             font-family: "iranyekan", iransans !important;
             white-space: break-spaces;
         }
-        button:disabled{
-               background: #dddddd !important;
+
+        button:disabled {
+            background: #dddddd !important;
         }
     </style>
     <style>
         table tr:nth-child(even) {
             background: #f6efdd
         }
-        
+
         table tr:nth-child(odd) {
             background: #fff
         }
@@ -887,30 +718,170 @@
             color: black !important;
             font-weight: bolder !important;
         }
-        
-        body, pre, li, ul, span, div{
-             /*font-family: 'IRANSans' !important;*/
+
+        body,
+        pre,
+        li,
+        ul,
+        span,
+        div {
+            /*font-family: 'IRANSans' !important;*/
         }
-        
-        pre p{
-               margin-bottom: 0 !important;
-               text-indent: -0.05in !important;
+
+        pre p {
+            margin-bottom: 0 !important;
+            text-indent: -0.05in !important;
             display: flex;
         }
-        .product-descriptions table tr{
-            background:none !important;
+
+        .product-descriptions table tr {
+            background: none !important;
         }
-        table{
+
+        table {
             line-height: 0;
         }
-        .product-section-box .custom-tab .tab-pane .product-description p:last-child{
-                white-space: nowrap;
+
+        .product-section-box .custom-tab .tab-pane .product-description p:last-child {
+            /* white-space: nowrap; */
         }
-        
-
-
-
     </style>
 
-    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var slider = tns({
+                container: "#customize",
+                items: 1,
+                slideBy: "page",
+                autoplay: true,
+                controlsContainer: "#customize-controls",
+                navContainer: "#customize-thumbnails",
+                navAsThumbnails: true,
+                autoplayButtonOutput: false,
+                loop: true,
+            });
+
+            // Glightbox فعال‌سازی
+            const lightbox = GLightbox({
+                selector: '[data-glightbox]'
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var slider = tns({
+                container: "#customize1",
+                items: 1,
+                slideBy: "page",
+                autoplay: true,
+                controlsContainer: "#customize-controls1",
+                navContainer: "#customize-thumbnails1",
+                navAsThumbnails: true,
+                autoplayButtonOutput: false,
+                loop: true,
+            });
+
+            // Glightbox فعال‌سازی
+            const lightbox = GLightbox({
+                selector: '[data-glightbox]'
+            });
+        });
+    </script>
+    <script>
+        document.querySelectorAll('.variant-option').forEach(label => {
+            label.addEventListener('click', function(e) {
+                const varietyId = this.dataset.variety;
+                // uncheck all radios in this variety
+                document.querySelectorAll('input[name="variety_' + varietyId + '"]').forEach(r => r
+                    .checked = false);
+                // check the clicked one
+                this.querySelector('input').checked = true;
+
+                // highlight selection
+                document.querySelectorAll('.variant-option[data-variety="' + varietyId + '"]').forEach(l =>
+                    l.style.borderColor = '#ccc');
+                this.style.borderColor = 'var(--primary)';
+
+                updatePrice();
+            });
+        });
+
+        function updatePrice() {
+            const productId = document.querySelector('input[name="product_id"]').value;
+            const varieties = {};
+
+            // Collect selected details for each variety
+            document.querySelectorAll('[name^="variety_"]').forEach(radio => {
+                if (radio.checked) {
+                    const varietyId = radio.name.replace('variety_', '');
+                    varieties[varietyId] = radio.value;
+                }
+            });
+
+            // Check if all variety groups have a selection
+            const totalGroups = document.querySelectorAll('.variant-option[data-variety]').length ?
+                new Set([...document.querySelectorAll('.variant-option[data-variety]')].map(el => el.dataset.variety))
+                .size :
+                0;
+
+            if (Object.keys(varieties).length < totalGroups) {
+                document.getElementById('final_price').innerHTML = '';
+                document.querySelector('.add-to-cart-btn').disabled = true;
+                return;
+            }
+
+
+            // Send AJAX request
+            fetch("{{ route('get_variant') }}", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        details: Object.values(varieties)
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    const priceEl = document.getElementById('final_price');
+                    const addBtn = document.querySelector('.add-to-cart-btn');
+                    const qtyInput = document.getElementById('pro_q');
+
+                    if (!data.available) {
+                        priceEl.innerHTML = 'ناموجود';
+                        addBtn.disabled = true;
+                        qtyInput.max = 0;
+                        qtyInput.value = 0;
+                        $('#minusBTN').attr('disabled', true);
+                        $('#plusBTN').attr('disabled', true);
+                        return;
+                    }
+
+                    if (data.old_price) {
+                        priceEl.innerHTML =
+                            `<h3 class="theme-color price price-container">${data.price_formatted} تومان</h3>
+                <span style="text-decoration: line-through; color: #888; margin-left:8px;display: block;font-size:14px;">${data.old_price} تومان</span>`;
+                    } else {
+                        priceEl.innerHTML =
+                            `<h3 class="theme-color price price-container">${data.price_formatted} تومان</h3>`;
+                    }
+
+                    // priceEl.innerHTML = data.price_formatted + ' تومان';
+                    addBtn.disabled = false;
+                    qtyInput.max = data.computed_max_qty;
+                    qtyInput.closest('.product-counter-inner').dataset.max = data.computed_max_qty;
+                    if (Number(qtyInput.value) > Number(qtyInput.max)) {
+                        console.log('value:', qtyInput.value, 'max:', qtyInput.max)
+                        qtyInput.value = qtyInput.max;
+                        $('#minusBTN').attr('disabled', false);
+                        $('#plusBTN').attr('disabled', true);
+                    } else {
+                        $('#plusBTN').attr('disabled', false);
+                    }
+                })
+                .catch(err => console.error(err));
+        }
+    </script>
 @endsection

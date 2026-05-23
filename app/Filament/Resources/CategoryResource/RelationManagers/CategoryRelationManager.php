@@ -102,7 +102,7 @@ class CategoryRelationManager extends RelationManager
                     ->label('نوع دسته‌بندی')
                     ->formatStateUsing(function ($state) {
                         return [
-                            0 => 'دارای محصول',
+                            0 => 'دارای خدمت',
                             1 => 'دارای زیردسته',
                         ][$state] ?? 'ناشناس';
                     })

@@ -1,86 +1,57 @@
 @extends('layout.header')
 @section('page_name')
-    تماس با ما
+    ارتباط با ما | شرکت برنامه نویسی و طراحی سایت و اپلیکیشن چنار خیام
 @endsection
 @section('content')
-    <x-breadcrumb title="تماس با ما" :category="['تماس با ما']" />
-    <section class="contact-box-section mb-5">
-        <div class="container-fluid-lg">
-        <x-msg-handle/>
-            <div class="row g-lg-5 g-3">
-
-                <div class="col-lg-6">
-                    <div class="left-sidebar-box">
-
-
-                        <div class="contact-detail">
-                            <div class="row g-4">
-                                @foreach ($contacts as $contact)
-                                    @if ($contact->type == 'phone')
-                                        <div class="col-sm-12">
-                                            <div class="contact-detail-box">
-                                                <div class="contact-icon">
-                                                    <i class="fa-solid fa-phone"></i>
-                                                </div>
-                                                <div class="contact-detail-title">
-                                                    <h3>{{ $contact->title }}</h3>
-                                                </div>
-
-                                                <div class="contact-detail-contain">
-                                                    <a href="{{ $contact->link }}">
-                                                        <p>{{ $contact->name }}</p>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @elseif($contact->type == 'email')
-                                        <div class="col-sm-12">
-                                            <div class="contact-detail-box">
-                                                <div class="contact-icon">
-                                                    <i class="fa-solid fa-envelope"></i>
-                                                </div>
-                                                <div class="contact-detail-title">
-                                                    <h3>{{ $contact->title }}</h3>
-                                                </div>
-
-                                                <div class="contact-detail-contain">
-                                                    <a href="{{ $contact->link }}">
-                                                        <p>{{ $contact->name }}</p>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @elseif($contact->type == 'office')
-                                        <div class="col-sm-12">
-                                            <div class="contact-detail-box">
-                                                <div class="contact-icon">
-                                                    <i class="fa-solid fa-location-dot"></i>
-                                                </div>
-                                                <div class="contact-detail-title">
-                                                    <h4>{{ $contact->title }}</h4>
-                                                </div>
-
-                                                <div class="contact-detail-contain">
-                                                    <a href="{{ $contact->link }}">
-                                                        <p>{{ $contact->name }}</p>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endif
-                                @endforeach
-                            </div>
-                        </div>
-
-                    </div>
+    <x-breadcrumb title="تماس با ما" :category="['تماس با ما']" subtitle="ایده های خود را با ما در میان بگذارید" />
+    <section class="container-fluid mb-5">
+            <div class="row">
+                <div class="col-md-4 col-sm-6 border-right py-2 border-bottom">
+                    <div style="text-align: center;"><img src="{{ asset("assets/images/loc1.png") }}"/></div>
+                    <h3 class="icon-box-title" style="font-size: 18px;text-align: center;">آدرس شعب</h3>
+                    @foreach ($offices as $office )
+                    
+                        <a class="scroll-to icon-box text-center mx-auto box-shadow-none px-0" href="{{$office->link}}">
+                            <p class="icon-box-text font-weight-medium">{{ $office->title }}: {{ $office->name }}</p>
+                        </a>
+                    @endforeach
+                    
                 </div>
 
-                <div class="col-lg-6">
-                    <div class="title d-xxl-none d-block">
-                        <h2>تماس با ما</h2>
-                    </div>
-                   
-                    <form class="right-sidebar-box" method="post" action="{{ route('submit-contact-us') }}">
+                <div class="col-md-4 col-sm-6 border-right py-2 border-bottom">
+                    <div style="text-align: center;"><img src="{{asset("assets/images/call1.png")}}" /></div>
+                    <h3 class="icon-box-title" style="font-size: 18px;text-align: center;">با ما در تماس باشید </h3>
+                    
+                    @foreach ($phones as $phone )
+                    
+                        <a class="scroll-to icon-box text-center mx-auto box-shadow-none px-0" href="{{$phone->link}}">
+                        <p class="icon-box-text font-weight-medium">{{ $phone->title }}: {{ $phone->name }}</p>
+                    </a>
+                    @endforeach
+                </div>
+ 
+
+                <div class="col-md-4 col-sm-6 border-right py-2 border-bottom">
+                    <div style="text-align: center;"><img src="{{asset("assets/images/email1.png")}}" /></div>
+                    <h3 class="icon-box-title" style="font-size: 18px;text-align: center;">با ما از طریق ایمیل در ارتباط باشید</h3>
+                    @foreach ($emails as $email )
+                    
+                        <a class="scroll-to icon-box text-center mx-auto box-shadow-none px-0" href="{{$email->link}}">
+                            <p class="icon-box-text font-weight-medium">{{$email->name}}</p>
+                        </a>
+                    @endforeach
+
+                </div>
+
+            </div>
+    </section>
+    <section class="container mb-5 pb-3">
+        <x-msg-handle/>
+            <div class="wizard">
+                <div class="wizard-body pt-3">
+                    <h2 class="h4 text-center text-primary">تماس با ما</h2>
+                    <p class="text-muted text-center">ما در اسرع وقت با شما تماس خواهیم گرفت</p>
+                     <form class="right-sidebar-box" method="post" action="{{ route('submit-contact-us') }}">
                         @csrf
                         <div class="row">
                             <div class="col-md-6">
@@ -174,14 +145,32 @@
                                 <div class="text-danger mb-2"> {{ $message }} </div>
                             @enderror
                         </div>
-                        <button class="btn btn-animation btn-md fw-bold ms-auto" type="submit">ارسال پیام</button>
+                        <div style="align-items: center;display: flex;justify-content: center;">
+                            <button class="btn btn-primary athover" type="submit" style="">ارسال پیام</button>
+                        </div>
                     </form>
                 </div>
             </div>
-
-        </div>
+        </section>
+    <h2 class="h4 text-center" style="color: #d44215;">لوکیشن شعبه مرکزی</h2>
+    <section class="google-map" id="map" data-height="400" data-address="Tehran, Iran" data-zoom="10"
+        data-disable-controls="false" data-scrollwheel="false" data-marker="img/map-marker.png"
+        data-marker-title="We are here!"
+        data-styles="[{&quot;featureType&quot;:&quot;landscape&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FFBB00&quot;},{&quot;saturation&quot;:43.400000000000006},{&quot;lightness&quot;:37.599999999999994},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.highway&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FFC200&quot;},{&quot;saturation&quot;:-61.8},{&quot;lightness&quot;:45.599999999999994},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.arterial&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FF0300&quot;},{&quot;saturation&quot;:-100},{&quot;lightness&quot;:51.19999999999999},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.local&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FF0300&quot;},{&quot;saturation&quot;:-100},{&quot;lightness&quot;:52},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;water&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#0078FF&quot;},{&quot;saturation&quot;:-13.200000000000003},{&quot;lightness&quot;:2.4000000000000057},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;poi&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#00FF6A&quot;},{&quot;saturation&quot;:-1.0989010989011234},{&quot;lightness&quot;:11.200000000000017},{&quot;gamma&quot;:1}]}]">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d4236.444054527239!2d51.47403121516405!3d35.81351546154458!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e05d1c2ef04eb%3A0x6db909e43beefed7!2z2LTYsdqp2Kog2KjYsdmG2KfZhdmHINmG2YjbjNiz24wg2obZhtin2LEg2K7bjNin2YU!5e0!3m2!1sen!2s!4v1701754215122!5m2!1sen!2s"
+            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe><br />
     </section>
-    <section class="contact-box-section mb-5 pt-0">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.6101034349276!2d51.41638045807931!3d35.66197668185128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e01e1f4da0ef3%3A0xcae80abbed0aaeee!2z2KfYs9iq2KfZhiDYqtmH2LHYp9mG2Iwg2KrZh9ix2KfZhtiMINmF2YbYt9mC2Ycg27HbstiMINiu24zYp9io2KfZhiDYrtuM2KfZhdiMINin24zYsdin2YY!5e0!3m2!1sfa!2sus!4v1751878840851!5m2!1sfa!2sus" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <br>
+    <h2 class="h4 text-center" style="color: #d44215;">لوکیشن شعبه سهروردی</h2>
+    <section class="google-map" id="map" data-height="400" data-address="Tehran, Iran" data-zoom="10"
+        data-disable-controls="false" data-scrollwheel="false" data-marker="img/map-marker.png"
+        data-marker-title="We are here!"
+        data-styles="[{&quot;featureType&quot;:&quot;landscape&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FFBB00&quot;},{&quot;saturation&quot;:43.400000000000006},{&quot;lightness&quot;:37.599999999999994},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.highway&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FFC200&quot;},{&quot;saturation&quot;:-61.8},{&quot;lightness&quot;:45.599999999999994},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.arterial&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FF0300&quot;},{&quot;saturation&quot;:-100},{&quot;lightness&quot;:51.19999999999999},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.local&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FF0300&quot;},{&quot;saturation&quot;:-100},{&quot;lightness&quot;:52},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;water&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#0078FF&quot;},{&quot;saturation&quot;:-13.200000000000003},{&quot;lightness&quot;:2.4000000000000057},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;poi&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#00FF6A&quot;},{&quot;saturation&quot;:-1.0989010989011234},{&quot;lightness&quot;:11.200000000000017},{&quot;gamma&quot;:1}]}]">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.7126481039577!2d51.436856875711584!3d35.733284927112926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e03007a9c8115%3A0x520e27959ef11589!2z2LTYsdqp2Kog2LfYsdin2K3bjCDYs9in24zYqiDahtmG2KfYsSDYrtuM2KfZhSAtINi02LnYqNmHINuy!5e0!3m2!1sen!2sus!4v1712592166781!5m2!1sen!2sus"
+            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe><br />
     </section>
 @endsection
