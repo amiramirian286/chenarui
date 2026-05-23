@@ -9,6 +9,7 @@ use App\Http\Controllers\user\AuthController;
 use App\Http\Controllers\user\AccountController;
 use App\Http\Controllers\user\AddressController;
 use App\Http\Controllers\user\WalletController;
+use App\Http\Controllers\WebOrderController;
 use App\Http\Middleware\checkAccess;
 use App\Http\Controllers\user\OrderController as OrderControllerUser;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,7 @@ Route::get('/certificate', [MainController::class, 'certificate'])->name('certif
 Route::get('/', [MainController::class, 'index'])->name('index');
 Route::get('/about-us', [MainController::class, 'about'])->name('about');
 Route::get('/blogs', [MainController::class, 'blogs'])->name('blogs');
+Route::get('/services', [MainController::class, 'services'])->name('services');
 Route::get('/faqs', [MainController::class, 'faqs'])->name('faqs');
 Route::get('/contact', [MainController::class, 'contact'])->name('contact');
 Route::get('/portfolios', [MainController::class, 'portfolios'])->name('portfolios');
@@ -54,7 +56,7 @@ Route::group(['prefix' => 'dashboard/excel'], function (): void {
     Route::get('/product', [ExcelController::class, 'excel_product'])->name('excel.product');
     Route::get('/export', [ExcelController::class, 'excel_export'])->name('excel.export');
     Route::post('/import', [ExcelController::class, 'excel_import'])->name('excel.import');
-    
+
     Route::get('/convert', [ExcelController::class, 'excelConvertor'])->name('excel.convert');
     Route::post('/get', [ExcelController::class, 'excelConvertor_get'])->name('excel.get');
     // Route::post('/out', [ExcelController::class, 'excelConvertor_export'])->name('excel.out');
@@ -67,7 +69,7 @@ Route::group(['prefix' => 'cart'], function (): void {
     Route::post('/update', [CartController::class, 'cart_update'])->name('cart.update');
     Route::get('/cart-delete', [CartController::class, 'cart_delete'])->name('cart.delete');
     Route::post('/cartUpdate', [CartController::class, 'cartUpdate'])->name('cartUpdate');
-    
+
     Route::group(['middleware' => ['auth', 'checkAccess' => CheckAccess::class]], function () {
         Route::get('/address', [CartController::class, 'address_show'])->name('address.show');
         Route::post('/send', [CartController::class, 'send_show'])->name('send.show');
@@ -75,12 +77,17 @@ Route::group(['prefix' => 'cart'], function (): void {
         Route::post('/order-payment-gateway', [OrderController::class, 'order_payment_gateway'])->name('order.payment.gateway');
         Route::post('/order-payment-wallet', [OrderController::class, 'order_payment_wallet'])->name('order.payment.wallet');
         Route::get('/callback-order', [OrderController::class, 'callback_order']);
+
+
+        Route::get('/web-order-checkout/{id}', [WebOrderController::class, 'web_order_checkout'])->name('web.web_order_checkout');
+        Route::post('/order/pay', [WebOrderController::class, 'pay'])->name('web.order-payment');
+        Route::get('/order/callback', [WebOrderController::class, 'callback'])->name('web.order-payment-callback');
     });
-    
+
 });
 
 Route::group(['middleware' => ['auth', 'checkAccess' => CheckAccess::class], 'prefix' => 'profile'], function () {
-    Route::get('/', [AuthController::class, 'dashboard'])->name('user.dashboard');
+    Route::get('/', [AccountController::class, 'user_profile'])->name('user.dashboard');
     Route::get('/logout', [AuthController::class, 'logout'])->name('user.logout');
 
     Route::get('/profile', [AccountController::class, 'user_profile'])->name('user.user-profile');
@@ -89,16 +96,16 @@ Route::group(['middleware' => ['auth', 'checkAccess' => CheckAccess::class], 'pr
     Route::get('/wishlist', [AccountController::class, 'user_wishlist'])->name('user.user-wishlist');
     Route::get('/delete-wishlist/{id}', [AccountController::class, 'delete_wishlist'])->name('user.delete-wishlist');
     Route::get('/add-to-wishlist/{id}', [AccountController::class, 'add_to_wishlist'])->name('user.add-to-wishlist');
-    
+
     Route::get('/orders', [OrderControllerUser::class, 'user_orders'])->name('user.user-orders');
     Route::get('/order-detail/{id}', [OrderControllerUser::class, 'order_detail'])->name('user.order-detail');
-    
+
     Route::get('/wallet', [WalletController::class, 'user_wallet'])->name('user.user-wallet');
     Route::post('/wallet-charge-request', [WalletController::class, 'wallet_charge_request'])->name('user.wallet-charge-request');
     Route::get('/wallet-charge-callback', [WalletController::class, 'wallet_charge_callback'])->name('user.wallet-charge-callback');
     Route::get('/withdraw', [WalletController::class, 'user_withdraw'])->name('user.user-withdraw');
     Route::post('/withdraw', [WalletController::class, 'withdraw'])->name('user.withdraw');
-    
+
     Route::get('/address-edit/{id}', [AddressController::class, 'user_address_edit'])->name('user.user-address-edit');
     Route::post('/address-update', [AddressController::class, 'user_address_update'])->name('user.user-address-update');
     Route::get('/addresses', [AddressController::class, 'user_addresses'])->name('user.user-addresses');

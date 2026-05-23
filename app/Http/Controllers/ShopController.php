@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\ProductVariant;
+use App\Models\WebProduct;
 use DB;
 use Illuminate\Http\Request;
 
@@ -19,134 +20,14 @@ class ShopController extends Controller
             $cat_id = $request->id;
             $categories = Category::findOrFail($request->id)->children;
             $category = Category::findOrFail($request->id);
-            $products = $category->allProducts();
+            $products = $category->allWebProducts()->orderByDesc('id')->get();
         } else {
             $categories = Category::whereNull('parent_id')->get();
-            $products = Product::whereNotNull('id');
+            $products = WebProduct::orderByDesc('id')->get();
             $category = null;
-        }
+        } 
+ 
 
-        if ($request->filter) {
-
-            // *****
-            if ($request->mojudi) {
-                $products = $products->where(function ($q) {
-                    $q->whereHas('product_variants', function ($variantQuery) {
-                        $variantQuery->where('stock', '>', 0);
-                    })
-                        ->orWhere(function ($q2) {
-                            $q2->whereDoesntHave('product_variants')
-                                ->where('base_stock', '>', 0);
-                        });
-                });
-            }
-
-            // *****
-            if ($request->discount) {
-                $products = $products->where('discount_percent', '>', 0);
-            }
-
-            // *****
-            if ($request->price) {
-                $priceRange = explode(';', $request->price);
-                $minPrice = (int) $priceRange[0];
-                $maxPrice = (int) $priceRange[1];
-                $products = $products->where(function ($q) use ($minPrice, $maxPrice) {
-
-                    // حالت 1: خدمت variant دارد و قیمت variant داخل بازه است
-                    $q->whereHas('product_variants', function ($variantQuery) use ($minPrice, $maxPrice) {
-                        $variantQuery->whereBetween('price', [$minPrice, $maxPrice]);
-                    })
-
-                        // حالت 2: خدمت variant ندارد و base_price داخل بازه است
-                        ->orWhere(function ($q2) use ($minPrice, $maxPrice) {
-                            $q2->whereDoesntHave('product_variants')
-                                ->whereBetween('base_price', [$minPrice, $maxPrice]);
-                        });
-
-                });
-            }
-
-            // *****
-            if ($request->category) {
-                $req_cat = $request->category;
-                if ($request->sort) {
-                    $req_cat = json_decode($req_cat = $request->category, true);
-                }
-                foreach ($req_cat as $cat_id) {
-                    $category_ids[] = Category::findOrFail($cat_id)->getAllChildrenIds();
-                }
-                $categoryId = collect($category_ids)->flatten()->unique();
-                $products = $products->whereHas('product_categories', function ($query) use ($categoryId) {
-                    $query->whereIn('category_id', $categoryId);
-                });
-            }
-
-
-        }
-
-        if ($request->sort) {
-            switch ($request->sort) {
-                case 'new':
-                    $products = $products->orderByDesc('id');
-                    break;
-                case 'low':
-                    $products = $products->select('*')
-                        ->selectSub(function ($query) {
-                            $query->selectRaw('
-                CASE
-                    WHEN EXISTS (
-                        SELECT 1 FROM product_variants 
-                        WHERE product_variants.product_id = products.id
-                    )
-                    THEN (
-                        SELECT MIN(price)
-                        FROM product_variants
-                        WHERE product_variants.product_id = products.id
-                    )
-                    ELSE products.base_price
-                END
-            ');
-                        }, 'min_price')
-                        ->orderBy('min_price', 'ASC');
-                    break;
-                case 'high':
-                    $products = $products->select('*')
-                        ->selectSub(function ($query) {
-                            $query->selectRaw('
-                CASE
-                    WHEN EXISTS (
-                        SELECT 1 FROM product_variants 
-                        WHERE product_variants.product_id = products.id
-                    )
-                    THEN (
-                        SELECT MAX(price)
-                        FROM product_variants
-                        WHERE product_variants.product_id = products.id
-                    )
-                    ELSE products.base_price
-                END
-            ');
-                        }, 'max_price')
-                        ->orderBy('max_price', 'DESC');
-                    break;
-                case 'off':
-                    $products = $products->orderByDesc('discount_percent');
-                    break;
-                case 'aToz':
-                    $products = $products->orderBy('fa_name');
-                    break;
-                case 'rating':
-                    $products = $products->withAvg('reviews', 'rate')->orderByDesc('reviews_avg_rate');
-                    break;
-            }
-        } else {
-            $products = $products->orderByDesc('id');
-        }
-
-
-        $products = $products
-            ->get();
 
         return view('shop.shop', compact('products', 'category', 'categories'));
     }
@@ -180,21 +61,12 @@ class ShopController extends Controller
 
     public function product_detail(Request $request)
     {
-        $product = Product::where('id', $request->id)
+        $product = WebProduct::where('id', $request->id)->with(['galleries', 'category'])
             ->firstOrFail();
 
-        $product_categories = ProductCategory::where('product_id', $request->id)->get();
+        
 
-        $category_ids = $product_categories->pluck('category_id');
-        $related_products = Product::whereHas('product_categories', function ($query) use ($category_ids) {
-            $query->whereIn('category_id', $category_ids);
-        })
-            ->where('id', '!=', $request->id)
-            ->distinct()
-            ->limit(7)
-            ->get();
-
-        return view('shop.product', compact('product', 'related_products'));
+        return view('shop.product', compact('product'));
     }
 
 

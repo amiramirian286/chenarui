@@ -1,4 +1,4 @@
-<div class="col-xxl-3 col-lg-4">
+{{-- <div class="col-xxl-3 col-lg-4">
     <div class="dashboard-left-sidebar">
         <div class="close-button d-flex d-lg-none">
             <button class="close-sidebar">
@@ -74,5 +74,60 @@
                         data-feather="log-out"></i>خروج</a>
             </li>
         </ul>
+    </div>
+</div> --}}
+
+<div class="col-lg-4 pb-5">
+    <!-- Account Sidebar-->
+    <div class="author-card pb-3">
+        <div class="author-card-cover">
+        </div>
+        <div class="author-card-profile">
+            <div class="author-card-avatar"><img src="{{ asset('assets/images/user.png') }}"
+                    alt="{{ Auth::user()->fname }} {{ Auth::user()->lname }}">
+            </div>
+            <div class="author-card-details">
+                <h5 class="author-card-name text-lg">{{ Auth::user()->fname }} {{ Auth::user()->lname }}</h5>
+                <span class="author-card-position">عضویت در
+                    {{ \Morilog\Jalali\CalendarUtils::strftime('Y/m/d', strtotime(Auth::user()->created_at)) }}</span>
+                <span class="author-card-position">شماره موبایل: {{ Auth::user()->phone }}
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="wizard">
+        <nav class="list-group list-group-flush">
+            <a class="list-group-item @if ($route_name == 'user.user-profile' || $route_name == 'user.dashboard') active @endif"
+                href="{{ route('user.user-profile') }}">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><i class="fe-icon-shopping-bag ml-1 text-muted"></i>
+                        <div class="d-inline-block font-weight-medium text-uppercase">پروفایل من</div>
+                    </div>
+                </div>
+            </a>
+             
+            <a class="list-group-item @if ($route_name == 'user.user-orders') active @endif" href="{{ route('user.user-orders') }}">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><i class="fe-icon-list ml-1 text-muted"></i>
+                        <div class="d-inline-block font-weight-medium text-uppercase">سفارش های سایت آماده</div>
+                    </div>
+                </div>
+            </a>
+            <a class="list-group-item @if ($route_name == 'user.user-wallet') active @endif" href="{{ route('user.user-wallet') }}">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><i class="fe-icon-list ml-1 text-muted"></i>
+                        <div class="d-inline-block font-weight-medium text-uppercase">تراکنش های من</div>
+                    </div>
+                </div>
+            </a>
+            <a class="list-group-item " href="{{ route('user.logout') }}">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><i class="fe-icon-log-out ml-1 text-muted"></i>
+                        <div class="d-inline-block font-weight-medium text-uppercase">خروچ</div>
+                    </div>
+                </div>
+            </a>
+            
+        </nav>
     </div>
 </div>

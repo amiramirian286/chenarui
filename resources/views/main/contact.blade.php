@@ -152,25 +152,19 @@
                 </div>
             </div>
         </section>
-    <h2 class="h4 text-center" style="color: #d44215;">لوکیشن شعبه مرکزی</h2>
+    <h2 class="h4 text-center text-primary">لوکیشن شعبه مرکزی</h2>
     <section class="google-map" id="map" data-height="400" data-address="Tehran, Iran" data-zoom="10"
         data-disable-controls="false" data-scrollwheel="false" data-marker="img/map-marker.png"
         data-marker-title="We are here!"
         data-styles="[{&quot;featureType&quot;:&quot;landscape&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FFBB00&quot;},{&quot;saturation&quot;:43.400000000000006},{&quot;lightness&quot;:37.599999999999994},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.highway&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FFC200&quot;},{&quot;saturation&quot;:-61.8},{&quot;lightness&quot;:45.599999999999994},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.arterial&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FF0300&quot;},{&quot;saturation&quot;:-100},{&quot;lightness&quot;:51.19999999999999},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.local&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FF0300&quot;},{&quot;saturation&quot;:-100},{&quot;lightness&quot;:52},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;water&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#0078FF&quot;},{&quot;saturation&quot;:-13.200000000000003},{&quot;lightness&quot;:2.4000000000000057},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;poi&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#00FF6A&quot;},{&quot;saturation&quot;:-1.0989010989011234},{&quot;lightness&quot;:11.200000000000017},{&quot;gamma&quot;:1}]}]">
-        <iframe
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d4236.444054527239!2d51.47403121516405!3d35.81351546154458!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e05d1c2ef04eb%3A0x6db909e43beefed7!2z2LTYsdqp2Kog2KjYsdmG2KfZhdmHINmG2YjbjNiz24wg2obZhtin2LEg2K7bjNin2YU!5e0!3m2!1sen!2s!4v1701754215122!5m2!1sen!2s"
-            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe><br />
+        <iframe title="map-iframe" src="https://neshan.org/maps/iframe/places/806e566b2d25a3b844ab6c1d4d303916#c35.814-51.482-15z-0p/35.814120800000005/51.4762738" width="600" height="450" allowFullScreen loading="lazy" ></iframe><br />
     </section>
     <br>
-    <h2 class="h4 text-center" style="color: #d44215;">لوکیشن شعبه سهروردی</h2>
+    <h2 class="h4 text-center text-primary" style="margin-top: 50px">لوکیشن شعبه سهروردی</h2>
     <section class="google-map" id="map" data-height="400" data-address="Tehran, Iran" data-zoom="10"
         data-disable-controls="false" data-scrollwheel="false" data-marker="img/map-marker.png"
         data-marker-title="We are here!"
         data-styles="[{&quot;featureType&quot;:&quot;landscape&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FFBB00&quot;},{&quot;saturation&quot;:43.400000000000006},{&quot;lightness&quot;:37.599999999999994},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.highway&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FFC200&quot;},{&quot;saturation&quot;:-61.8},{&quot;lightness&quot;:45.599999999999994},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.arterial&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FF0300&quot;},{&quot;saturation&quot;:-100},{&quot;lightness&quot;:51.19999999999999},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;road.local&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#FF0300&quot;},{&quot;saturation&quot;:-100},{&quot;lightness&quot;:52},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;water&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#0078FF&quot;},{&quot;saturation&quot;:-13.200000000000003},{&quot;lightness&quot;:2.4000000000000057},{&quot;gamma&quot;:1}]},{&quot;featureType&quot;:&quot;poi&quot;,&quot;stylers&quot;:[{&quot;hue&quot;:&quot;#00FF6A&quot;},{&quot;saturation&quot;:-1.0989010989011234},{&quot;lightness&quot;:11.200000000000017},{&quot;gamma&quot;:1}]}]">
-        <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.7126481039577!2d51.436856875711584!3d35.733284927112926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e03007a9c8115%3A0x520e27959ef11589!2z2LTYsdqp2Kog2LfYsdin2K3bjCDYs9in24zYqiDahtmG2KfYsSDYrtuM2KfZhSAtINi02LnYqNmHINuy!5e0!3m2!1sen!2sus!4v1712592166781!5m2!1sen!2sus"
-            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe><br />
+        <iframe title="map-iframe" src="https://neshan.org/maps/iframe/places/ff3e87d25ad1ac305d19ae911d29b01a#c35.733-51.444-15z-0p/35.73332709517297/51.439079458033255" width="600" height="450" allowFullScreen loading="lazy" ></iframe><br />
     </section>
 @endsection

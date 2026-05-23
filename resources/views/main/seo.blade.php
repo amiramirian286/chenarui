@@ -24,7 +24,7 @@
                     <div class="pt-3">
                         <a class="btn btn-style-4 btn-primary athover"
                             style="background: linear-gradient(to right, #591a77 0%, #ac32e4  100%) !important;"
-                            href="tel: 09216046570">
+                            href="{{ $header_phone?->link }}">
                             تماس مستقیم
                         </a>
                         <span class="mb-title"> </span><a class="btn btn-style-4 btn-primary"
@@ -83,9 +83,9 @@
                         کمترین زمان شما را به جایگاه مناسب در رتبه‌بندی گوگل می‌رسانند و درآمد شما را تضمین می‌کنند. تولید
                         محتوای حرفه‌ای، سئو داخلی و سئو خارجی، و همچنین خدمات بک‌لینک و گوگل ادوردز را به کار می‌گیریم تا
                         مشتریانمان از انتخاب خود راضی باشند.
-                    </p><a class="scroll-to btn btn-light mb-3"
-                        style="background: linear-gradient(to right, #591a77 0%, #e833b0 100%) !important;border-radius: 4px !important;"
-                        href="tel: 09216046570">اکنون تماس بگیرید</a>
+                    </p><a class="scroll-to btn btn-light mb-3 text-white"
+                        style="background: linear-gradient(to right, #591a77 0%, #e833b0 100%) !important;border-radius: 4px !important;color:#fff !important"
+                        href="{{ $header_phone?->link }}">اکنون تماس بگیرید</a>
                 </div>
             </div>
         </div>

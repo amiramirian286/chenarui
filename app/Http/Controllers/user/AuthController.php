@@ -62,7 +62,7 @@ class AuthController extends Controller
         Session::put('phone', $phone);
         Session::put('verification_code', $user->phone_verify_code);
 
-        if (Helper::send_sms(2, $phone, '200250', ['code', 'shopname'], [$verification_code, 'خدمات شرکت برنامه نویسی چنارخیام'])) {
+        if (Helper::send_sms(2, $phone, '200250', ['code', 'shopname'], [$verification_code, 'شرکت برنامه نویسی چنارخیام'])) {
             // Log::info($verification_code);
             return redirect()->route('user.verification');
         } else {

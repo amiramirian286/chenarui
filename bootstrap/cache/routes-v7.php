@@ -802,6 +802,46 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
+      '/admin/our-services' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.our-services.index',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/admin/our-services/create' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.our-services.create',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
       '/admin/portfolio-categories' => 
       array (
         0 => 
@@ -1482,6 +1522,86 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
+      '/admin/web-orders' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.web-orders.index',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/admin/web-orders/create' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.web-orders.create',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/admin/web-products' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.web-products.index',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/admin/web-products/create' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.web-products.create',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
       '/admin/website-services' => 
       array (
         0 => 
@@ -1667,7 +1787,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::6hCeC8QVKRJwldUE',
+            '_route' => 'generated::UZRMAkExGRV1Wz2b',
           ),
           1 => NULL,
           2 => 
@@ -1687,7 +1807,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::fEgdGoC0NrlzQVzj',
+            '_route' => 'generated::WzSMiQV5ZqcwNLdH',
           ),
           1 => NULL,
           2 => 
@@ -1726,7 +1846,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::77gV5uUSqDJYXWK6',
+            '_route' => 'generated::ekZZuzjIc8hVQ5N2',
           ),
           1 => NULL,
           2 => 
@@ -1847,6 +1967,26 @@ app('router')->setCompiledRoutes(
           0 => 
           array (
             '_route' => 'blogs',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/services' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'services',
           ),
           1 => NULL,
           2 => 
@@ -2473,7 +2613,46 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::vexOB0Js9UGvPnq9',
+            '_route' => 'generated::acjNUeYrDE0vKV3S',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/cart/order/pay' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'web.order-payment',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'POST' => 0,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/cart/order/callback' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'web.order-payment-callback',
           ),
           1 => NULL,
           2 => 
@@ -2782,7 +2961,7 @@ app('router')->setCompiledRoutes(
     ),
     2 => 
     array (
-      0 => '{^(?|/filament/(?|exports/([^/]++)/download(*:45)|imports/([^/]++)/failed\\-rows/download(*:90))|/admin/(?|a(?|bouts/([^/]++)/edit(*:131)|pplication\\-services/([^/]++)/edit(*:173))|b(?|anners/([^/]++)/edit(*:206)|logs/([^/]++)/edit(*:232))|c(?|ategor(?|y\\-banners/([^/]++)/edit(*:278)|ies/([^/]++)/edit(*:303))|ertificates/([^/]++)/edit(*:337)|ities/([^/]++)/edit(*:364)|ontact(?|s/([^/]++)/edit(*:396)|uses/([^/]++)/edit(*:422))|ustomer\\-logos/([^/]++)/edit(*:459))|faqs/([^/]++)/edit(*:486)|garphic\\-services/([^/]++)/edit(*:525)|marketing\\-services/([^/]++)/edit(*:566)|neighbourhoods/([^/]++)/edit(*:602)|orders/([^/]++)/edit(*:630)|p(?|ortfolio(?|\\-categories/([^/]++)/edit(*:679)|s/([^/]++)/edit(*:702))|r(?|i(?|ce\\-lists/([^/]++)/edit(*:742)|vacies/([^/]++)/edit(*:770))|o(?|ducts/([^/]++)/edit(*:802)|vinces/([^/]++)/edit(*:830))))|reviews/([^/]++)/edit(*:862)|s(?|e(?|nds/([^/]++)/edit(*:895)|o\\-services/([^/]++)/edit(*:928))|ocials/([^/]++)/edit(*:957)|tatuses/([^/]++)/edit(*:986))|te(?|mplate\\-categories/([^/]++)/edit(*:1032)|rms/([^/]++)/edit(*:1058))|users/([^/]++)/edit(*:1087)|v(?|arieties/([^/]++)/edit(*:1122)|ideo\\-sliders/([^/]++)/edit(*:1158))|w(?|allet\\-prices/([^/]++)/edit(*:1199)|e(?|bsite\\-services/([^/]++)/edit(*:1241)|site\\-template(?|\\-features/([^/]++)/edit(*:1291)|s/([^/]++)/edit(*:1315)))|ithdrawals/([^/]++)/edit(*:1350)))|/livewire/preview\\-file/([^/]++)(*:1393)|/blog\\-detail/([^/]++)(*:1424)|/p(?|ortfolio\\-detail/([^/]++)(*:1463)|ro(?|duct/([^/]++)(*:1490)|file/(?|delete\\-wishlist/([^/]++)(*:1532)|add(?|\\-to\\-wishlist/([^/]++)(*:1570)|ress\\-(?|edit/([^/]++)(*:1601)|delete/([^/]++)(*:1625)))|order\\-detail/([^/]++)(*:1658))))|/template/([^/]++)(*:1688)|/s(?|hop/([^/]++)(*:1714)|torage/(.*)(*:1734)))/?$}sDu',
+      0 => '{^(?|/filament/(?|exports/([^/]++)/download(*:45)|imports/([^/]++)/failed\\-rows/download(*:90))|/admin/(?|a(?|bouts/([^/]++)/edit(*:131)|pplication\\-services/([^/]++)/edit(*:173))|b(?|anners/([^/]++)/edit(*:206)|logs/([^/]++)/edit(*:232))|c(?|ategor(?|y\\-banners/([^/]++)/edit(*:278)|ies/([^/]++)/edit(*:303))|ertificates/([^/]++)/edit(*:337)|ities/([^/]++)/edit(*:364)|ontact(?|s/([^/]++)/edit(*:396)|uses/([^/]++)/edit(*:422))|ustomer\\-logos/([^/]++)/edit(*:459))|faqs/([^/]++)/edit(*:486)|garphic\\-services/([^/]++)/edit(*:525)|marketing\\-services/([^/]++)/edit(*:566)|neighbourhoods/([^/]++)/edit(*:602)|o(?|rders/([^/]++)/edit(*:633)|ur\\-services/([^/]++)/edit(*:667))|p(?|ortfolio(?|\\-categories/([^/]++)/edit(*:717)|s/([^/]++)/edit(*:740))|r(?|i(?|ce\\-lists/([^/]++)/edit(*:780)|vacies/([^/]++)/edit(*:808))|o(?|ducts/([^/]++)/edit(*:840)|vinces/([^/]++)/edit(*:868))))|reviews/([^/]++)/edit(*:900)|s(?|e(?|nds/([^/]++)/edit(*:933)|o\\-services/([^/]++)/edit(*:966))|ocials/([^/]++)/edit(*:995)|tatuses/([^/]++)/edit(*:1024))|te(?|mplate\\-categories/([^/]++)/edit(*:1071)|rms/([^/]++)/edit(*:1097))|users/([^/]++)/edit(*:1126)|v(?|arieties/([^/]++)/edit(*:1161)|ideo\\-sliders/([^/]++)/edit(*:1197))|w(?|allet\\-prices/([^/]++)/edit(*:1238)|e(?|b(?|\\-(?|orders/([^/]++)/edit(*:1280)|products/([^/]++)/edit(*:1311))|site\\-services/([^/]++)/edit(*:1349))|site\\-template(?|\\-features/([^/]++)/edit(*:1400)|s/([^/]++)/edit(*:1424)))|ithdrawals/([^/]++)/edit(*:1459)))|/livewire/preview\\-file/([^/]++)(*:1502)|/blog\\-detail/([^/]++)(*:1533)|/p(?|ortfolio\\-detail/([^/]++)(*:1572)|ro(?|duct/([^/]++)(*:1599)|file/(?|delete\\-wishlist/([^/]++)(*:1641)|add(?|\\-to\\-wishlist/([^/]++)(*:1679)|ress\\-(?|edit/([^/]++)(*:1710)|delete/([^/]++)(*:1734)))|order\\-detail/([^/]++)(*:1767))))|/template/([^/]++)(*:1797)|/s(?|hop/([^/]++)(*:1823)|torage/(.*)(*:1843))|/cart/web\\-order\\-checkout/([^/]++)(*:1888))/?$}sDu',
     ),
     3 => 
     array (
@@ -3177,7 +3356,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      630 => 
+      633 => 
       array (
         0 => 
         array (
@@ -3200,7 +3379,30 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      679 => 
+      667 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.our-services.edit',
+          ),
+          1 => 
+          array (
+            0 => 'record',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      717 => 
       array (
         0 => 
         array (
@@ -3223,7 +3425,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      702 => 
+      740 => 
       array (
         0 => 
         array (
@@ -3246,7 +3448,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      742 => 
+      780 => 
       array (
         0 => 
         array (
@@ -3269,7 +3471,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      770 => 
+      808 => 
       array (
         0 => 
         array (
@@ -3292,7 +3494,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      802 => 
+      840 => 
       array (
         0 => 
         array (
@@ -3315,7 +3517,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      830 => 
+      868 => 
       array (
         0 => 
         array (
@@ -3338,7 +3540,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      862 => 
+      900 => 
       array (
         0 => 
         array (
@@ -3361,7 +3563,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      895 => 
+      933 => 
       array (
         0 => 
         array (
@@ -3384,7 +3586,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      928 => 
+      966 => 
       array (
         0 => 
         array (
@@ -3407,7 +3609,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      957 => 
+      995 => 
       array (
         0 => 
         array (
@@ -3430,7 +3632,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      986 => 
+      1024 => 
       array (
         0 => 
         array (
@@ -3453,7 +3655,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1032 => 
+      1071 => 
       array (
         0 => 
         array (
@@ -3476,7 +3678,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1058 => 
+      1097 => 
       array (
         0 => 
         array (
@@ -3499,7 +3701,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1087 => 
+      1126 => 
       array (
         0 => 
         array (
@@ -3522,7 +3724,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1122 => 
+      1161 => 
       array (
         0 => 
         array (
@@ -3545,7 +3747,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1158 => 
+      1197 => 
       array (
         0 => 
         array (
@@ -3568,7 +3770,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1199 => 
+      1238 => 
       array (
         0 => 
         array (
@@ -3591,7 +3793,53 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1241 => 
+      1280 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.web-orders.edit',
+          ),
+          1 => 
+          array (
+            0 => 'record',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      1311 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'filament.admin.resources.web-products.edit',
+          ),
+          1 => 
+          array (
+            0 => 'record',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      1349 => 
       array (
         0 => 
         array (
@@ -3614,7 +3862,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1291 => 
+      1400 => 
       array (
         0 => 
         array (
@@ -3637,7 +3885,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1315 => 
+      1424 => 
       array (
         0 => 
         array (
@@ -3660,7 +3908,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1350 => 
+      1459 => 
       array (
         0 => 
         array (
@@ -3683,7 +3931,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1393 => 
+      1502 => 
       array (
         0 => 
         array (
@@ -3706,7 +3954,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1424 => 
+      1533 => 
       array (
         0 => 
         array (
@@ -3729,7 +3977,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1463 => 
+      1572 => 
       array (
         0 => 
         array (
@@ -3752,7 +4000,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1490 => 
+      1599 => 
       array (
         0 => 
         array (
@@ -3775,7 +4023,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1532 => 
+      1641 => 
       array (
         0 => 
         array (
@@ -3798,7 +4046,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1570 => 
+      1679 => 
       array (
         0 => 
         array (
@@ -3821,7 +4069,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1601 => 
+      1710 => 
       array (
         0 => 
         array (
@@ -3844,7 +4092,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1625 => 
+      1734 => 
       array (
         0 => 
         array (
@@ -3867,7 +4115,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1658 => 
+      1767 => 
       array (
         0 => 
         array (
@@ -3890,7 +4138,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1688 => 
+      1797 => 
       array (
         0 => 
         array (
@@ -3913,7 +4161,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1714 => 
+      1823 => 
       array (
         0 => 
         array (
@@ -3936,7 +4184,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1734 => 
+      1843 => 
       array (
         0 => 
         array (
@@ -3947,6 +4195,29 @@ app('router')->setCompiledRoutes(
           1 => 
           array (
             0 => 'path',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => true,
+          6 => NULL,
+        ),
+      ),
+      1888 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'web.web_order_checkout',
+          ),
+          1 => 
+          array (
+            0 => 'id',
           ),
           2 => 
           array (
@@ -6823,6 +7094,159 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
+    'filament.admin.resources.our-services.index' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/our-services',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\OurServiceResource\\Pages\\ListOurServices@__invoke',
+        'controller' => 'App\\Filament\\Resources\\OurServiceResource\\Pages\\ListOurServices',
+        'as' => 'filament.admin.resources.our-services.index',
+        'namespace' => NULL,
+        'prefix' => 'admin/our-services',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'filament.admin.resources.our-services.create' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/our-services/create',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\OurServiceResource\\Pages\\CreateOurService@__invoke',
+        'controller' => 'App\\Filament\\Resources\\OurServiceResource\\Pages\\CreateOurService',
+        'as' => 'filament.admin.resources.our-services.create',
+        'namespace' => NULL,
+        'prefix' => 'admin/our-services',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'filament.admin.resources.our-services.edit' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/our-services/{record}/edit',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\OurServiceResource\\Pages\\EditOurService@__invoke',
+        'controller' => 'App\\Filament\\Resources\\OurServiceResource\\Pages\\EditOurService',
+        'as' => 'filament.admin.resources.our-services.edit',
+        'namespace' => NULL,
+        'prefix' => 'admin/our-services',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
     'filament.admin.resources.portfolio-categories.index' => 
     array (
       'methods' => 
@@ -9424,6 +9848,312 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
+    'filament.admin.resources.web-orders.index' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/web-orders',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\WebOrderResource\\Pages\\ListWebOrders@__invoke',
+        'controller' => 'App\\Filament\\Resources\\WebOrderResource\\Pages\\ListWebOrders',
+        'as' => 'filament.admin.resources.web-orders.index',
+        'namespace' => NULL,
+        'prefix' => 'admin/web-orders',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'filament.admin.resources.web-orders.create' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/web-orders/create',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\WebOrderResource\\Pages\\CreateWebOrder@__invoke',
+        'controller' => 'App\\Filament\\Resources\\WebOrderResource\\Pages\\CreateWebOrder',
+        'as' => 'filament.admin.resources.web-orders.create',
+        'namespace' => NULL,
+        'prefix' => 'admin/web-orders',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'filament.admin.resources.web-orders.edit' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/web-orders/{record}/edit',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\WebOrderResource\\Pages\\EditWebOrder@__invoke',
+        'controller' => 'App\\Filament\\Resources\\WebOrderResource\\Pages\\EditWebOrder',
+        'as' => 'filament.admin.resources.web-orders.edit',
+        'namespace' => NULL,
+        'prefix' => 'admin/web-orders',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'filament.admin.resources.web-products.index' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/web-products',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\WebProductResource\\Pages\\ListWebProducts@__invoke',
+        'controller' => 'App\\Filament\\Resources\\WebProductResource\\Pages\\ListWebProducts',
+        'as' => 'filament.admin.resources.web-products.index',
+        'namespace' => NULL,
+        'prefix' => 'admin/web-products',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'filament.admin.resources.web-products.create' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/web-products/create',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\WebProductResource\\Pages\\CreateWebProduct@__invoke',
+        'controller' => 'App\\Filament\\Resources\\WebProductResource\\Pages\\CreateWebProduct',
+        'as' => 'filament.admin.resources.web-products.create',
+        'namespace' => NULL,
+        'prefix' => 'admin/web-products',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'filament.admin.resources.web-products.edit' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/web-products/{record}/edit',
+      'action' => 
+      array (
+        'domain' => NULL,
+        'middleware' => 
+        array (
+          0 => 'panel:admin',
+          1 => 'Illuminate\\Cookie\\Middleware\\EncryptCookies',
+          2 => 'Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse',
+          3 => 'Illuminate\\Session\\Middleware\\StartSession',
+          4 => 'Filament\\Http\\Middleware\\AuthenticateSession',
+          5 => 'Illuminate\\View\\Middleware\\ShareErrorsFromSession',
+          6 => 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken',
+          7 => 'Illuminate\\Routing\\Middleware\\SubstituteBindings',
+          8 => 'Filament\\Http\\Middleware\\DisableBladeIconComponents',
+          9 => 'Filament\\Http\\Middleware\\DispatchServingFilamentEvent',
+          10 => 'Filament\\Http\\Middleware\\Authenticate',
+        ),
+        'excluded_middleware' => 
+        array (
+        ),
+        'uses' => 'App\\Filament\\Resources\\WebProductResource\\Pages\\EditWebProduct@__invoke',
+        'controller' => 'App\\Filament\\Resources\\WebProductResource\\Pages\\EditWebProduct',
+        'as' => 'filament.admin.resources.web-products.edit',
+        'namespace' => NULL,
+        'prefix' => 'admin/web-products',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
     'filament.admin.resources.website-services.index' => 
     array (
       'methods' => 
@@ -10067,7 +10797,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::6hCeC8QVKRJwldUE' => 
+    'generated::UZRMAkExGRV1Wz2b' => 
     array (
       'methods' => 
       array (
@@ -10079,7 +10809,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
-        'as' => 'generated::6hCeC8QVKRJwldUE',
+        'as' => 'generated::UZRMAkExGRV1Wz2b',
       ),
       'fallback' => false,
       'defaults' => 
@@ -10095,7 +10825,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::fEgdGoC0NrlzQVzj' => 
+    'generated::WzSMiQV5ZqcwNLdH' => 
     array (
       'methods' => 
       array (
@@ -10107,7 +10837,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
-        'as' => 'generated::fEgdGoC0NrlzQVzj',
+        'as' => 'generated::WzSMiQV5ZqcwNLdH',
       ),
       'fallback' => false,
       'defaults' => 
@@ -10178,7 +10908,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::77gV5uUSqDJYXWK6' => 
+    'generated::ekZZuzjIc8hVQ5N2' => 
     array (
       'methods' => 
       array (
@@ -10206,8 +10936,8 @@ app('router')->setCompiledRoutes(
                     return response(\\Illuminate\\Support\\Facades\\View::file(\'C:\\\\Users\\\\Bee-Honey\\\\Desktop\\\\NewFolder\\\\Website\\\\chenarkhayyamlaravel\\\\laravel\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Configuration\'.\'/../resources/health-up.blade.php\', [
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
-                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"0000000000000e340000000000000000";}}',
-        'as' => 'generated::77gV5uUSqDJYXWK6',
+                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"0000000000000e610000000000000000";}}',
+        'as' => 'generated::ekZZuzjIc8hVQ5N2',
       ),
       'fallback' => false,
       'defaults' => 
@@ -10430,6 +11160,43 @@ app('router')->setCompiledRoutes(
         array (
         ),
         'as' => 'blogs',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'services' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'services',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+        ),
+        'uses' => 'App\\Http\\Controllers\\MainController@services',
+        'controller' => 'App\\Http\\Controllers\\MainController@services',
+        'namespace' => NULL,
+        'prefix' => '',
+        'where' => 
+        array (
+        ),
+        'as' => 'services',
       ),
       'fallback' => false,
       'defaults' => 
@@ -11778,7 +12545,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::vexOB0Js9UGvPnq9' => 
+    'generated::acjNUeYrDE0vKV3S' => 
     array (
       'methods' => 
       array (
@@ -11801,7 +12568,123 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::vexOB0Js9UGvPnq9',
+        'as' => 'generated::acjNUeYrDE0vKV3S',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'web.web_order_checkout' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'cart/web-order-checkout/{id}',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\WebOrderController@web_order_checkout',
+        'controller' => 'App\\Http\\Controllers\\WebOrderController@web_order_checkout',
+        'namespace' => NULL,
+        'prefix' => '/cart',
+        'where' => 
+        array (
+        ),
+        'as' => 'web.web_order_checkout',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'web.order-payment' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'POST',
+      ),
+      'uri' => 'cart/order/pay',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\WebOrderController@pay',
+        'controller' => 'App\\Http\\Controllers\\WebOrderController@pay',
+        'namespace' => NULL,
+        'prefix' => '/cart',
+        'where' => 
+        array (
+        ),
+        'as' => 'web.order-payment',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'web.order-payment-callback' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'cart/order/callback',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\WebOrderController@callback',
+        'controller' => 'App\\Http\\Controllers\\WebOrderController@callback',
+        'namespace' => NULL,
+        'prefix' => '/cart',
+        'where' => 
+        array (
+        ),
+        'as' => 'web.order-payment-callback',
       ),
       'fallback' => false,
       'defaults' => 
@@ -11833,8 +12716,8 @@ app('router')->setCompiledRoutes(
           1 => 'auth',
           'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
         ),
-        'uses' => 'App\\Http\\Controllers\\user\\AuthController@dashboard',
-        'controller' => 'App\\Http\\Controllers\\user\\AuthController@dashboard',
+        'uses' => 'App\\Http\\Controllers\\user\\AccountController@user_profile',
+        'controller' => 'App\\Http\\Controllers\\user\\AccountController@user_profile',
         'namespace' => NULL,
         'prefix' => '/profile',
         'where' => 
@@ -12608,7 +13491,7 @@ app('router')->setCompiledRoutes(
                         $config,
                         $isProduction
                     ))($request, $path);
-                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"0000000000000e500000000000000000";}}',
+                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"0000000000000e7e0000000000000000";}}',
         'as' => 'storage.local',
       ),
       'fallback' => false,

@@ -15,7 +15,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-
+use Malzariey\FilamentLexicalEditor\FilamentLexicalEditor;
 class BlogResource extends Resource
 {
     protected static ?string $model = Blog::class;
@@ -77,12 +77,12 @@ class BlogResource extends Resource
                     ->openable()
                     ->label('فایل PDF'),
 
-                Forms\Components\RichEditor::make('short_des')
+                FilamentLexicalEditor::make('short_des')
                     ->required()
                     ->columnSpanFull()
                     ->label('توضیحات کوتاه'),
 
-                RichEditor::make('des')
+                FilamentLexicalEditor::make('des')
 
                     ->columnSpanFull()
                     ->required()

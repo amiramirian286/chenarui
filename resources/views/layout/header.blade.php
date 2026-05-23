@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/vendor/owl.carousel.min.css') }}">
     <!-- Modernizr-->
     <script src="{{ asset('assets/js/modernizr.min.js') }}"></script>
-    @yield("meta")
+    @yield('meta')
 </head>
 
 <body>
@@ -45,8 +45,8 @@
                 <h6>منو</h6>
                 <div class="d-flex justify-content-between pt-2">
 
-                    <a class="btn btn-primary btn-sm btn-block" href="login" style="border-radius: 4px !important;"><i
-                            class="fe-icon-user"></i>&nbsp;ورود به حساب کاربری</a>
+                    <a class="btn btn-primary btn-sm btn-block" href="{{ route('user.dashboard') }}"
+                        style="border-radius: 4px !important;"><i class="fe-icon-user"></i>&nbsp;ورود به حساب کاربری</a>
                 </div>
             </div>
             <div class="offcanvas-scrollable-area border-top" style="height:calc(100% - 235px); top: 144px;">
@@ -66,7 +66,7 @@
                     <!-- Portfolio-->
                     <div class="card">
 
-                        <div class="card-header"><a class="mobile-menu-link" href="services">خدمات چنار خیام</a><a
+                        <div class="card-header"><a class="mobile-menu-link" href="{{route("services")}}">خدمات چنار خیام</a><a
                                 class="collapsed" href="#portfolio-submenu" aria-label="open submenu items"
                                 data-toggle="collapse"></a></div>
                         <div class="collapse" id="portfolio-submenu" data-parent="#accordion-menu">
@@ -75,9 +75,10 @@
                                     <li class="dropdown-item"><a href="{{ route('web-development') }}">طراحی سایت</a>
                                     </li>
 
-                                    <li class="dropdown-item"><a href="{{route("app-development")}}">طراحی اپلیکیشن</a></li>
-                                    <li class="dropdown-item"><a href="{{route("seo")}}">خدمات سئو</a></li>
-                                    <li class="dropdown-item"><a href="{{route("graphic")}}"> طراحی UI/UX </a></li>
+                                    <li class="dropdown-item"><a href="{{ route('app-development') }}">طراحی
+                                            اپلیکیشن</a></li>
+                                    <li class="dropdown-item"><a href="{{ route('seo') }}">خدمات سئو</a></li>
+                                    <li class="dropdown-item"><a href="{{ route('graphic') }}"> طراحی UI/UX </a></li>
 
 
 
@@ -87,7 +88,8 @@
                         </div>
                     </div>
                     <div class="card">
-                        <div class="card-header"><a class="mobile-menu-link" href="{{route("shop")}}"> فروشگاه سایت آماده</a>
+                        <div class="card-header"><a class="mobile-menu-link" href="{{ route('shop') }}"> فروشگاه سایت
+                                آماده</a>
                         </div>
 
                     </div>
@@ -98,9 +100,11 @@
                         <div class="collapse" id="portfolio-submenu" data-parent="#accordion-menu">
                             <div class="card-body">
                                 <ul>
-                                    <li class="dropdown-item"><a href="{{route("template", ['type'=>'wordpress'])}}">قالب وردپرس</a></li>
+                                    <li class="dropdown-item"><a
+                                            href="{{ route('template', ['type' => 'wordpress']) }}">قالب وردپرس</a></li>
 
-                                    <li class="dropdown-item"><a href="{{route("template", ['type'=>'html'])}}">قالب html</a></li>
+                                    <li class="dropdown-item"><a
+                                            href="{{ route('template', ['type' => 'html']) }}">قالب html</a></li>
 
 
                                 </ul>
@@ -110,7 +114,7 @@
                     </div>
                     <!--Blog-->
                     <div class="card">
-                        <div class="card-header"><a class="mobile-menu-link" href="blog">وبلاگ</a>
+                        <div class="card-header"><a class="mobile-menu-link" href="{{ route("blogs") }}">وبلاگ</a>
                             <!--<a class="collapsed" href="#blog-submenu" data-toggle="collapse"></a>-->
                         </div>
                         <div class="collapse" id="blog-submenu" data-parent="#accordion-menu">
@@ -214,22 +218,24 @@
                         </li>
 
                         <li class="nav-item dropdown-toggle"><a class="nav-link" aria-label="open submenu items"
-                                href="services"> خدمات چنار خیام</a>
+                                href="{{route("services")}}"> خدمات چنار خیام</a>
                             <ul class="dropdown-menu">
 
                                 <li class="dropdown-item"><a href="{{ route('web-development') }}">طراحی سایت</a>
                                 </li>
-                                <li class="dropdown-item"><a href="{{route("app-development")}}">طراحی اپلیکیشن</a></li>
-                                <li class="dropdown-item"><a href="{{route("seo")}}">خدمات سئو</a></li>
-                                <li class="dropdown-item"><a href="{{route("graphic")}}"> طراحی UI/UX </a></li>
+                                <li class="dropdown-item"><a href="{{ route('app-development') }}">طراحی اپلیکیشن</a>
+                                </li>
+                                <li class="dropdown-item"><a href="{{ route('seo') }}">خدمات سئو</a></li>
+                                <li class="dropdown-item"><a href="{{ route('graphic') }}"> طراحی UI/UX </a></li>
 
-                                <li class="dropdown-item"><a href="{{route("digital-marketing")}}">دیجیتال مارکتینگ </a></li>
+                                <li class="dropdown-item"><a href="{{ route('digital-marketing') }}">دیجیتال مارکتینگ
+                                    </a></li>
 
                             </ul>
                         </li>
 
 
-                        <li class="nav-item dropdown-toggle"><a class="nav-link" href="{{route("shop")}}"
+                        <li class="nav-item dropdown-toggle"><a class="nav-link" href="{{ route('shop') }}"
                                 aria-label="open submenu items"> فروشگاه سایت آماده</a>
                         </li>
 
@@ -237,8 +243,10 @@
                                 href="https://chenarkhayyam.com/"> دانلود قالب</a>
                             <ul class="dropdown-menu">
 
-                                <li class="dropdown-item"><a href="{{route("template", ['type'=>'wordpress'])}}">قالب وردپرس</a></li>
-                                <li class="dropdown-item"><a href="{{route("template", ['type'=>'html'])}}">قالب html</a></li>
+                                <li class="dropdown-item"><a
+                                        href="{{ route('template', ['type' => 'wordpress']) }}">قالب وردپرس</a></li>
+                                <li class="dropdown-item"><a href="{{ route('template', ['type' => 'html']) }}">قالب
+                                        html</a></li>
                             </ul>
                         </li>
                         <!-- Blog-->
@@ -261,7 +269,7 @@
                         </ul>
                         <a class="btn btn-gradient mr-3 d-none d-xl-inline-block" href="{{ $direct_call?->link }}"
                             target="_blank" style="border-radius: 4px !important;">تماس مستقیم</a>
-                        <a class="btn btn-gradient mr-3 d-none d-xl-inline-block" href="login"
+                        <a class="btn btn-gradient mr-3 d-none d-xl-inline-block" href="{{ route('user.dashboard') }}"
                             style="border-radius: 4px !important;">ورود به حساب کاربری</a>
 
                     </div>
@@ -285,7 +293,7 @@
                 </a>
             </div>
             <div class="navv-slot ">
-                <a href="tel:09216046570" role="button" class="floating-button">
+                <a href="{{ $header_phone?->link }}" role="button" class="floating-button">
                     <img src="{{ asset('assets/images/call-male.png') }}" /></i>
                 </a>
             </div>
@@ -321,9 +329,9 @@
                                     <ul>
                                         <li><a href="{{ route('about') }}">درباره ما</a></li>
                                         <li><a href="{{ route('web-development') }}">طراحی سایت</a></li>
-                                        <li><a href="{{route("app-development")}}">طراحی اپلیکیشن موبایل</a></li>
-                                        <li><a href="{{route("seo")}}">سئو حرفه‌ای</a></li>
-                                        <li><a href="{{route("digital-marketing")}}">دیجیتال مارکتینگ</a></li>
+                                        <li><a href="{{ route('app-development') }}">طراحی اپلیکیشن موبایل</a></li>
+                                        <li><a href="{{ route('seo') }}">سئو حرفه‌ای</a></li>
+                                        <li><a href="{{ route('digital-marketing') }}">دیجیتال مارکتینگ</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -332,8 +340,8 @@
                                     <ul>
                                         <li><a href="{{ route('contact') }}">تماس با ما</a></li>
                                         <li><a href="{{ route('faqs') }}">سوالات پرتکرار</a></li>
-                                        <li><a href="blog">وبلاگ</a></li>
-                                        <li><a href="https://chenarkhayyam.com/privacy-policy">سیاست های حریم خصوصی</a>
+                                        <li><a href="{{ route("blogs") }}">وبلاگ</a></li>
+                                        <li><a href="{{ route("privacy") }}">سیاست های حریم خصوصی</a>
                                         </li>
                                     </ul>
                                 </div>

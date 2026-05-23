@@ -29,7 +29,8 @@
         @endforeach
     </div>
     <section class="d-lg-table bg-secondary">
-        <div class="d-none d-lg-table-cell align-middle w-50 bg-center bg-no-repeat bg-cover text-center" style="background-image: url({{ asset("assets/images/about-skills-bg.webp") }});"><a class="video-player-button" href="https://player.vimeo.com/video/93641234?color=ac32e4&amp;title=0&amp;byline=0&amp;portrait=0" data-fancybox data-width="1000" data-height="563"><i class="fe-icon-play"></i></a><span class="d-block video-player-label text-muted pt-3"></span></div>
+        <div class="d-none d-lg-table-cell align-middle w-50 bg-center bg-no-repeat bg-cover text-center" style="background-image: url({{ asset("assets/images/about-skills-bg.webp") }});">
+            <a class="video-player-button" href="{{ asset("assets/videos/movie.mp4") }}" data-fancybox data-width="1000" data-height="563"><i class="fe-icon-play"></i></a><span class="d-block video-player-label text-muted pt-3"></span></div>
         <div class="d-lg-table-cell py-5 my-lg-5 px-2 px-lg-5">
           <div class="p-3">
             <h2 class="h3 block-title mb-4">مهارت های کلیدی ما</h2>

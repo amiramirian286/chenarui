@@ -20166,7 +20166,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     height: 100%;
     background-position: center;
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: cover !important;
     z-index: 1
 }
 

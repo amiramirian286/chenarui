@@ -3,10 +3,10 @@
     ورود
 @endsection
 @section('content')
-    <x-breadcrumb title="ورود به حساب کاربری" :category="['ورود به حساب کاربری']" />
+    <x-breadcrumb title="ورود به حساب کاربری" :category="['ورود به حساب کاربری']" subtitle="ورود به حساب کاربری شرکت چنارخیام" />
     <x-msg-handle />
-    <!-- log in section start -->
-    <section class="log-in-section background-image-2 section-b-space">
+
+    {{-- <section class="log-in-section background-image-2 section-b-space">
         <div class="container-fluid-lg w-100">
             <div class="row">
                 <div class="col-xxl-6 col-xl-5 col-lg-6 d-lg-block d-none ms-auto">
@@ -46,6 +46,31 @@
                 </div>
             </div>
         </div>
-    </section>
-    <!-- log in section end -->
+    </section> --}}
+
+    <div class="container mb-3">
+        <div class="row">
+            
+            <div class="col-md-6 pb-5">
+                <h3 class="h4 pb-1">ورود / ثبت نام</h3>
+                <p>تنها با وارد کردن شماره موبایل 11 رقمی خود با ارقام انگلیسی، وارد پنل کاربری خود شوید</p>
+                <form class="needs-validation" novalidate method="post" action={{ route('user.auth') }}>
+                    @csrf
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="reg-fn">شماره موبایل</label>
+                                <input class="form-control" name="phone" type="text" required id="reg-fn">
+                                <div class="invalid-feedback">لطفا شماره موبایل خود را وارد کنید</div>
+                            </div>
+                        </div>
+                         
+                    </div>
+                    <div class="text-left">
+                        <button class="btn btn-primary" type="submit">ارسال کد</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection

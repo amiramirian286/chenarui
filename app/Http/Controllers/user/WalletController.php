@@ -23,7 +23,8 @@ class WalletController extends Controller
     public function user_wallet()
     {
         $wallet_price = WalletPrice::all();
-        return view('user.user-wallet', compact('wallet_price'));
+        $transactions = Transaction::where('user_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
+        return view('user.user-wallet', compact('wallet_price', 'transactions'));
     }
 
     public function wallet_charge_request(Request $request)

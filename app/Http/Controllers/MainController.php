@@ -14,6 +14,7 @@ use App\Models\CustomerLogo;
 use App\Models\Faq;
 use App\Models\GarphicService;
 use App\Models\MarketingService;
+use App\Models\OurService;
 use App\Models\Portfolio;
 use App\Models\PortfolioCategory;
 use App\Models\PriceList;
@@ -79,6 +80,11 @@ class MainController extends Controller
     }
 
 
+    public function services()
+    {
+        $services = OurService::orderBy('created_at', 'desc')->paginate(15);
+        return view('main.services', compact('services'));
+    }
     public function blogs()
     {
         $blogs = Blog::orderBy('created_at', 'desc')->paginate(15);

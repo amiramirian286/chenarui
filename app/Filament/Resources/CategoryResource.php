@@ -44,37 +44,37 @@ class CategoryResource extends Resource
                     ->preload()
                     ->nullable(),
 
-                Forms\Components\FileUpload::make('image_path')
-                    ->label('تصویر دسته‌بندی')
-                    ->directory('category')
-                    ->image()
-                    ->maxSize(2048) // حداکثر حجم 2MB
-                    ->required(),
+                // Forms\Components\FileUpload::make('image_path')
+                //     ->label('تصویر دسته‌بندی')
+                //     ->directory('category')
+                //     ->image()
+                //     ->maxSize(2048) // حداکثر حجم 2MB
+                //     ->required(),
 
-                Forms\Components\ToggleButtons::make('has_subcategory')
-                    ->label('دارای زیرمجموعه؟')
-                    ->options([
-                        0 => '❌ ندارد',
-                        1 => '✅ دارد',
-                    ])
-                    ->inline()
-                    ->required(),
-                Forms\Components\ToggleButtons::make('show_home')
-                    ->label('در صفحه اول نمایش داده')
-                    ->options([
-                        0 => '❌ نشود',
-                        1 => '✅ بشود',
-                    ])
-                    ->inline()
-                    ->required(),
-                Forms\Components\ToggleButtons::make('show_menu')
-                    ->label('در منو نمایش داده')
-                    ->options([
-                        0 => '❌ نشود',
-                        1 => '✅ بشود',
-                    ])
-                    ->inline()
-                    ->required(),
+                // Forms\Components\ToggleButtons::make('has_subcategory')
+                //     ->label('دارای زیرمجموعه؟')
+                //     ->options([
+                //         0 => '❌ ندارد',
+                //         1 => '✅ دارد',
+                //     ])
+                //     ->inline()
+                //     ->required(),
+                // Forms\Components\ToggleButtons::make('show_home')
+                //     ->label('در صفحه اول نمایش داده')
+                //     ->options([
+                //         0 => '❌ نشود',
+                //         1 => '✅ بشود',
+                //     ])
+                //     ->inline()
+                //     ->required(),
+                // Forms\Components\ToggleButtons::make('show_menu')
+                //     ->label('در منو نمایش داده')
+                //     ->options([
+                //         0 => '❌ نشود',
+                //         1 => '✅ بشود',
+                //     ])
+                //     ->inline()
+                //     ->required(),
 
 
 
@@ -114,27 +114,27 @@ class CategoryResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('parent.title')
-                    ->label('دسته‌بندی والد')
-                    ->sortable()
-                    ->default('—'),
+                // Tables\Columns\TextColumn::make('parent.title')
+                //     ->label('دسته‌بندی والد')
+                //     ->sortable()
+                //     ->default('—'),
 
-                Tables\Columns\ImageColumn::make('image_path')
-                    ->label('تصویر')
-                    ->size(50),
+                // Tables\Columns\ImageColumn::make('image_path')
+                //     ->label('تصویر')
+                //     ->size(50),
 
-                Tables\Columns\BadgeColumn::make('has_subcategory')
-                    ->label('نوع دسته‌بندی')
-                    ->formatStateUsing(function ($state) {
-                        return [
-                            0 => 'دارای خدمت',
-                            1 => 'دارای زیردسته',
-                        ][$state] ?? 'ناشناس';
-                    })
-                    ->colors([
-                        0 => 'primary',
-                        1 => 'info',
-                    ]),
+                // Tables\Columns\BadgeColumn::make('has_subcategory')
+                //     ->label('نوع دسته‌بندی')
+                //     ->formatStateUsing(function ($state) {
+                //         return [
+                //             0 => 'دارای خدمت',
+                //             1 => 'دارای زیردسته',
+                //         ][$state] ?? 'ناشناس';
+                //     })
+                //     ->colors([
+                //         0 => 'primary',
+                //         1 => 'info',
+                //     ]),
 
                 // Tables\Columns\BadgeColumn::make('lang')
                 //     ->label('زبان')
@@ -147,7 +147,7 @@ class CategoryResource extends Resource
                 //         'fa' => 'red',
                 //     ]),
 
-                Tables\Columns\ToggleColumn::make('show_home')->label('نمایش در اسلایدر صفحه اول'),
+                // Tables\Columns\ToggleColumn::make('show_home')->label('نمایش در اسلایدر صفحه اول'),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('تاریخ ایجاد')

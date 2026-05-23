@@ -49,10 +49,13 @@ class SeoServiceResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('main_banner')
+                    ->label('بنر اصلی')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('second_banner')
+                    ->label('بنر دوم')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('third_banner')
+                    ->label('بنر سوم')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->jalaliDateTime()

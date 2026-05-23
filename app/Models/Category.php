@@ -124,6 +124,12 @@ class Category extends Model implements Sortable
 			$query->whereIn('category_id', $categoryIds);
 		});
 	}
+	public function allWebProducts()
+	{
+		$categoryIds = $this->getAllChildrenIds();
+
+		return WebProduct::whereIn('category_id', $categoryIds);
+	}
 	public function parent()
 	{
 		return $this->belongsTo(Category::class, 'parent_id',);

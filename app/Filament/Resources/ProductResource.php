@@ -37,13 +37,14 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
-    protected static ?string $navigationGroup = 'مدیریت خدمات';
+    protected static ?string $navigationGroup = 'مدیریت محصولات';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationLabel = 'خدمات';
+    protected static ?string $navigationLabel = 'محصولات';
     protected static ?int $navigationSort = 4;
-    protected static ?string $title = 'خدمت';
-    protected static ?string $modelLabel = 'خدمت';
-    protected static ?string $pluralModelLabel = 'خدمت';
+    protected static ?string $title = 'محصول';
+    protected static ?string $modelLabel = 'محصول';
+    protected static ?string $pluralModelLabel = 'محصول';
+    protected static bool $shouldRegisterNavigation = false;
 
     public static function form(Form $form): Form
     {
@@ -52,15 +53,15 @@ class ProductResource extends Resource
                 Forms\Components\TextInput::make('fa_name')
                     ->required()
                     ->maxLength(100)
-                    ->label('نام فارسی خدمت'),
+                    ->label('نام فارسی محصول'),
 
                 Forms\Components\TextInput::make('en_name')
                     ->required()
                     ->maxLength(100)
-                    ->label('نام انگلیسی خدمت'),
+                    ->label('نام انگلیسی محصول'),
 
-                TextInput::make('code')->required()->label('کد خدمت'),
-                // TextInput::make('base_price')->required()->numeric()->minValue(0)->default(0)->label('قیمت پایه (پایین ترین قیمت خدمت)'),
+                TextInput::make('code')->required()->label('کد محصول'),
+                // TextInput::make('base_price')->required()->numeric()->minValue(0)->default(0)->label('قیمت پایه (پایین ترین قیمت محصول)'),
                 // TextInput::make('base_stock')->required()->numeric()->minValue(0)->default(0)->label('موجودی پایه'),
                 // TextInput::make('base_max_order')->required()->numeric()->minValue(1)->default(1)->label('سقف سفارش پایه'),
                 // TextInput::make('discount_percent')->required()->numeric()->minValue(0)->maxValue(99)->default(0)->label('درصد تخفیف'),
@@ -134,7 +135,7 @@ class ProductResource extends Resource
                 //     ->inline()
                 //     ->live()
                 //     ->default('fa')
-                //     ->label('نمایش در بخش خدمات ویژه'),
+                //     ->label('نمایش در بخش محصولات ویژه'),
 
 
                 // Forms\Components\ToggleButtons::make('lang')
@@ -154,7 +155,7 @@ class ProductResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('id')->label('شناسه خدمت')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('id')->label('شناسه محصول')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('fa_name')->label('نام فارسی')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('en_name')->label('نام انگلیسی')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('variety.title')->label('نوع')->sortable(),

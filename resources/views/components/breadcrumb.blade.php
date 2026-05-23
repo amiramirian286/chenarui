@@ -36,7 +36,7 @@
                 </li>
                 @foreach ($category as $cat)
                     @if ($cat)
-                        <li class="breadcrumb-item"><a href="blog" style="color:#ffffff !important;">{{ $cat }}</a></li>
+                        <li class="breadcrumb-item"><a   style="color:#ffffff !important;">{{ $cat }}</a></li>
                     @endif
                 @endforeach
             </ol>

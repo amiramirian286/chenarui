@@ -7,7 +7,7 @@
 @endsection
 @section('content')
 
-<section class="bg-center-top bg-no-repeat py-5" style="background-image: url({{asset("storage/".$site_service?->main_banner)}}); background-color: #fffbfb; max-width: 100%; height: auto;">
+<section class="bg-center-top bg-no-repeat py-5" style="background-image: url({{asset("storage/".$site_service?->main_banner)}}); background-color: #fffbfb; max-width: 100%; height: auto;background-size: contain;">
   <div class="container-fluid pt-4 pt-lg-5 pb-5 my-lg-5">
     <div class="row align-items-center pb-lg-5">
       <div class="col-lg-6 pt-lg-5 pt-xl-0 pb-lg-5 mb-lg-5">
@@ -38,9 +38,8 @@
                 
                       با طراحی نزدیک به هزار پروژه موفق توانسته‌ایم هم کلاس کاری مشتریان عزیز را بالا ببریم و هم به فروش و دریافت مشتری آنها کمک شایانی بکنیم.
              
-                  </p><a class="btn btn-style-4 btn-primary athover" href="{{$header_phone->link}}">تماس مستقیم جهت مشاوره</a>
+                  </p><a class="btn btn-style-4 btn-primary" href="{{$header_phone->link}}">تماس مستقیم جهت مشاوره</a>
                   
-     <a class="libutton" href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=chenar-khayyam" target="_blank">Follow on LinkedIn</a>
       <style>
         .libutton {
           display: flex;

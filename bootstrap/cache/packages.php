@@ -133,6 +133,13 @@
       0 => 'Livewire\\LivewireServiceProvider',
     ),
   ),
+  'malzariey/filament-lexical-editor' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Malzariey\\FilamentLexicalEditor\\FilamentLexicalEditorServiceProvider',
+    ),
+  ),
   'nesbot/carbon' => 
   array (
     'providers' => 

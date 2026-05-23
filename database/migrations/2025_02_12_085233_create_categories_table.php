@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->foreign('parent_id')->references('id')->on('categories')->onDelete('cascade');
-            $table->string('image_path');
+            $table->string('image_path')->nullable();
             $table->tinyInteger('has_subcategory')->default(0)->comment('0: no/1: yes');
             $table->tinyInteger('show_home')->default(0)->comment('0: no/1: yes');
             $table->tinyInteger('show_menu')->default(0)->comment('0: no/1: yes');

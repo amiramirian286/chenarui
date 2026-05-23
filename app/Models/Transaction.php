@@ -48,7 +48,8 @@ class Transaction extends Model
 		'price',
 		'referenceId',
 		'type',
-		'status'
+		'status',
+		'authority'
 	];
 
 	public function order()
