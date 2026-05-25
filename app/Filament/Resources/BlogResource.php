@@ -26,7 +26,7 @@ class BlogResource extends Resource
     protected static ?int $navigationSort = 4;
     protected static ?string $title = 'مقالات';
     protected static ?string $modelLabel = 'مقالات';
-    protected static ?string $pluralModelLabel  = 'مقالات';
+    protected static ?string $pluralModelLabel = 'مقالات';
 
     public static function form(Form $form): Form
     {
@@ -83,11 +83,10 @@ class BlogResource extends Resource
                     ->label('توضیحات کوتاه'),
 
                 FilamentLexicalEditor::make('des')
-
                     ->columnSpanFull()
                     ->required()
                     ->label('توضیحات'),
-                
+
 
                 Forms\Components\ToggleButtons::make('impo')
                     ->label('نمایش در مقالات مهم')
