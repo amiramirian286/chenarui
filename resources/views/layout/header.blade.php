@@ -29,6 +29,9 @@
     <link rel="stylesheet" media="screen" href="{{ asset('assets/css/swiper-bundle.min.css') }}">
     <link rel="stylesheet" media="screen" href="{{ asset('assets/css/swiper-custom.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/vendor/owl.carousel.min.css') }}">
+    <link rel="alternate" type="application/rss+xml" title="چنار خیام RSS Feed" href="https://chenarkhayyam.com/feed/rss" />
+    <link rel="alternate" type="application/feed+json" title="چنار خیام JSON Feed" href="https://chenarkhayyam.com/feed/json" />
+
     <!-- Modernizr-->
     <script src="{{ asset('assets/js/modernizr.min.js') }}"></script>
     @yield('meta')

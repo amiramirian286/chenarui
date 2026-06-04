@@ -1,9 +1,197 @@
 @extends('layout.header')
 @section('meta')
-    {!! $blog->meta !!}
-   <link rel="canonical" href="{{ $blog->url }}" />
+
+    {{-- اگر متای قدیمی پر باشد، همان را نمایش بده --}}
+    @if(!empty($blog->meta))
+        {!! $blog->meta !!}
+        <link rel="canonical" href="{{ $blog->url }}" />
+    @else
+
+        {{-- سیستم جدید متانویسی --}}
+
+        {{-- Meta Title --}}
+        <title>{{ $blog->meta_title ?? $blog->title }}</title>
+
+        {{-- Meta Description --}}
+        <meta name="description" content="{{ $blog->meta_description ?? Str::limit(strip_tags($blog->short_des), 160) }}">
+
+        {{-- Meta Keywords --}}
+        @if(!empty($blog->meta_keywords))
+            <meta name="keywords" content="{{ implode(',', $blog->meta_keywords) }}">
+        @endif
+
+        {{-- Canonical --}}
+        <link rel="canonical" href="{{ $blog->url }}" />
+
+        {{-- Open Graph --}}
+        <meta property="og:title" content="{{ $blog->meta_title ?? $blog->title }}">
+        <meta property="og:description" content="{{ $blog->meta_description ?? Str::limit(strip_tags($blog->short_des), 160) }}">
+        <meta property="og:image" content="{{ asset('storage/' . $blog->image_path) }}">
+        <meta property="og:url" content="{{ $blog->url }}">
+        <meta property="og:type" content="article">
+
+        {{-- Article OG --}}
+        <meta property="article:published_time" content="{{ $blog->created_at->toIso8601String() }}">
+        <meta property="article:modified_time" content="{{ $blog->updated_at->toIso8601String() }}">
+        <meta property="article:section" content="{{ $blog->category?->title }}">
+        @foreach($blog->tags as $tag)
+            <meta property="article:tag" content="{{ $tag->title }}">
+        @endforeach
+
+        {{-- Twitter Card --}}
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $blog->meta_title ?? $blog->title }}">
+        <meta name="twitter:description" content="{{ $blog->meta_description ?? Str::limit(strip_tags($blog->short_des), 160) }}">
+        <meta name="twitter:image" content="{{ asset('storage/' . $blog->image_path) }}">
+        {{-- Meta Robots --}}
+        <meta name="robots" content="index, follow">
+
+        {{-- Twitter Creator / Site --}}
+        <meta name="twitter:site" content="@chenarkhayam">
+        <meta name="twitter:creator" content="@chenarkhayam">
+        {{-- Schema.org --}}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": "{{ $blog->meta_title ?? $blog->title }}",
+            "description": "{{ $blog->meta_description ?? Str::limit(strip_tags($blog->short_des), 160) }}",
+            "image": "{{ asset('storage/' . $blog->image_path) }}",
+            "author": {
+                "@type": "Person",
+                "name": "چنار خیام"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "چنار خیام",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "{{ asset('assets/imgages/logo.webp') }}"
+                }
+            },
+            "datePublished": "{{ $blog->created_at->toIso8601String() }}",
+            "dateModified": "{{ $blog->updated_at->toIso8601String() }}",
+            "mainEntityOfPage": "{{ $blog->url }}"
+        }
+        </script>
+
+        {{-- Breadcrumb Schema --}}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "صفحه اصلی",
+                    "item": "{{ route('index') }}"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "وبلاگ",
+                    "item": "{{ route('blogs') }}"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "{{ $blog->title }}",
+                    "item": "{{ $blog->url }}"
+                }
+            ]
+        }
+        </script>
+
+        {{-- FAQ Schema --}}
+        @if(!empty($blog->meta_faq))
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                @foreach($blog->meta_faq as $index => $faq)
+                    {
+                        "@type": "Question",
+                        "name": "{{ $faq['question'] }}",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "{{ $faq['answer'] }}"
+                        }
+                    }@if(!$loop->last),@endif
+                @endforeach
+            ]
+        }
+        </script>
+        
+
+        {{-- WebSite Schema + SearchAction --}}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "چنار خیام",
+            "url": "https://chenarkhayyam.com",
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": "https://chenarkhayyam.com/search?q={search_term_string}",
+                "query-input": "required name=search_term_string"
+            }
+        }
+        </script>
+
+        {{-- Organization Schema (Full Version) --}}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "چنار خیام",
+            "url": "https://chenarkhayyam.com",
+            "logo": "https://chenarkhayyam.com/assets/images/logo.webp",
+            "email": "info@chenarkhayyam.com",
+            "telephone": [
+                "021-26371672",
+                "021-26371682"
+            ],
+            "sameAs": [
+                "https://www.instagram.com/chenarkhayam?igsh=ODV6aWo5YncyMno3",
+                "https://www.linkedin.com/in/chenar-khayyam"
+            ]
+        }
+        </script>
+
+        {{-- Article Schema (in addition to BlogPosting) --}}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "{{ $blog->meta_title ?? $blog->title }}",
+            "description": "{{ $blog->meta_description ?? Str::limit(strip_tags($blog->short_des), 160) }}",
+            "image": "{{ asset('storage/' . $blog->image_path) }}",
+            "author": {
+                "@type": "Person",
+                "name": "چنار خیام"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "چنار خیام",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://chenarkhayyam.com/assets/images/logo.webp"
+                }
+            },
+            "datePublished": "{{ $blog->created_at->toIso8601String() }}",
+            "dateModified": "{{ $blog->updated_at->toIso8601String() }}",
+            "mainEntityOfPage": "{{ $blog->url }}"
+        }
+        </script>
+
+        @endif
+
+    @endif
 
 @endsection
+
 @section('page_name')
     {{ $blog->title }}
 @endsection

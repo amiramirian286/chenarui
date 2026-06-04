@@ -56,7 +56,6 @@ Route::get('/single-post', function (Illuminate\Http\Request $request) {
 Route::get('/blog-detail/{id}/{slug}', [MainController::class, 'blog_detail_with_slug'])
     ->where('slug', '.*')
     ->name('blog-detail.slug');
-
 // روت قدیمی بدون اسلاگ
 Route::get('/blog-detail/{id}', [MainController::class, 'blog_detail'])
     ->name('blog-detail');
@@ -68,6 +67,9 @@ Route::get('/seo', [MainController::class, 'seo'])->name('seo');
 Route::get('/graphic', [MainController::class, 'graphic'])->name('graphic');
 Route::get('/digital-marketing', [MainController::class, 'marketing'])->name('digital-marketing');
 Route::get('/template/{type}', [MainController::class, 'template'])->name('template');
+
+Route::get('/feed/rss', [\App\Http\Controllers\FeedController::class, 'rss']);
+Route::get('/feed/json', [\App\Http\Controllers\FeedController::class, 'json']);
 
 Route::get('/shop', [ShopController::class, 'shop'])->name('shop');
 Route::get('/search', [ShopController::class, 'search'])->name('search');

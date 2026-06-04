@@ -39,9 +39,12 @@ class Blog extends Model
 
     protected $table = 'blogs';
 
-    protected $casts = [
-        'category_id' => 'int'
-    ];
+	protected $casts = [
+    	'category_id'   => 'int',
+    	'meta_keywords' => 'array',
+    	'meta_faq'      => 'array',
+	];
+
 
     protected $fillable = [
         'title',
@@ -58,6 +61,12 @@ class Blog extends Model
         'alt',
         'is_popular',
         'slug', // ← این را اضافه کردیم
+
+		  // فیلدهای جدید سئو
+    'meta_title',
+    'meta_description',
+    'meta_keywords',
+    'meta_faq',
     ];
 
     public function category()
