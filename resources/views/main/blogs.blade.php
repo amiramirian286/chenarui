@@ -44,8 +44,8 @@
 
                                             @foreach ($recent_blogs as $recent_blog)
                                                 <div class="recent-box">
-                                                    <a href="{{ route('blog-detail', $recent_blog->id) }}"
-                                                        class="recent-image">
+                                                   <a href="{{ $recent_blog->url }}" class="recent-image">
+
                                                         <img src="{{ asset('storage/'. $recent_blog->image_path) }}"
                                                             style="height: 100px; width:100%; object-fit:cover;"
                                                             class="img-fluid blur-up lazyload"
@@ -53,7 +53,8 @@
                                                     </a>
 
                                                     <div class="recent-detail">
-                                                        <a href="{{ route('blog-detail', $recent_blog->id) }}">
+                                                        <a href="{{ $recent_blog->url }}">
+
                                                             <h5 class="recent-name">{{ $recent_blog->title }}</h5>
                                                         </a>
                                                         <h6>
@@ -109,7 +110,8 @@
                                 <div class="owl-carousel"
                                     data-owl-carousel="{ &quot;rtl&quot;: true, &quot;nav&quot;: false, &quot;dots&quot;: true, &quot;margin&quot;: 10, &quot;loop&quot;: true }">
                                     @foreach ($recent_blogs as $recent_blog)
-                                        <a class="featured-post" href="{{ route('blog-detail',$recent_blog->id) }}">
+                                        <a class="featured-post" href="{{ $recent_blog->url }}">
+
                                             <div class="featured-post-thumb"><img src="{{asset("storage/".$recent_blog->image_path)}}"
                                                     alt="{{$recent_blog->alt}}" />
                                             </div>

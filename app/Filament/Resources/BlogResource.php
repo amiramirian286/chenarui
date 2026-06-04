@@ -36,6 +36,15 @@ class BlogResource extends Resource
                     ->required()
                     ->maxLength(100)
                     ->label('موضوع'),
+                    
+                Forms\Components\TextInput::make('slug')
+                    ->label('اسلاگ')
+                    ->nullable()
+                    ->maxLength(255)
+                    ->regex('/^[\p{Arabic}A-Za-z0-9\-]+$/u')
+                    ->helperText('می‌توانید اسلاگ فارسی یا انگلیسی وارد کنید. فقط حروف، اعداد و خط تیره مجاز است.')
+                    ->columnSpan(1),
+
 
                 Forms\Components\Select::make('category_id')
                     ->options(

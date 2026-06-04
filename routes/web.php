@@ -28,7 +28,14 @@ Route::get('/faqs', [MainController::class, 'faqs'])->name('faqs');
 Route::get('/contact', [MainController::class, 'contact'])->name('contact');
 Route::get('/portfolios', [MainController::class, 'portfolios'])->name('portfolios');
 Route::post('/submit-contact-us', [MainController::class, 'submit_contact_us'])->name('submit-contact-us');
-Route::get('/blog-detail/{id}', [MainController::class, 'blog_detail'])->name('blog-detail');
+// روت جدید با اسلاگ
+Route::get('/blog-detail/{id}/{slug}', [MainController::class, 'blog_detail_with_slug'])
+    ->where('slug', '.*')
+    ->name('blog-detail.slug');
+
+// روت قدیمی بدون اسلاگ
+Route::get('/blog-detail/{id}', [MainController::class, 'blog_detail'])
+    ->name('blog-detail');
 Route::get('/portfolio-detail/{id}', [MainController::class, 'portfolio_detail'])->name('portfolio-detail');
 Route::post('/submit-review', [MainController::class, 'submit_review'])->name('user.submit-review');
 Route::get('/web-development', [MainController::class, 'web_development'])->name('web-development');

@@ -35,36 +35,48 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
  */
 class Blog extends Model
 {
-	use SoftDeletes;
-	protected $table = 'blogs';
+    use SoftDeletes;
 
-	protected $casts = [
-		'category_id' => 'int'
-	];
+    protected $table = 'blogs';
 
-	protected $fillable = [
-		'title',
-		'category_id',
-		'audio_path',
-		'video_path',
-		'image_path',
-		'document_path',
-		'short_des',
-		'des',
-		'meta',
-		'lang',
-		'impo',
-		'alt',
-		'is_popular'
-	];
+    protected $casts = [
+        'category_id' => 'int'
+    ];
 
-	public function category()
-	{
-		return $this->belongsTo(Category::class)->withoutGlobalScope(SoftDeletingScope::class);
-	}
+    protected $fillable = [
+        'title',
+        'category_id',
+        'audio_path',
+        'video_path',
+        'image_path',
+        'document_path',
+        'short_des',
+        'des',
+        'meta',
+        'lang',
+        'impo',
+        'alt',
+        'is_popular',
+        'slug', // ← این را اضافه کردیم
+    ];
 
-	public function tags(): MorphToMany
+    public function category()
+    {
+        return $this->belongsTo(Category::class)->withoutGlobalScope(SoftDeletingScope::class);
+    }
+
+    public function tags(): MorphToMany
     {
         return $this->morphToMany(Tag::class, 'taggable');
+    }
+
+    // لینک خودکار بر اساس وجود یا عدم وجود اسلاگ
+    public function getUrlAttribute()
+    {
+        if ($this->slug) {
+            return url("/blog-detail/{$this->id}/{$this->slug}");
+        }
+
+        return url("/blog-detail/{$this->id}");
     }
 }

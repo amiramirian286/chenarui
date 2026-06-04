@@ -1,7 +1,8 @@
 @extends('layout.header')
 @section('meta')
     {!! $blog->meta !!}
-    <link rel="canonical" href="{{ route('blog-detail', $blog->id) }}" />
+   <link rel="canonical" href="{{ $blog->url }}" />
+
 @endsection
 @section('page_name')
     {{ $blog->title }}
@@ -79,7 +80,8 @@
                             <h4 class="widget-title"> نوشته های اخیر</h4>
                             @foreach ($recent_blogs as $recent)
                             
-                                <a class="featured-post" href="{{ route('blog-detail',$recent->id) }}">
+                     <a class="featured-post" href="{{ $recent->url }}">
+
                                 <div class="featured-post-thumb">
                                     <img src="{{ asset("storage/". $recent->image_path ) }}" alt="{{ $recent->alt }}"/>
                                 </div>
@@ -87,7 +89,7 @@
                                 <div class="featured-post-meta"><span class="text-primary opacity-70"><i class="fe-icon-clock"></i> {{ \Morilog\Jalali\CalendarUtils::strftime('Y/m/d', strtotime($recent->updated_at)) }}</span></div>
                                 
                                 
-                                <div class="featured-post-title" href="{{ route('blog-detail',$recent->id) }}">{{ $recent->title }}</div>
+                                <div class="featured-post-title" href="{{ $recent->url }}">{{ $recent->title }}</div>
                                 
                                 </div>
                             </a>
@@ -118,9 +120,10 @@
             @foreach ($blogs_asc as $item )
             
             <div class="product-card mx-auto mb-5 pt-0">
-                <a class="product-thumb" href="{{ route('blog-detail',$item->id) }}"><img style="height: 150px;object-fit: cover;" src="{{ asset("storage/".$item->image_path) }}" alt="{{ $item->alt }}"/></a>
+              <a class="product-thumb" href="{{ $item->url }}">
+<img style="height: 150px;object-fit: cover;" src="{{ asset("storage/".$item->image_path) }}" alt="{{ $item->alt }}"/></a>
                 <div class="product-card-body" style="min-height: 150px"><a class="product-meta" href="">{{ $item->category?->title }}</a>
-                    <h5 class="product-title" style="font-family: 'IRANSans !important';"><a style="font-family: 'IRANSans';" href="{{ route('blog-detail',$item->id) }}">{{ $item->title }}</a></h5>
+                    <h5 class="product-title" style="font-family: 'IRANSans !important';"><a style="font-family: 'IRANSans';" href="{{ $item->url }}">{{ $item->title }}</a></h5>
                     <span  style="font-family: 'IRANSans'">
                         <i class="fe-icon-clock" >
 

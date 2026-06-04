@@ -179,13 +179,45 @@ class MainController extends Controller
     }
 
 
-    public function blog_detail($id)
-    {
-        $blog = Blog::findOrFail($id);
-        $recent_blogs = Blog::orderBy('created_at', 'desc')->with('tags')->take(6)->get();
-        $blogs_asc = Blog::orderBy('created_at', 'asc')->with('category')->take(10)->get();
-        return view('main.blog', compact('blog', 'recent_blogs', 'blogs_asc'));
+public function blog_detail($id)
+{
+    $blog = Blog::findOrFail($id);
+
+    // اگر اسلاگ دارد ولی کاربر لینک بدون اسلاگ زده → ریدایرکت 301
+    if ($blog->slug) {
+        return redirect()->route('blog-detail.slug', [
+            'id' => $blog->id,
+            'slug' => $blog->slug
+        ], 301);
     }
+
+    $recent_blogs = Blog::orderBy('created_at', 'desc')->with('tags')->take(6)->get();
+    $blogs_asc = Blog::orderBy('created_at', 'asc')->with('category')->take(10)->get();
+
+    return view('main.blog', compact('blog', 'recent_blogs', 'blogs_asc'));
+}
+public function blog_detail_with_slug($id, $slug)
+{
+    $blog = Blog::findOrFail($id);
+
+    // اگر مقاله اسلاگ ندارد → 404
+    if (!$blog->slug) {
+        abort(404);
+    }
+
+    // اگر اسلاگ اشتباه است → ریدایرکت 301 به اسلاگ درست
+    if ($slug !== $blog->slug) {
+        return redirect()->route('blog-detail.slug', [
+            'id' => $blog->id,
+            'slug' => $blog->slug
+        ], 301);
+    }
+
+    $recent_blogs = Blog::orderBy('created_at', 'desc')->with('tags')->take(6)->get();
+    $blogs_asc = Blog::orderBy('created_at', 'asc')->with('category')->take(10)->get();
+
+    return view('main.blog', compact('blog', 'recent_blogs', 'blogs_asc'));
+}
 
 
     public function submit_review(Request $request)
