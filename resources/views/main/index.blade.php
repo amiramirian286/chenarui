@@ -457,112 +457,172 @@
 </section>    
 
 <section class="bg-secondary pt-5 pb-3">
-        <div class="container py-2">
-          <h2 class="h3 block-title text-center">تماس با ما<small>خوشحال خواهیم شد که به تمام سوالات شما پاسخ دهیم. ما معمولا در عرض 2 تا 3 روز کاری پاسخ می دهیم</small></h2>
+    <div class="container py-2">
+        <h2 class="h3 block-title text-center">
+            تماس با ما
+            <small>
+                خوشحال خواهیم شد که به تمام سوالات شما پاسخ دهیم. ما معمولا در عرض 2 تا 3 روز کاری پاسخ می دهیم
+            </small>
+        </h2>
+
         <x-msg-handle/>
 
-           <form class="right-sidebar-box" method="post" action="{{ route('submit-contact-us') }}">
-                        @csrf
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
-                                    <label for="exampleFormControlInput" class="form-label" style="text-align: right">نام</label>
-                                    <div class="custom-input">
-                                        <input type="text" class="form-control" id="exampleFormControlInput"
-                                            oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
-                                            document.getElementById('invalids1').style.display='block';"
-                                            oninput="setCustomValidity('')"
-                                            placeholder="نام خود را وارد کنید" required name="name">
-                                        <i class="fa-solid fa-user"></i>
-                                    </div>
-                                        <p id="invalids1" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">تکمیل این فیلد ضروری می‌باشد.</p>
-                                </div>
-                            </div>
-                            @error('name')
-                                <div class="text-danger mb-2"> {{ $message }} </div>
-                            @enderror
-                            <div class="col-md-6">
-                                <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
-                                    <label for="exampleFormControlInput1" class="form-label" style="text-align: right">موضوع پیام</label>
-                                    <div class="custom-input">
-                                        <input type="text" class="form-control" 
-                                            oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
-                                            document.getElementById('invalids2').style.display='block';"
-                                            oninput="setCustomValidity('')"
-                                            id="exampleFormControlInput1"
-                                            placeholder="موضوع پیام خود را وارد کنید" required name="subject">
-                                        
-                                    </div>
-                                     <p id="invalids2" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">تکمیل این فیلد ضروری می‌باشد.</p>
-                                </div>
-                            </div>
-                            @error('subject')
-                                <div class="text-danger mb-2"> {{ $message }} </div>
-                            @enderror
-                            <div class="col-xxl-12 col-md-6">
-                                <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
-                                    <label for="exampleFormControlInput2" class="form-label" style="text-align: right">آدرس ایمیل</label>
-                                    <div class="custom-input">
-                                        <input type="email" class="form-control" id="exampleFormControlInput2"
-                                            oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
-                                            document.getElementById('invalids3').style.display='block';"
-                                            oninput="setCustomValidity('')"
-                                            placeholder="ایمیل خود را وارد کنید" required name="email">
-                                        <i class="fa-solid fa-envelope"></i>
-                                    </div>
-                                     <p id="invalids3" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">تکمیل این فیلد ضروری می‌باشد.</p>
-                                </div>
-                            </div>
-                            @error('email')
-                                <div class="text-danger mb-2"> {{ $message }} </div>
-                            @enderror
-                            <div class="col-xxl-12 col-md-6">
-                                <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
-                                    <label for="exampleFormControlInput3" class="form-label" style="text-align: right">شماره تماس</label>
-                                    <div class="custom-input">
-                                        <input type="tel" class="form-control" id="exampleFormControlInput3"
-                                            oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
-                                            document.getElementById('invalids4').style.display='block';"
-                                            oninput="setCustomValidity('')"
-                                            placeholder="شماره تماس خود را وارد کنید" maxlength="11"
-                                            oninput="javascript: if (this.value.length > this.maxLength) this.value =
-                                            this.value.slice(0, this.maxLength);"
-                                            required name="phone">
-                                        <i class="fa-solid fa-mobile-screen-button"></i>
-                                    </div>
-                                     <p id="invalids4" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">تکمیل این فیلد ضروری می‌باشد.</p>
-                                </div>
-                            </div>
-                            @error('phone')
-                                <div class="text-danger mb-2"> {{ $message }} </div>
-                            @enderror
-                            <div class="col-12">
-                                <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
-                                    <label for="exampleFormControlTextarea" class="form-label" style="text-align: right">پیام شما</label>
-                                    <div class="custom-textarea">
-                                        <textarea class="form-control" id="exampleFormControlTextarea" 
-                                            oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
-                                            document.getElementById('invalids5').style.display='block';"
-                                            oninput="setCustomValidity('')"
-                                            placeholder="پیام خود را تایپ کنید" rows="6"
-                                            required name="message"></textarea>
-                                        <i class="fa-solid fa-message"></i>
-                                    </div>
-                                     <p id="invalids5" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">تکمیل این فیلد ضروری می‌باشد.</p>
-                                </div>
-                            </div>
-                            @error('message')
-                                <div class="text-danger mb-2"> {{ $message }} </div>
-                            @enderror
+        <form class="right-sidebar-box" method="post" action="{{ route('submit-contact-us') }}">
+            @csrf
+
+            {{-- Honeypot برای جلوگیری از ربات‌ها --}}
+            <input type="text" name="robot_field" style="display:none">
+
+            <div class="row">
+                {{-- نام --}}
+                <div class="col-md-6">
+                    <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
+                        <label for="contact-name" class="form-label" style="text-align: right">نام</label>
+                        <div class="custom-input">
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="contact-name"
+                                name="name"
+                                required
+                                placeholder="نام خود را وارد کنید"
+                                value="{{ old('name') }}"
+                                oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
+                                    document.getElementById('invalids1').style.display='block';"
+                                oninput="setCustomValidity('')"
+                            >
+                            <i class="fa-solid fa-user"></i>
                         </div>
-                        <div style="align-items: center;display: flex;justify-content: center;">
-                            <button class="btn btn-primary athover" type="submit" style="">ارسال پیام</button>
+                        <p id="invalids1" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">
+                            تکمیل این فیلد ضروری می‌باشد.
+                        </p>
+                    </div>
+                </div>
+                @error('name')
+                    <div class="text-danger mb-2">{{ $message }}</div>
+                @enderror
+
+                {{-- موضوع پیام --}}
+                <div class="col-md-6">
+                    <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
+                        <label for="contact-subject" class="form-label" style="text-align: right">موضوع پیام</label>
+                        <div class="custom-input">
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="contact-subject"
+                                name="subject"
+                                required
+                                placeholder="موضوع پیام خود را وارد کنید"
+                                value="{{ old('subject') }}"
+                                oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
+                                    document.getElementById('invalids2').style.display='block';"
+                                oninput="setCustomValidity('')"
+                            >
                         </div>
-                    </form>
-       
-        
-        </div>
+                        <p id="invalids2" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">
+                            تکمیل این فیلد ضروری می‌باشد.
+                        </p>
+                    </div>
+                </div>
+                @error('subject')
+                    <div class="text-danger mb-2">{{ $message }}</div>
+                @enderror
+
+                {{-- ایمیل --}}
+                <div class="col-xxl-12 col-md-6">
+                    <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
+                        <label for="contact-email" class="form-label" style="text-align: right">آدرس ایمیل</label>
+                        <div class="custom-input">
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="contact-email"
+                                name="email"
+                                required
+                                placeholder="ایمیل خود را وارد کنید"
+                                value="{{ old('email') }}"
+                                oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
+                                    document.getElementById('invalids3').style.display='block';"
+                                oninput="setCustomValidity('')"
+                            >
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <p id="invalids3" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">
+                            تکمیل این فیلد ضروری می‌باشد.
+                        </p>
+                    </div>
+                </div>
+                @error('email')
+                    <div class="text-danger mb-2">{{ $message }}</div>
+                @enderror
+
+                {{-- شماره تماس --}}
+                <div class="col-xxl-12 col-md-6">
+                    <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
+                        <label for="contact-phone" class="form-label" style="text-align: right">شماره تماس</label>
+                        <div class="custom-input">
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="contact-phone"
+                                name="phone"
+                                required
+                                placeholder="شماره تماس خود را وارد کنید"
+                                maxlength="11"
+                                inputmode="numeric"
+                                pattern="[0-9]{11}"
+                                value="{{ old('phone') }}"
+                                oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
+                                    document.getElementById('invalids4').style.display='block';"
+                                oninput="setCustomValidity('')"
+                            >
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <p id="invalids4" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">
+                            تکمیل این فیلد ضروری می‌باشد.
+                        </p>
+                    </div>
+                </div>
+                @error('phone')
+                    <div class="text-danger mb-2">{{ $message }}</div>
+                @enderror
+
+                {{-- پیام --}}
+                <div class="col-12">
+                    <div class="mb-md-4 mb-3 custom-form" style="display: flex;flex-direction: column;">
+                        <label for="contact-message" class="form-label" style="text-align: right">پیام شما</label>
+                        <div class="custom-textarea">
+                            <textarea
+                                class="form-control"
+                                id="contact-message"
+                                name="message"
+                                rows="6"
+                                required
+                                placeholder="پیام خود را تایپ کنید"
+                                oninvalid="setCustomValidity('تکمیل این فیلد ضروری است.'); 
+                                    document.getElementById('invalids5').style.display='block';"
+                                oninput="setCustomValidity('')"
+                            >{{ old('message') }}</textarea>
+                            <i class="fa-solid fa-message"></i>
+                        </div>
+                        <p id="invalids5" style="color: #ff3939;display: none;margin-top: 7px; font-size:12px">
+                            تکمیل این فیلد ضروری می‌باشد.
+                        </p>
+                    </div>
+                </div>
+                @error('message')
+                    <div class="text-danger mb-2">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div style="align-items: center;display: flex;justify-content: center;">
+                <button class="btn btn-primary athover" type="submit">ارسال پیام</button>
+            </div>
+        </form>
+    </div>
 </section>
+
 
 
 @endsection

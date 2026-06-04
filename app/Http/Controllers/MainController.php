@@ -156,27 +156,51 @@ class MainController extends Controller
         return view('main.contact', compact('contacts', 'offices', 'phones', 'emails'));
     }
 
-
-    public function submit_contact_us(Request $request)
-    {
-
-        $request->validate([
-            'subject' => 'required|max:100',
-            'name' => 'required|max:100',
-            'phone' => 'required|digits:11',
-            'email' => 'required|email|max:100',
-            'message' => 'required|string|max:255',
-        ]);
-
-        $contact = new ContactUs;
-        $contact->title = $request->subject;
-        $contact->name = $request->name;
-        $contact->phone = $request->phone;
-        $contact->email = $request->email;
-        $contact->message = $request->message;
-        $contact->save();
-        return redirect()->back()->with('success', 'پیام شما با موفقیت ثبت شد. از همراهی شما سپاسگزاریم.');
+public function submit_contact_us(Request $request)
+{
+    // جلوگیری از ربات‌ها (Honeypot)
+    if ($request->filled('robot_field')) {
+        abort(403, 'Access denied');
     }
+
+    // جلوگیری از اسپم و حملات Flood
+    if (rate_limiter()->tooManyAttempts('contact:' . $request->ip(), 5)) {
+        return back()->with('error', 'تعداد ارسال‌های شما زیاد بوده است. لطفاً چند دقیقه دیگر تلاش کنید.');
+    }
+    rate_limiter()->hit('contact:' . $request->ip(), 60);
+
+    // ولیدیشن امن
+    $validated = $request->validate([
+        'subject' => 'required|string|max:100',
+        'name' => 'required|string|max:100',
+        'phone' => 'required|digits:11',
+        'email' => 'required|email|max:100',
+        'message' => 'required|string|max:500',
+    ]);
+
+    // جلوگیری از XSS ذخیره‌شده (پاکسازی ورودی‌ها)
+    $clean_message = strip_tags($validated['message']);
+    $clean_message = htmlspecialchars($clean_message, ENT_QUOTES, 'UTF-8');
+
+    $clean_subject = strip_tags($validated['subject']);
+    $clean_name = strip_tags($validated['name']);
+
+    // جلوگیری از ارسال لینک‌های مخرب
+    if (preg_match('/https?:\/\//i', $clean_message)) {
+        return back()->with('error', 'ارسال لینک در پیام مجاز نیست.');
+    }
+
+    // ذخیره امن
+    ContactUs::create([
+        'title' => $clean_subject,
+        'name' => $clean_name,
+        'phone' => $validated['phone'],
+        'email' => $validated['email'],
+        'message' => $clean_message,
+    ]);
+
+    return redirect()->back()->with('success', 'پیام شما با موفقیت ثبت شد. از همراهی شما سپاسگزاریم.');
+}
 
 
 public function blog_detail($id)

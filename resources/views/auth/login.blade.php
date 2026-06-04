@@ -33,6 +33,8 @@
                                         <label for="phone">شماره تلفن همراه</label>
 
                                         <p class="invalid" id="invalids">وارد کردن شماره تلفن همراه بصورت 11 رقم اجباری است.</p>
+                                        <input type="text" name="robot_field" style="display:none">
+
                                     </div>
                                 </div>
 
@@ -48,29 +50,43 @@
         </div>
     </section> --}}
 
-    <div class="container mb-3">
-        <div class="row">
-            
-            <div class="col-md-6 pb-5">
-                <h3 class="h4 pb-1">ورود / ثبت نام</h3>
-                <p>تنها با وارد کردن شماره موبایل 11 رقمی خود با ارقام انگلیسی، وارد پنل کاربری خود شوید</p>
-                <form class="needs-validation" novalidate method="post" action={{ route('user.auth') }}>
-                    @csrf
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <div class="form-group">
-                                <label for="reg-fn">شماره موبایل</label>
-                                <input class="form-control" name="phone" type="text" required id="reg-fn">
-                                <div class="invalid-feedback">لطفا شماره موبایل خود را وارد کنید</div>
-                            </div>
+ <div class="container mb-3">
+    <div class="row">
+        <div class="col-md-6 pb-5">
+            <h3 class="h4 pb-1">ورود / ثبت نام</h3>
+            <p>تنها با وارد کردن شماره موبایل 11 رقمی خود با ارقام انگلیسی، وارد پنل کاربری خود شوید</p>
+
+            <form class="needs-validation" novalidate method="post" action="{{ route('user.auth') }}">
+                @csrf
+
+                {{-- Honeypot برای ربات‌ها --}}
+                <input type="text" name="robot_field" style="display:none">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="reg-fn">شماره موبایل</label>
+                            <input
+                                class="form-control"
+                                name="phone"
+                                type="text"
+                                id="reg-fn"
+                                required
+                                inputmode="numeric"
+                                pattern="[0-9]{11}"
+                                value="{{ old('phone') }}"
+                            >
+                            <div class="invalid-feedback">لطفا شماره موبایل خود را وارد کنید</div>
                         </div>
-                         
                     </div>
-                    <div class="text-left">
-                        <button class="btn btn-primary" type="submit">ارسال کد</button>
-                    </div>
-                </form>
-            </div>
+                </div>
+
+                <div class="text-left">
+                    <button class="btn btn-primary" type="submit">ارسال کد</button>
+                </div>
+            </form>
         </div>
     </div>
+</div>
 @endsection
+

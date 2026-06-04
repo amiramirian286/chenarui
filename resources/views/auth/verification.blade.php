@@ -30,6 +30,8 @@
                                         <label for="code">کد تایید</label>
 
                                         <p class="invalid" id="invalids">کد ورود 5 رقمی می‌باشد.</p>
+                                        <input type="text" name="robot_field" style="display:none">
+
                                     </div>
                                 </div>
 
@@ -57,29 +59,57 @@
             </div>
         </div>
     </section>  --}}
-    <div class="container mb-3">
-        <div class="row">
+ <div class="container mb-3">
+    <div class="row">
 
-            <div class="col-md-6 pb-5">
-                <h3 class="h4 pb-1">احراز شماره موبایل</h3>
-                <p>کد ارسال شده به شماره موبایل خود را در این قسمت وارد کنید</p>
-                <form class="needs-validation" novalidate method="post" action={{ route('user.verify') }}>
-                    @csrf
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <div class="form-group">
-                                <label for="reg-fn">کد تایید</label>
-                                <input class="form-control" name="code" type="text" required id="reg-fn">
-                                <div class="invalid-feedback">لطفا کد تأیید دریافتی را وارد کنید</div>
-                            </div>
+        <div class="col-md-6 pb-5">
+            <h3 class="h4 pb-1">احراز شماره موبایل</h3>
+            <p>کد ارسال شده به شماره موبایل خود را در این قسمت وارد کنید</p>
+
+            <form class="needs-validation" novalidate method="post" action="{{ route('user.verify') }}">
+                @csrf
+
+                {{-- Honeypot برای ربات‌ها --}}
+                <input type="text" name="robot_field" style="display:none">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="verify-code">کد تایید</label>
+                            <input
+                                class="form-control"
+                                name="code"
+                                type="text"
+                                id="verify-code"
+                                required
+                                inputmode="numeric"
+                                pattern="[0-9]{5}"
+                                maxlength="5"
+                                value="{{ old('code') }}"
+                            >
+                            <div class="invalid-feedback">لطفا کد تأیید دریافتی را وارد کنید</div>
                         </div>
+                    </div>
+                </div>
 
-                    </div>
-                    <div class="text-left">
-                        <button class="btn btn-primary" type="submit">ورود</button>
-                    </div>
+                <div class="text-left">
+                    <button class="btn btn-primary" type="submit">ورود</button>
+                </div>
+            </form>
+
+            {{-- ارسال مجدد کد --}}
+            <div class="mt-3">
+                <form method="POST" action="{{ route('user.auth') }}">
+                    @csrf
+                    <input type="hidden" name="phone" value="{{ Session::get('phone') }}">
+                    <button type="submit" class="btn btn-link p-0" style="text-decoration:none">
+                        ارسال مجدد کد
+                    </button>
                 </form>
             </div>
+
         </div>
     </div>
+</div>
 @endsection
+
