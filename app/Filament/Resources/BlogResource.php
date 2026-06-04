@@ -106,34 +106,34 @@ class BlogResource extends Resource
                     ->inline()
                     ->required(),
 
-                    Forms\Components\TextInput::make('meta_title')
-    ->label('Meta Title')
-    ->maxLength(255)
-    ->columnSpanFull(),
+                Forms\Components\TextInput::make('meta_title')
+                    ->label('Meta Title')
+                    ->maxLength(255)
+                    ->columnSpan(1),
 
-Forms\Components\Textarea::make('meta_description')
-    ->label('Meta Description')
-    ->rows(3)
-    ->columnSpanFull(),
+                Forms\Components\Textarea::make('meta_description')
+                    ->label('Meta Description')
+                    ->rows(3)
+                    ->columnSpan(1),
 
-Forms\Components\TagsInput::make('meta_keywords')
-    ->label('Meta Keywords')
-    ->placeholder('کلمات کلیدی را وارد کنید')
-    ->columnSpanFull(),
+                Forms\Components\TagsInput::make('meta_keywords')
+                    ->label('Meta Keywords')
+                    ->placeholder('کلمات کلیدی را وارد کنید - بعد از هر کلمه اینتر را بزنید')
+                    ->columnSpan(1),
 
-Forms\Components\Repeater::make('meta_faq')
-    ->label('سوالات پرتکرار (FAQ Schema)')
-    ->schema([
-        Forms\Components\TextInput::make('question')
-            ->label('سؤال')
-            ->required(),
-        Forms\Components\Textarea::make('answer')
-            ->label('پاسخ')
-            ->required(),
-    ])
-    ->collapsible()
-    ->default([])
-    ->columnSpanFull(),
+                Forms\Components\Repeater::make('meta_faq')
+                    ->label('سوالات پرتکرار (FAQ Schema)')
+                    ->schema([
+                Forms\Components\TextInput::make('question')
+                    ->label('سؤال')
+                    ->required(),
+                Forms\Components\Textarea::make('answer')
+                    ->label('پاسخ')
+                    ->required(),
+                    ])
+                    ->collapsible()
+                    ->default([])
+                    ->columnSpanFull(),
 
 
                 Forms\Components\Textarea::make('meta')

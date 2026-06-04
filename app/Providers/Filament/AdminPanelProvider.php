@@ -25,7 +25,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')
+            ->path('ChenarAdmin-x74990')
             ->login()
             ->profile()
             ->spa()

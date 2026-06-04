@@ -71,6 +71,10 @@ Route::get('/template/{type}', [MainController::class, 'template'])->name('templ
 Route::get('/feed/rss', [\App\Http\Controllers\FeedController::class, 'rss']);
 Route::get('/feed/json', [\App\Http\Controllers\FeedController::class, 'json']);
 
+Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index']);
+Route::get('/sitemap-pages.xml', [\App\Http\Controllers\SitemapController::class, 'pages']);
+Route::get('/sitemap-blogs.xml', [\App\Http\Controllers\SitemapController::class, 'blogs']);
+
 Route::get('/shop', [ShopController::class, 'shop'])->name('shop');
 Route::get('/search', [ShopController::class, 'search'])->name('search');
 Route::get('/shop/{id}', [ShopController::class, 'shop'])->name('shop.category');
@@ -83,6 +87,7 @@ Route::group(['middleware' => 'guest'], function () {
     Route::get('/verification', [AuthController::class, 'verification'])->name('user.verification');
     Route::post('/verify', [AuthController::class, 'verify'])->name('user.verify');
 });
+
 
 
 Route::group(['prefix' => 'dashboard/excel'], function (): void {

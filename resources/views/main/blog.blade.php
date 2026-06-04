@@ -192,9 +192,6 @@
 
 @endsection
 
-@section('page_name')
-    {{ $blog->title }}
-@endsection
 @section('content')
 <link rel="stylesheet" media="screen" href="{{ asset('assets/css/blog-style.css') }}">
 
