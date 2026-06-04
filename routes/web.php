@@ -28,6 +28,30 @@ Route::get('/faqs', [MainController::class, 'faqs'])->name('faqs');
 Route::get('/contact', [MainController::class, 'contact'])->name('contact');
 Route::get('/portfolios', [MainController::class, 'portfolios'])->name('portfolios');
 Route::post('/submit-contact-us', [MainController::class, 'submit_contact_us'])->name('submit-contact-us');
+
+Route::get('/single-post', function (Illuminate\Http\Request $request) {
+    $id = $request->query('id');
+
+    if (!$id) {
+        abort(404);
+    }
+
+    $blog = \App\Models\Blog::find($id);
+
+    if (!$blog) {
+        abort(404);
+    }
+
+    // اگر اسلاگ دارد → ریدایرکت به لینک جدید با اسلاگ
+    if ($blog->slug) {
+        return redirect()->to("/blog-detail/{$blog->id}/{$blog->slug}", 301);
+    }
+
+    // اگر اسلاگ ندارد → ریدایرکت به لینک جدید بدون اسلاگ
+    return redirect()->to("/blog-detail/{$blog->id}", 301);
+});
+
+
 // روت جدید با اسلاگ
 Route::get('/blog-detail/{id}/{slug}', [MainController::class, 'blog_detail_with_slug'])
     ->where('slug', '.*')
