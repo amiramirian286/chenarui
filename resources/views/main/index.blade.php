@@ -121,7 +121,7 @@
     <section class="bg-gradient py-4"
         style=" height: 400px; background-image: url('{{ asset('assets/images/back2.webp') }}') !important;">
         <div class="container position-relative bg-no-repeat bg-center py-5 text-center">
-            <h2 class="block-title text-white mt-5 mb-4" style="color: #fff  !important;"> بهاری پر از خبر های خوب<br><br>در
+            <h2 class="block-title text-white mt-5 mb-4" style="color: #fff  !important;"> تابستانی پر از خبر های خوب<br><br>در
                 شعبه سهروردی 15 تا 25 درصد تخفیف بگیرید</h2>
             <a class="scroll-to btn btn-style-4 btn-gradient btn-icon-right btn-lg" style="background:#ac32e4 !important;"
                 href="https://chenarkhayyam.com/sample">نمونه کار ها</a>
