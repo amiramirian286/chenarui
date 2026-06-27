@@ -28,7 +28,7 @@
                 <li><span class="text-muted">نام:</span><span class="font-weight-medium">{{$portfolio->customer_name}}</span></li>
                 <li><span class="text-muted">خدمات:</span><span class="font-weight-medium">{{ $portfolio->customer_service }}</span></li>
                 <li><span class="text-muted">وب سایت:</span><a class="navi-link font-weight-medium" href="{{ $portfolio->link }}">{{ $portfolio->link }}</a></li>
-                @if($portfolio->application_link) <li><span class="text-muted">دانلود اپلیکیشن</span><a class="navi-link font-weight-medium" href="{{$portfolio->application_link}}">{{ $portfolio->application_link }}</a></li> @endif
+                @if($portfolio->application_link) <li><a class="navi-link font-weight-medium" href="{{$portfolio->application_link}}">دانلود اپلیکیشن</a></li> @endif
               </ul>
             </div>
             <div class="widget">
