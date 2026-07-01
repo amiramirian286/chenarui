@@ -188,7 +188,7 @@
             @media (max-width: 991.98px) {
                 .img-nav{
                 height: 70px;
-                width: 70px;
+                width: 70px !important;
             }
             }
         </style>
