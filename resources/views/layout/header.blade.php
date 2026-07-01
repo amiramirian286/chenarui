@@ -183,7 +183,7 @@
         <style>
             .img-nav{
                 height: 90px;
-                width: 90px;
+                width: 90px !important;
             }
             @media (max-width: 991.98px) {
                 .img-nav{
