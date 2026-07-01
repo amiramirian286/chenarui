@@ -164,10 +164,10 @@ public function submit_contact_us(Request $request)
     }
 
     // جلوگیری از اسپم و حملات Flood
-    if (rate_limiter()->tooManyAttempts('contact:' . $request->ip(), 5)) {
-        return back()->with('error', 'تعداد ارسال‌های شما زیاد بوده است. لطفاً چند دقیقه دیگر تلاش کنید.');
-    }
-    rate_limiter()->hit('contact:' . $request->ip(), 60);
+    // if (rate_limiter()->tooManyAttempts('contact:' . $request->ip(), 5)) {
+    //     return back()->with('error', 'تعداد ارسال‌های شما زیاد بوده است. لطفاً چند دقیقه دیگر تلاش کنید.');
+    // }
+    // rate_limiter()->hit('contact:' . $request->ip(), 60);
 
     // ولیدیشن امن
     $validated = $request->validate([
