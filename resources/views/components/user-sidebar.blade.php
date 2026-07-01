@@ -123,7 +123,7 @@
             <a class="list-group-item " href="{{ route('user.logout') }}">
                 <div class="d-flex justify-content-between align-items-center">
                     <div><i class="fe-icon-log-out ml-1 text-muted"></i>
-                        <div class="d-inline-block font-weight-medium text-uppercase">خروچ</div>
+                        <div class="d-inline-block font-weight-medium text-uppercase">خروج</div>
                     </div>
                 </div>
             </a>
