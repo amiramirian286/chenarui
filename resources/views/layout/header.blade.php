@@ -183,7 +183,7 @@
 
         <header class="navbar-wrapper navbar-sticky">
             <div class="d-table-cell align-middle pl-md-3"><a class="navbar-brand ml-1"
-                    href="https://chenarkhayyam.com/"><img src="{{ asset('assets/images/logo.webp') }}"
+                    href="https://chenarkhayyam.com/" style="padding: 5px"><img src="{{ asset('assets/images/logo.webp') }}"
                         alt="لوگوی چنار خیام" width="127" height="127" style="height: 100px; width: 100px;"
                         alt="لوگوی چنار خیام" /></a></div>
             <div class="d-table-cell w-100 align-middle pl-md-3">
