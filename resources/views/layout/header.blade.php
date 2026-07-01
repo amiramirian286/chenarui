@@ -183,8 +183,8 @@
 
         <header class="navbar-wrapper navbar-sticky">
             <div class="d-table-cell align-middle pl-md-3"><a class="navbar-brand ml-1"
-                    href="https://chenarkhayyam.com/" style="padding: 10px"><img src="{{ asset('assets/images/logo.webp') }}"
-                        alt="لوگوی چنار خیام" width="127" height="127" style="height: 100px; width: 100px;"
+                    href="https://chenarkhayyam.com/" style="padding: 20px 10px;"><img src="{{ asset('assets/images/logo.webp') }}"
+                        alt="لوگوی چنار خیام" width="127" height="127" style="height: 90px;width: 90px;"
                         alt="لوگوی چنار خیام" /></a></div>
             <div class="d-table-cell w-100 align-middle pl-md-3">
                 <div class="navbar-top d-none d-lg-flex justify-content-between align-items-center">
