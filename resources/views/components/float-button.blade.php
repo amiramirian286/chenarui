@@ -36,7 +36,7 @@
     }
 
     .floating a{
-        width: 60px;
+        width: 35px;
         margin: auto
     }
  
