@@ -1,7 +1,7 @@
 <?php return array (
   'heroicons' => 
   array (
-    '/home/chenarkh/chenarkhayyam/vendor/blade-ui-kit/blade-heroicons/src/../resources/svg' => 
+    'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\vendor\\blade-ui-kit\\blade-heroicons\\src/../resources/svg' => 
     array (
       0 => 'c-academic-cap',
       1 => 'c-adjustments-horizontal',

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\DigitalBusinessCardController;
+use App\Http\Controllers\DigitalBusinessCardEditorController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ExcelController;
@@ -12,6 +14,7 @@ use App\Http\Controllers\user\WalletController;
 use App\Http\Controllers\WebOrderController;
 use App\Http\Middleware\checkAccess;
 use App\Http\Controllers\user\OrderController as OrderControllerUser;
+use App\Models\DigitalBusinessCard;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', [MainController::class, 'index'])->name('index');
@@ -124,6 +127,9 @@ Route::group(['prefix' => 'cart'], function (): void {
 
 });
 
+Route::get('/digital-business-card/{id}', [DigitalBusinessCardController::class, 'digital_business_card_detail'])->name('digital_business_card_detail');
+
+
 Route::group(['middleware' => ['auth', 'checkAccess' => CheckAccess::class], 'prefix' => 'profile'], function () {
     Route::get('/', [AccountController::class, 'user_profile'])->name('user.dashboard');
     Route::get('/logout', [AuthController::class, 'logout'])->name('user.logout');
@@ -149,4 +155,36 @@ Route::group(['middleware' => ['auth', 'checkAccess' => CheckAccess::class], 'pr
     Route::get('/addresses', [AddressController::class, 'user_addresses'])->name('user.user-addresses');
     Route::get('/address-delete/{id}', [AddressController::class, 'delete_address'])->name('user.delete-address');
     Route::post('/address-create', [AddressController::class, 'user_address_create'])->name('user.user-address-create');
+
+    Route::get('cards/list', [DigitalBusinessCardEditorController::class, 'cards_list'])
+        ->name('cards.list');
+    Route::get('cards/create', [DigitalBusinessCardEditorController::class, 'create'])
+        ->name('cards.create');
+
+    Route::post('cards/', [DigitalBusinessCardEditorController::class, 'store'])
+        ->name('cards.store');
+
+    Route::get('cards/{card}/editor', function (DigitalBusinessCard $card) { 
+        return view('cards.editor', [
+            'card' => $card,
+            'editorDataUrl' => route('cards.editor-data', $card),
+            'saveEditorUrl' => route('cards.save-editor', $card),
+            'uploadMediaUrl' => route('cards.upload-media', $card),
+            'createCardUrl' => route('cards.create'),
+            'listCardUrl' => route('cards.list'),
+        ]);
+    }) 
+        ->name('cards.editor');
+
+    Route::get('/{card}/editor-data', [DigitalBusinessCardEditorController::class, 'editorData'])
+        
+        ->name('cards.editor-data');
+
+    Route::post('/{card}/save-editor', [DigitalBusinessCardEditorController::class, 'saveEditor'])
+        
+        ->name('cards.save-editor');
+
+    Route::post('/{card}/upload-media', [DigitalBusinessCardEditorController::class, 'uploadMedia'])
+        
+        ->name('cards.upload-media');
 });

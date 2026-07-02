@@ -1,15 +1,15 @@
 <?php return array (
-  4 => 'hashing',
-  5 => 'concurrency',
-  10 => 'view',
-  11 => 'broadcasting',
-  14 => 'cors',
+  2 => 'broadcasting',
+  4 => 'concurrency',
+  5 => 'cors',
+  8 => 'hashing',
+  14 => 'view',
   'app' => 
   array (
     'name' => 'شرکت برنامه نویسی چنار خیام',
     'env' => 'local',
-    'debug' => false,
-    'url' => 'https://khayyamweb.com',
+    'debug' => true,
+    'url' => 'http://192.168.21.198:8000',
     'frontend_url' => 'http://localhost:3000',
     'asset_url' => NULL,
     'timezone' => 'UTC',
@@ -172,8 +172,8 @@
       'file' => 
       array (
         'driver' => 'file',
-        'path' => '/home/chenarkh/chenarkhayyam/storage/framework/cache/data',
-        'lock_path' => '/home/chenarkh/chenarkhayyam/storage/framework/cache/data',
+        'path' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\framework/cache/data',
+        'lock_path' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\framework/cache/data',
       ),
       'memcached' => 
       array (
@@ -228,7 +228,7 @@
       array (
         'driver' => 'sqlite',
         'url' => NULL,
-        'database' => 'chenarkh_chenarkhayyam',
+        'database' => 'chenarkhayyam',
         'prefix' => '',
         'foreign_key_constraints' => true,
         'busy_timeout' => NULL,
@@ -241,9 +241,9 @@
         'url' => NULL,
         'host' => '127.0.0.1',
         'port' => '3306',
-        'database' => 'chenarkh_chenarkhayyam',
-        'username' => 'chenarkh_chenarkhayyam',
-        'password' => 'Db.=djN+i%vB5We{',
+        'database' => 'chenarkhayyam',
+        'username' => 'root',
+        'password' => '',
         'unix_socket' => '',
         'charset' => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',
@@ -261,9 +261,9 @@
         'url' => NULL,
         'host' => '127.0.0.1',
         'port' => '3306',
-        'database' => 'chenarkh_chenarkhayyam',
-        'username' => 'chenarkh_chenarkhayyam',
-        'password' => 'Db.=djN+i%vB5We{',
+        'database' => 'chenarkhayyam',
+        'username' => 'root',
+        'password' => '',
         'unix_socket' => '',
         'charset' => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',
@@ -281,9 +281,9 @@
         'url' => NULL,
         'host' => '127.0.0.1',
         'port' => '3306',
-        'database' => 'chenarkh_chenarkhayyam',
-        'username' => 'chenarkh_chenarkhayyam',
-        'password' => 'Db.=djN+i%vB5We{',
+        'database' => 'chenarkhayyam',
+        'username' => 'root',
+        'password' => '',
         'charset' => 'utf8',
         'prefix' => '',
         'prefix_indexes' => true,
@@ -296,9 +296,9 @@
         'url' => NULL,
         'host' => '127.0.0.1',
         'port' => '3306',
-        'database' => 'chenarkh_chenarkhayyam',
-        'username' => 'chenarkh_chenarkhayyam',
-        'password' => 'Db.=djN+i%vB5We{',
+        'database' => 'chenarkhayyam',
+        'username' => 'root',
+        'password' => '',
         'charset' => 'utf8',
         'prefix' => '',
         'prefix_indexes' => true,
@@ -394,7 +394,7 @@
       'local' => 
       array (
         'driver' => 'local',
-        'root' => '/home/chenarkh/chenarkhayyam/storage/app/private',
+        'root' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\app/private',
         'serve' => true,
         'throw' => false,
         'report' => false,
@@ -402,8 +402,8 @@
       'public' => 
       array (
         'driver' => 'local',
-        'root' => '/home/chenarkh/chenarkhayyam/storage/app/public',
-        'url' => 'https://khayyamweb.com/storage',
+        'root' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\app/public',
+        'url' => 'http://192.168.21.198:8000/storage',
         'visibility' => 'public',
         'throw' => false,
         'report' => false,
@@ -424,7 +424,7 @@
     ),
     'links' => 
     array (
-      '/home/chenarkh/chenarkhayyam/public/storage' => '/home/chenarkh/chenarkhayyam/storage/app/public',
+      'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\public\\storage' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\app/public',
     ),
   ),
   'logging' => 
@@ -449,14 +449,14 @@
       'single' => 
       array (
         'driver' => 'single',
-        'path' => '/home/chenarkh/chenarkhayyam/storage/logs/laravel.log',
+        'path' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\logs/laravel.log',
         'level' => 'debug',
         'replace_placeholders' => true,
       ),
       'daily' => 
       array (
         'driver' => 'daily',
-        'path' => '/home/chenarkh/chenarkhayyam/storage/logs/laravel.log',
+        'path' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\logs/laravel.log',
         'level' => 'debug',
         'days' => 14,
         'replace_placeholders' => true,
@@ -521,7 +521,7 @@
       ),
       'emergency' => 
       array (
-        'path' => '/home/chenarkh/chenarkhayyam/storage/logs/laravel.log',
+        'path' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\logs/laravel.log',
       ),
     ),
   ),
@@ -540,7 +540,7 @@
         'username' => NULL,
         'password' => NULL,
         'timeout' => NULL,
-        'local_domain' => 'khayyamweb.com',
+        'local_domain' => '192.168.21.198',
       ),
       'ses' => 
       array (
@@ -599,7 +599,7 @@
       'theme' => 'default',
       'paths' => 
       array (
-        0 => '/home/chenarkh/chenarkhayyam/resources/views/vendor/mail',
+        0 => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\resources\\views/vendor/mail',
       ),
     ),
   ),
@@ -921,8 +921,8 @@
         'zaringateApiPurchaseUrl' => 'https://ir.zarinpal.com/pg/services/WebGate/wsdl',
         'zaringateApiPaymentUrl' => 'https://www.zarinpal.com/pg/StartPay/:authority/ZarinGate',
         'zaringateApiVerificationUrl' => 'https://ir.zarinpal.com/pg/services/WebGate/wsdl',
-        'mode' => 'sandbox',
-        'merchantId' => '00000000-0000-0000-0000-000000000000',
+        'mode' => 'normal',
+        'merchantId' => '646e4378-4832-4cba-8fe0-f50ddc49a02d',
         'callbackUrl' => 'http://yoursite.com/path/to',
         'description' => 'payment using zarinpal',
         'currency' => 'T',
@@ -1219,7 +1219,7 @@
     'lifetime' => 120,
     'expire_on_close' => false,
     'encrypt' => false,
-    'files' => '/home/chenarkh/chenarkhayyam/storage/framework/sessions',
+    'files' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\framework/sessions',
     'connection' => NULL,
     'table' => 'sessions',
     'store' => NULL,
@@ -1249,36 +1249,6 @@
     'panel-routes' => true,
     'title' => 'مدیریت پیامک ها',
     'in-page' => true,
-  ),
-  'hashing' => 
-  array (
-    'driver' => 'bcrypt',
-    'bcrypt' => 
-    array (
-      'rounds' => '12',
-      'verify' => true,
-      'limit' => NULL,
-    ),
-    'argon' => 
-    array (
-      'memory' => 65536,
-      'threads' => 1,
-      'time' => 4,
-      'verify' => true,
-    ),
-    'rehash_on_login' => true,
-  ),
-  'concurrency' => 
-  array (
-    'default' => 'process',
-  ),
-  'view' => 
-  array (
-    'paths' => 
-    array (
-      0 => '/home/chenarkh/chenarkhayyam/resources/views',
-    ),
-    'compiled' => '/home/chenarkh/chenarkhayyam/storage/framework/views',
   ),
   'broadcasting' => 
   array (
@@ -1336,6 +1306,10 @@
       ),
     ),
   ),
+  'concurrency' => 
+  array (
+    'default' => 'process',
+  ),
   'cors' => 
   array (
     'paths' => 
@@ -1363,6 +1337,32 @@
     ),
     'max_age' => 0,
     'supports_credentials' => false,
+  ),
+  'hashing' => 
+  array (
+    'driver' => 'bcrypt',
+    'bcrypt' => 
+    array (
+      'rounds' => '12',
+      'verify' => true,
+      'limit' => NULL,
+    ),
+    'argon' => 
+    array (
+      'memory' => 65536,
+      'threads' => 1,
+      'time' => 4,
+      'verify' => true,
+    ),
+    'rehash_on_login' => true,
+  ),
+  'view' => 
+  array (
+    'paths' => 
+    array (
+      0 => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\resources\\views',
+    ),
+    'compiled' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\framework\\views',
   ),
   'filament-jalali' => 
   array (
@@ -1401,14 +1401,14 @@
     ),
     'default_filesystem_disk' => 'public',
     'assets_path' => NULL,
-    'cache_path' => '/home/chenarkh/chenarkhayyam/bootstrap/cache/filament',
+    'cache_path' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\bootstrap/cache/filament',
     'livewire_loading_delay' => 'default',
     'system_route_prefix' => 'filament',
   ),
   'livewire' => 
   array (
     'class_namespace' => 'App\\Livewire',
-    'view_path' => '/home/chenarkh/chenarkhayyam/resources/views/livewire',
+    'view_path' => 'C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\resources\\views/livewire',
     'layout' => 'components.layouts.app',
     'lazy_placeholder' => NULL,
     'temporary_file_upload' => 

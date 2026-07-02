@@ -1781,13 +1781,13 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      '/livewire/livewire.min.js' => 
+      '/livewire/livewire.js' => 
       array (
         0 => 
         array (
           0 => 
           array (
-            '_route' => 'generated::trhfJakSpawQ6wSA',
+            '_route' => 'generated::J7xP2hPIKXX8eLEK',
           ),
           1 => NULL,
           2 => 
@@ -1807,7 +1807,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::ebjr6L5nfcPzJRKR',
+            '_route' => 'generated::rLxhLBiwgaVqurKJ',
           ),
           1 => NULL,
           2 => 
@@ -1846,7 +1846,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::mx18b34aE0eUjCV8',
+            '_route' => 'generated::XsifTswROSTxcGvq',
           ),
           1 => NULL,
           2 => 
@@ -2085,7 +2085,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::QXUg0uCarRGWXE1X',
+            '_route' => 'generated::fmdMiYRLicgQ3KNM',
           ),
           1 => NULL,
           2 => 
@@ -2224,7 +2224,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::sPjIoIYmAhIej3TU',
+            '_route' => 'generated::2sNuSWG1viuIbfmS',
           ),
           1 => NULL,
           2 => 
@@ -2244,7 +2244,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::nS8SRDIkUOF3aDcP',
+            '_route' => 'generated::d4YfiwBB1yteVJ77',
           ),
           1 => NULL,
           2 => 
@@ -2264,7 +2264,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::L8Fe11eKiyxmJ1fA',
+            '_route' => 'generated::6cy28ND7m3Yn5a7F',
           ),
           1 => NULL,
           2 => 
@@ -2284,7 +2284,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::bdP47mDVIIv04tAX',
+            '_route' => 'generated::9S9f7ZMQsZLi8YHj',
           ),
           1 => NULL,
           2 => 
@@ -2304,7 +2304,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::dPVr3uPKTU4JMZag',
+            '_route' => 'generated::OuNTSCgHuP7Dm8GZ',
           ),
           1 => NULL,
           2 => 
@@ -2733,7 +2733,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::yhdvtoZBbfPFKyR5',
+            '_route' => 'generated::ig27dpuZW4wuGMdv',
           ),
           1 => NULL,
           2 => 
@@ -3078,10 +3078,69 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
+      '/profile/cards/list' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'cards.list',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/profile/cards/create' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'cards.create',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/profile/cards' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'cards.store',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'POST' => 0,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
     ),
     2 => 
     array (
-      0 => '{^(?|/filament/(?|exports/([^/]++)/download(*:45)|imports/([^/]++)/failed\\-rows/download(*:90))|/ChenarAdmin\\-x74990/(?|a(?|bouts/([^/]++)/edit(*:145)|pplication\\-services/([^/]++)/edit(*:187))|b(?|anners/([^/]++)/edit(*:220)|logs/([^/]++)/edit(*:246))|c(?|ategor(?|y\\-banners/([^/]++)/edit(*:292)|ies/([^/]++)/edit(*:317))|ertificates/([^/]++)/edit(*:351)|ities/([^/]++)/edit(*:378)|ontact(?|s/([^/]++)/edit(*:410)|uses/([^/]++)/edit(*:436))|ustomer\\-logos/([^/]++)/edit(*:473))|faqs/([^/]++)/edit(*:500)|garphic\\-services/([^/]++)/edit(*:539)|marketing\\-services/([^/]++)/edit(*:580)|neighbourhoods/([^/]++)/edit(*:616)|o(?|rders/([^/]++)/edit(*:647)|ur\\-services/([^/]++)/edit(*:681))|p(?|ortfolio(?|\\-categories/([^/]++)/edit(*:731)|s/([^/]++)/edit(*:754))|r(?|i(?|ce\\-lists/([^/]++)/edit(*:794)|vacies/([^/]++)/edit(*:822))|o(?|ducts/([^/]++)/edit(*:854)|vinces/([^/]++)/edit(*:882))))|reviews/([^/]++)/edit(*:914)|s(?|e(?|nds/([^/]++)/edit(*:947)|o\\-services/([^/]++)/edit(*:980))|ocials/([^/]++)/edit(*:1009)|tatuses/([^/]++)/edit(*:1039))|te(?|mplate\\-categories/([^/]++)/edit(*:1086)|rms/([^/]++)/edit(*:1112))|users/([^/]++)/edit(*:1141)|v(?|arieties/([^/]++)/edit(*:1176)|ideo\\-sliders/([^/]++)/edit(*:1212))|w(?|allet\\-prices/([^/]++)/edit(*:1253)|e(?|b(?|\\-(?|orders/([^/]++)/edit(*:1295)|products/([^/]++)/edit(*:1326))|site\\-services/([^/]++)/edit(*:1364))|site\\-template(?|\\-features/([^/]++)/edit(*:1415)|s/([^/]++)/edit(*:1439)))|ithdrawals/([^/]++)/edit(*:1474)))|/livewire/preview\\-file/([^/]++)(*:1517)|/blog\\-detail/([^/]++)(?|/(.*)(*:1556)|(*:1565))|/p(?|ortfolio\\-detail/([^/]++)(*:1605)|ro(?|duct/([^/]++)(*:1632)|file/(?|delete\\-wishlist/([^/]++)(*:1674)|add(?|\\-to\\-wishlist/([^/]++)(*:1712)|ress\\-(?|edit/([^/]++)(*:1743)|delete/([^/]++)(*:1767)))|order\\-detail/([^/]++)(*:1800))))|/template/([^/]++)(*:1830)|/s(?|hop/([^/]++)(*:1856)|torage/(.*)(*:1876))|/cart/web\\-order\\-checkout/([^/]++)(*:1921))/?$}sDu',
+      0 => '{^(?|/filament/(?|exports/([^/]++)/download(*:45)|imports/([^/]++)/failed\\-rows/download(*:90))|/ChenarAdmin\\-x74990/(?|a(?|bouts/([^/]++)/edit(*:145)|pplication\\-services/([^/]++)/edit(*:187))|b(?|anners/([^/]++)/edit(*:220)|logs/([^/]++)/edit(*:246))|c(?|ategor(?|y\\-banners/([^/]++)/edit(*:292)|ies/([^/]++)/edit(*:317))|ertificates/([^/]++)/edit(*:351)|ities/([^/]++)/edit(*:378)|ontact(?|s/([^/]++)/edit(*:410)|uses/([^/]++)/edit(*:436))|ustomer\\-logos/([^/]++)/edit(*:473))|faqs/([^/]++)/edit(*:500)|garphic\\-services/([^/]++)/edit(*:539)|marketing\\-services/([^/]++)/edit(*:580)|neighbourhoods/([^/]++)/edit(*:616)|o(?|rders/([^/]++)/edit(*:647)|ur\\-services/([^/]++)/edit(*:681))|p(?|ortfolio(?|\\-categories/([^/]++)/edit(*:731)|s/([^/]++)/edit(*:754))|r(?|i(?|ce\\-lists/([^/]++)/edit(*:794)|vacies/([^/]++)/edit(*:822))|o(?|ducts/([^/]++)/edit(*:854)|vinces/([^/]++)/edit(*:882))))|reviews/([^/]++)/edit(*:914)|s(?|e(?|nds/([^/]++)/edit(*:947)|o\\-services/([^/]++)/edit(*:980))|ocials/([^/]++)/edit(*:1009)|tatuses/([^/]++)/edit(*:1039))|te(?|mplate\\-categories/([^/]++)/edit(*:1086)|rms/([^/]++)/edit(*:1112))|users/([^/]++)/edit(*:1141)|v(?|arieties/([^/]++)/edit(*:1176)|ideo\\-sliders/([^/]++)/edit(*:1212))|w(?|allet\\-prices/([^/]++)/edit(*:1253)|e(?|b(?|\\-(?|orders/([^/]++)/edit(*:1295)|products/([^/]++)/edit(*:1326))|site\\-services/([^/]++)/edit(*:1364))|site\\-template(?|\\-features/([^/]++)/edit(*:1415)|s/([^/]++)/edit(*:1439)))|ithdrawals/([^/]++)/edit(*:1474)))|/livewire/preview\\-file/([^/]++)(*:1517)|/blog\\-detail/([^/]++)(?|/(.*)(*:1556)|(*:1565))|/p(?|ortfolio\\-detail/([^/]++)(*:1605)|ro(?|duct/([^/]++)(*:1632)|file/(?|delete\\-wishlist/([^/]++)(*:1674)|add(?|\\-to\\-wishlist/([^/]++)(*:1712)|ress\\-(?|edit/([^/]++)(*:1743)|delete/([^/]++)(*:1767)))|order\\-detail/([^/]++)(*:1800)|cards/([^/]++)/editor(*:1830)|([^/]++)/(?|editor\\-data(*:1863)|save\\-editor(*:1884)|upload\\-media(*:1906)))))|/template/([^/]++)(*:1937)|/s(?|hop/([^/]++)(*:1963)|torage/(.*)(*:1983))|/cart/web\\-order\\-checkout/([^/]++)(*:2028)|/digital\\-business\\-card/([^/]++)(*:2070))/?$}sDu',
     ),
     3 => 
     array (
@@ -4288,6 +4347,96 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
+            '_route' => 'cards.editor',
+          ),
+          1 => 
+          array (
+            0 => 'card',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      1863 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'cards.editor-data',
+          ),
+          1 => 
+          array (
+            0 => 'card',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      1884 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'cards.save-editor',
+          ),
+          1 => 
+          array (
+            0 => 'card',
+          ),
+          2 => 
+          array (
+            'POST' => 0,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      1906 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'cards.upload-media',
+          ),
+          1 => 
+          array (
+            0 => 'card',
+          ),
+          2 => 
+          array (
+            'POST' => 0,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      1937 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
             '_route' => 'template',
           ),
           1 => 
@@ -4305,7 +4454,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1856 => 
+      1963 => 
       array (
         0 => 
         array (
@@ -4328,7 +4477,7 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1876 => 
+      1983 => 
       array (
         0 => 
         array (
@@ -4351,13 +4500,36 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      1921 => 
+      2028 => 
       array (
         0 => 
         array (
           0 => 
           array (
             '_route' => 'web.web_order_checkout',
+          ),
+          1 => 
+          array (
+            0 => 'id',
+          ),
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => true,
+          6 => NULL,
+        ),
+      ),
+      2070 => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'digital_business_card_detail',
           ),
           1 => 
           array (
@@ -11064,19 +11236,19 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::trhfJakSpawQ6wSA' => 
+    'generated::J7xP2hPIKXX8eLEK' => 
     array (
       'methods' => 
       array (
         0 => 'GET',
         1 => 'HEAD',
       ),
-      'uri' => 'livewire/livewire.min.js',
+      'uri' => 'livewire/livewire.js',
       'action' => 
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
-        'as' => 'generated::trhfJakSpawQ6wSA',
+        'as' => 'generated::J7xP2hPIKXX8eLEK',
       ),
       'fallback' => false,
       'defaults' => 
@@ -11092,7 +11264,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::ebjr6L5nfcPzJRKR' => 
+    'generated::rLxhLBiwgaVqurKJ' => 
     array (
       'methods' => 
       array (
@@ -11104,7 +11276,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
-        'as' => 'generated::ebjr6L5nfcPzJRKR',
+        'as' => 'generated::rLxhLBiwgaVqurKJ',
       ),
       'fallback' => false,
       'defaults' => 
@@ -11175,7 +11347,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::mx18b34aE0eUjCV8' => 
+    'generated::XsifTswROSTxcGvq' => 
     array (
       'methods' => 
       array (
@@ -11185,7 +11357,7 @@ app('router')->setCompiledRoutes(
       'uri' => 'up',
       'action' => 
       array (
-        'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:822:"function () {
+        'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:881:"function () {
                     $exception = null;
 
                     try {
@@ -11200,11 +11372,11 @@ app('router')->setCompiledRoutes(
                         $exception = $e->getMessage();
                     }
 
-                    return response(\\Illuminate\\Support\\Facades\\View::file(\'/home/chenarkh/chenarkhayyam/vendor/laravel/framework/src/Illuminate/Foundation/Configuration\'.\'/../resources/health-up.blade.php\', [
+                    return response(\\Illuminate\\Support\\Facades\\View::file(\'C:\\\\Users\\\\Bee-Honey\\\\Desktop\\\\NewFolder\\\\Website\\\\chenarkhayyamlaravel\\\\laravel\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Configuration\'.\'/../resources/health-up.blade.php\', [
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
-                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"0000000000000e500000000000000000";}}',
-        'as' => 'generated::mx18b34aE0eUjCV8',
+                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"0000000000000e610000000000000000";}}',
+        'as' => 'generated::XsifTswROSTxcGvq',
       ),
       'fallback' => false,
       'defaults' => 
@@ -11626,7 +11798,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::QXUg0uCarRGWXE1X' => 
+    'generated::fmdMiYRLicgQ3KNM' => 
     array (
       'methods' => 
       array (
@@ -11660,13 +11832,13 @@ app('router')->setCompiledRoutes(
 
     // اگر اسلاگ ندارد → ریدایرکت به لینک جدید بدون اسلاگ
     return \\redirect()->to("/blog-detail/{$blog->id}", 301);
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"0000000000000e5f0000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"0000000000000e700000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::QXUg0uCarRGWXE1X',
+        'as' => 'generated::fmdMiYRLicgQ3KNM',
       ),
       'fallback' => false,
       'defaults' => 
@@ -12052,7 +12224,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::sPjIoIYmAhIej3TU' => 
+    'generated::2sNuSWG1viuIbfmS' => 
     array (
       'methods' => 
       array (
@@ -12073,7 +12245,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::sPjIoIYmAhIej3TU',
+        'as' => 'generated::2sNuSWG1viuIbfmS',
       ),
       'fallback' => false,
       'defaults' => 
@@ -12089,7 +12261,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::nS8SRDIkUOF3aDcP' => 
+    'generated::d4YfiwBB1yteVJ77' => 
     array (
       'methods' => 
       array (
@@ -12110,7 +12282,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::nS8SRDIkUOF3aDcP',
+        'as' => 'generated::d4YfiwBB1yteVJ77',
       ),
       'fallback' => false,
       'defaults' => 
@@ -12126,7 +12298,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::L8Fe11eKiyxmJ1fA' => 
+    'generated::6cy28ND7m3Yn5a7F' => 
     array (
       'methods' => 
       array (
@@ -12147,7 +12319,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::L8Fe11eKiyxmJ1fA',
+        'as' => 'generated::6cy28ND7m3Yn5a7F',
       ),
       'fallback' => false,
       'defaults' => 
@@ -12163,7 +12335,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::bdP47mDVIIv04tAX' => 
+    'generated::9S9f7ZMQsZLi8YHj' => 
     array (
       'methods' => 
       array (
@@ -12184,7 +12356,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::bdP47mDVIIv04tAX',
+        'as' => 'generated::9S9f7ZMQsZLi8YHj',
       ),
       'fallback' => false,
       'defaults' => 
@@ -12200,7 +12372,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::dPVr3uPKTU4JMZag' => 
+    'generated::OuNTSCgHuP7Dm8GZ' => 
     array (
       'methods' => 
       array (
@@ -12221,7 +12393,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::dPVr3uPKTU4JMZag',
+        'as' => 'generated::OuNTSCgHuP7Dm8GZ',
       ),
       'fallback' => false,
       'defaults' => 
@@ -13091,7 +13263,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::yhdvtoZBbfPFKyR5' => 
+    'generated::ig27dpuZW4wuGMdv' => 
     array (
       'methods' => 
       array (
@@ -13114,7 +13286,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::yhdvtoZBbfPFKyR5',
+        'as' => 'generated::ig27dpuZW4wuGMdv',
       ),
       'fallback' => false,
       'defaults' => 
@@ -13231,6 +13403,43 @@ app('router')->setCompiledRoutes(
         array (
         ),
         'as' => 'web.order-payment-callback',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'digital_business_card_detail' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'digital-business-card/{id}',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+        ),
+        'uses' => 'App\\Http\\Controllers\\DigitalBusinessCardController@digital_business_card_detail',
+        'controller' => 'App\\Http\\Controllers\\DigitalBusinessCardController@digital_business_card_detail',
+        'namespace' => NULL,
+        'prefix' => '',
+        'where' => 
+        array (
+        ),
+        'as' => 'digital_business_card_detail',
       ),
       'fallback' => false,
       'defaults' => 
@@ -14021,6 +14230,284 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
+    'cards.list' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'profile/cards/list',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@cards_list',
+        'controller' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@cards_list',
+        'namespace' => NULL,
+        'prefix' => '/profile',
+        'where' => 
+        array (
+        ),
+        'as' => 'cards.list',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'cards.create' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'profile/cards/create',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@create',
+        'controller' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@create',
+        'namespace' => NULL,
+        'prefix' => '/profile',
+        'where' => 
+        array (
+        ),
+        'as' => 'cards.create',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'cards.store' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'POST',
+      ),
+      'uri' => 'profile/cards',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@store',
+        'controller' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@store',
+        'namespace' => NULL,
+        'prefix' => '/profile',
+        'where' => 
+        array (
+        ),
+        'as' => 'cards.store',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'cards.editor' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'profile/cards/{card}/editor',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:446:"function (\\App\\Models\\DigitalBusinessCard $card) { 
+        return \\view(\'cards.editor\', [
+            \'card\' => $card,
+            \'editorDataUrl\' => \\route(\'cards.editor-data\', $card),
+            \'saveEditorUrl\' => \\route(\'cards.save-editor\', $card),
+            \'uploadMediaUrl\' => \\route(\'cards.upload-media\', $card),
+            \'createCardUrl\' => \\route(\'cards.create\'),
+            \'listCardUrl\' => \\route(\'cards.list\'),
+        ]);
+    }";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"0000000000000eb50000000000000000";}}',
+        'namespace' => NULL,
+        'prefix' => '/profile',
+        'where' => 
+        array (
+        ),
+        'as' => 'cards.editor',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'cards.editor-data' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'profile/{card}/editor-data',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@editorData',
+        'controller' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@editorData',
+        'namespace' => NULL,
+        'prefix' => '/profile',
+        'where' => 
+        array (
+        ),
+        'as' => 'cards.editor-data',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'cards.save-editor' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'POST',
+      ),
+      'uri' => 'profile/{card}/save-editor',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@saveEditor',
+        'controller' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@saveEditor',
+        'namespace' => NULL,
+        'prefix' => '/profile',
+        'where' => 
+        array (
+        ),
+        'as' => 'cards.save-editor',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'cards.upload-media' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'POST',
+      ),
+      'uri' => 'profile/{card}/upload-media',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth',
+          'checkAccess' => 'App\\Http\\Middleware\\checkAccess',
+        ),
+        'uses' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@uploadMedia',
+        'controller' => 'App\\Http\\Controllers\\DigitalBusinessCardEditorController@uploadMedia',
+        'namespace' => NULL,
+        'prefix' => '/profile',
+        'where' => 
+        array (
+        ),
+        'as' => 'cards.upload-media',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
     'storage.local' => 
     array (
       'methods' => 
@@ -14031,13 +14518,13 @@ app('router')->setCompiledRoutes(
       'uri' => 'storage/{path}',
       'action' => 
       array (
-        'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:3:{s:4:"disk";s:5:"local";s:6:"config";a:5:{s:6:"driver";s:5:"local";s:4:"root";s:48:"/home/chenarkh/chenarkhayyam/storage/app/private";s:5:"serve";b:1;s:5:"throw";b:0;s:6:"report";b:0;}s:12:"isProduction";b:0;}s:8:"function";s:323:"function (\\Illuminate\\Http\\Request $request, string $path) use ($disk, $config, $isProduction) {
+        'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:3:{s:4:"disk";s:5:"local";s:6:"config";a:5:{s:6:"driver";s:5:"local";s:4:"root";s:93:"C:\\Users\\Bee-Honey\\Desktop\\NewFolder\\Website\\chenarkhayyamlaravel\\laravel\\storage\\app/private";s:5:"serve";b:1;s:5:"throw";b:0;s:6:"report";b:0;}s:12:"isProduction";b:0;}s:8:"function";s:323:"function (\\Illuminate\\Http\\Request $request, string $path) use ($disk, $config, $isProduction) {
                     return (new \\Illuminate\\Filesystem\\ServeFile(
                         $disk,
                         $config,
                         $isProduction
                     ))($request, $path);
-                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"0000000000000ea00000000000000000";}}',
+                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"0000000000000eba0000000000000000";}}',
         'as' => 'storage.local',
       ),
       'fallback' => false,
