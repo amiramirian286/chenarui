@@ -48,7 +48,7 @@
     <style>
         @font-face {
             font-family: 'LoopCardFont';
-            src: url('{{ asset('assets/fonts/vazir/UI-Farsi-Digits-Non-Latin/fonts/webfonts/Vazirmatn-UI-FD-NL-Regular.woff2') }}') format('woff2');
+            src: url('{{ asset('fonts/vazir/Farsi-Digits/fonts/webfonts/Vazirmatn-FD-Regular.woff2') }}') format('woff2');
             font-weight: 400;
             font-style: normal;
             font-display: swap;
