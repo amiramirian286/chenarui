@@ -285,7 +285,7 @@
         <div class="navv">
 
             <div class="navv-slot ">
-                <a href="https://api.whatsapp.com/send?phone=989216046570&text= سلام. وقت بخیر! من از طریق سایت چنار خیام با شما ارتباط میگیرم."
+                <a href="https://api.whatsapp.com/send?phone=989379050805&text= سلام. وقت بخیر! من از طریق سایت چنار خیام با شما ارتباط میگیرم."
                     role="button" class="floating-button">
                     <i class=""><img src="{{ asset('assets/images/whatsapp.png') }}" /></i>
                 </a>

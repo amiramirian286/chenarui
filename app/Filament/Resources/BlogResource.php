@@ -106,6 +106,7 @@ class BlogResource extends Resource
                     ->inline()
                     ->required(),
 
+                    
                 Forms\Components\TextInput::make('meta_title')
                     ->label('Meta Title')
                     ->maxLength(255)
