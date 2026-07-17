@@ -13,7 +13,7 @@
         width: 55px;
         left: 15px;
         bottom: 75px;
-        background:var(--theme-color);
+        background:#fff;
         color: #FFF;
         display: grid;
         align-items: center;

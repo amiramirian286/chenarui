@@ -180,11 +180,23 @@
 
 
         </div>
+        <style>
+            .img-nav{
+                height: 90px;
+                width: 90px !important;
+            }
+            @media (max-width: 991.98px) {
+                .img-nav{
+                height: 70px;
+                width: 70px !important;
+            }
+            }
+        </style>
 
         <header class="navbar-wrapper navbar-sticky">
             <div class="d-table-cell align-middle pl-md-3"><a class="navbar-brand ml-1"
-                    href="https://chenarkhayyam.com/"><img src="{{ asset('assets/images/logo.webp') }}"
-                        alt="لوگوی چنار خیام" width="127" height="127" style="width:100%"
+                    href="https://chenarkhayyam.com/" style="padding: 20px 10px;"><img src="{{ asset('assets/images/logo.webp') }}"
+                        alt="لوگوی چنار خیام" width="127" height="127" class="img-nav"
                         alt="لوگوی چنار خیام" /></a></div>
             <div class="d-table-cell w-100 align-middle pl-md-3">
                 <div class="navbar-top d-none d-lg-flex justify-content-between align-items-center">
@@ -407,6 +419,8 @@
 
 
         </footer>
+            <x-float-button />
+
 
 
     </div>

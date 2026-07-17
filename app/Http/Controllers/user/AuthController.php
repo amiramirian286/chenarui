@@ -31,10 +31,10 @@ class AuthController extends Controller
         }
 
         // Rate limit for requesting OTP
-        if (rate_limiter()->tooManyAttempts('login:' . $request->ip(), 5)) {
-            return back()->with('error', 'تعداد تلاش‌های شما زیاد بوده است. لطفاً یک دقیقه دیگر تلاش کنید.');
-        }
-        rate_limiter()->hit('login:' . $request->ip(), 60);
+        // if (rate_limiter()->tooManyAttempts('login:' . $request->ip(), 5)) {
+        //     return back()->with('error', 'تعداد تلاش‌های شما زیاد بوده است. لطفاً یک دقیقه دیگر تلاش کنید.');
+        // }
+        // rate_limiter()->hit('login:' . $request->ip(), 60);
 
         $request->validate([
             'phone' => 'required|regex:/(09)[0-9]{9}/|digits:11|numeric',
@@ -88,10 +88,10 @@ class AuthController extends Controller
         }
 
         // Rate limit for entering OTP
-        if (rate_limiter()->tooManyAttempts('verify:' . $request->ip(), 5)) {
-            return back()->with('error', 'تعداد تلاش‌های شما زیاد بوده است. لطفاً یک دقیقه دیگر تلاش کنید.');
-        }
-        rate_limiter()->hit('verify:' . $request->ip(), 60);
+        // if (rate_limiter()->tooManyAttempts('verify:' . $request->ip(), 5)) {
+        //     return back()->with('error', 'تعداد تلاش‌های شما زیاد بوده است. لطفاً یک دقیقه دیگر تلاش کنید.');
+        // }
+        // rate_limiter()->hit('verify:' . $request->ip(), 60);
 
         $request->validate([
             'code' => 'required|regex:/[0-9]{5}/|digits:5|numeric',
