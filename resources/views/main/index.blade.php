@@ -11,7 +11,7 @@
                 <div class="col-xl-9">
                     <h3 class="display-4 text-white"> چنار خیام;طراحی سایت و اپلیکیشن به صورت تخصصی </h3>
                     <div class="d-none d-sm-inline-block align-middle mx-3"><a class="scroll-to btn btn-style-5 btn-primary"
-                            href="https://chenarkhayyam.com/sample">نمونه کار ها &nbsp;<i
+                            href="https://chenarkhayyam.com/portfolios">نمونه کار ها &nbsp;<i
                                 class="fe-icon-arrow-down"></i></a></div>
                 </div>
             </div>
@@ -124,7 +124,7 @@
             <h2 class="block-title text-white mt-5 mb-4" style="color: #fff  !important;"> تابستانی پر از خبر های خوب<br><br>در
                 شعبه سهروردی 15 تا 25 درصد تخفیف بگیرید</h2>
             <a class="scroll-to btn btn-style-4 btn-gradient btn-icon-right btn-lg" style="background:#ac32e4 !important;"
-                href="https://chenarkhayyam.com/sample">نمونه کار ها</a>
+                href="https://chenarkhayyam.com/portfolios">نمونه کار ها</a>
         </div>
     </section>
 
@@ -432,7 +432,7 @@
         </div>
 
 </section>
-<div class="text-center pt-2 "><a class="btn btn-style-4 btn-primary btn-icon-right athover" href="sample"><i class="fe-icon-arrow-right text-md bg-white text-primary "></i>مشاهده تمام نمونه کارها</a> 
+<div class="text-center pt-2 "><a class="btn btn-style-4 btn-primary btn-icon-right athover" href="portfolios"><i class="fe-icon-arrow-right text-md bg-white text-primary "></i>مشاهده تمام نمونه کارها</a> 
   
     
 <section class="container py-5 mb-3">

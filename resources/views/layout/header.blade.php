@@ -3,8 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>@yield('page_name')
-    </title>
+
     <!-- SEO Meta Tags-->
 
     <!-- Viewport-->

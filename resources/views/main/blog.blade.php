@@ -1,11 +1,18 @@
 @extends('layout.header')
 @section('meta')
 
-    {{-- اگر متای قدیمی پر باشد، همان را نمایش بده --}}
-    @if(!empty($blog->meta))
-        {!! $blog->meta !!}
-        <link rel="canonical" href="{{ $blog->url }}" />
-    @else
+@if(
+    !empty($blog->meta) &&
+    empty($blog->meta_title) &&
+    empty($blog->meta_description) &&
+    empty($blog->meta_keywords) &&
+    empty($blog->meta_faq)
+)
+    {!! $blog->meta !!}
+    <link rel="canonical" href="{{ $blog->url }}" />
+@else
+
+
 
         {{-- سیستم جدید متانویسی --}}
 
@@ -66,7 +73,7 @@
                 "name": "چنار خیام",
                 "logo": {
                     "@type": "ImageObject",
-                    "url": "{{ asset('assets/imgages/logo.webp') }}"
+                    "url": "{{ asset('assets/images/logo.webp') }}"
                 }
             },
             "datePublished": "{{ $blog->created_at->toIso8601String() }}",
