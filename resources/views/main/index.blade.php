@@ -433,7 +433,15 @@
 
 </section>
 <div class="text-center pt-2 "><a class="btn btn-style-4 btn-primary btn-icon-right athover" href="portfolios"><i class="fe-icon-arrow-right text-md bg-white text-primary "></i>مشاهده تمام نمونه کارها</a> 
-  
+<style>
+    .blog-short-description {
+    text-align: justify;
+    text-align-last: center;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 10;
+    overflow: hidden;
+}</style>  
     
 <section class="container py-5 mb-3">
     <h2 class="h3 block-title text-center mt-3">آخرین مطالب منتشر شده در بلاگ چنار خیام<small>دنیای برنامه نویسی را با ما کشف کنید</small></h2>
@@ -444,8 +452,8 @@
                         <div class="card-body" style="height:300px">
                         
                             <h2 class="portfolio-title"><a href="">{{ $blog->title }}</a></h2>
-                            <p style="text-align: justify; text-align-last: center;">
-                                {!! strip_tags($blog->short_des) !!}
+                            <p class="blog-short-description">
+                                {{ strip_tags($blog->short_des) }}
                             </p>
                         </div>
                     </div>
