@@ -228,7 +228,7 @@
                         </div>
                     </a></div>
                 <div class="col-lg-4 col-sm-6 mb-30"><a class="d-block bg-white box-shadow text-decoration-none"
-                        href="app-development" style="border-radius: 15px !important;"><img class="d-block w-100"
+                        href="{{ route("app-development") }}" style="border-radius: 15px !important;"><img class="d-block w-100"
                             src="{{ asset('assets/images/appdesign.webp') }}" width="360" height="270"
                             alt="ساخت اپلیکیشن اندروید و آی او اس" style="border-radius: 15px !important;">
                         <div class="p-4">
