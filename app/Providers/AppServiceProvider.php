@@ -38,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
         Table::$defaultDateTimeDisplayFormat = 'j F Y / H:i';
         
         
-        View::composer('*', function ($view) {
+        View::composer('main', function ($view) {
             $data = [
                 'shop_name' => 'خدمات شرکت برنامه نویسی چنارخیام',
                 'contacts' => Contact::all(),
