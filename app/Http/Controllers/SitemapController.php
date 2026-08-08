@@ -94,7 +94,7 @@ class SitemapController extends Controller
         ];
 
         $urls[] = [
-            'loc' => url('/app-developmentt'),
+            'loc' => url('/app-development'),
             'lastmod' => now()->toAtomString(),
             'changefreq' => 'monthly',
             'priority' => '0.6',
@@ -170,7 +170,7 @@ class SitemapController extends Controller
             ['loc' => url('/privacy'), 'priority' => '0.5', 'changefreq' => 'yearly'],
             ['loc' => url('/certificate'), 'priority' => '0.6', 'changefreq' => 'yearly'],
             ['loc' => url('/web-development'), 'priority' => '1.0', 'changefreq' => 'monthly'],
-            ['loc' => url('/app-developmentt'), 'priority' => '1.0', 'changefreq' => 'monthly'],
+            ['loc' => url('/app-development'), 'priority' => '1.0', 'changefreq' => 'monthly'],
             ['loc' => url('/seo'), 'priority' => '1.0', 'changefreq' => 'weekly'],
             ['loc' => url('/graphic'), 'priority' => '1.0', 'changefreq' => 'monthly'],
             ['loc' => url('/digital-marketing'), 'priority' => '1.0', 'changefreq' => 'weekly'],

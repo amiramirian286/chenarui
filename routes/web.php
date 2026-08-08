@@ -65,7 +65,7 @@ Route::get('/blog-detail/{id}', [MainController::class, 'blog_detail'])
 Route::get('/portfolio-detail/{id}', [MainController::class, 'portfolio_detail'])->name('portfolio-detail');
 Route::post('/submit-review', [MainController::class, 'submit_review'])->name('user.submit-review');
 Route::get('/web-development', [MainController::class, 'web_development'])->name('web-development');
-Route::get('/app-developmentt', [MainController::class, 'app_development'])->name('app-development');
+Route::get('/app-development', [MainController::class, 'app_development'])->name('app-development');
 Route::get('/seo', [MainController::class, 'seo'])->name('seo');
 Route::get('/graphic', [MainController::class, 'graphic'])->name('graphic');
 Route::get('/digital-marketing', [MainController::class, 'marketing'])->name('digital-marketing');
